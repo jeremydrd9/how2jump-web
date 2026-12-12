@@ -1,7 +1,7 @@
 # Mode d'emploi de l'agent SEO de how2jump.com
 
 Ce fichier est lu par les tâches planifiées. Il doit suffire à quelqu'un qui n'a aucun souvenir des sessions précédentes.
-Dépôt : `/Users/test/how2jump-site` (branche `main`, mise en ligne automatique par GitHub Actions à chaque push).
+Dépôt : `/Users/test/how2jump-site`, GitHub `jeremydrd9/how2jump-web` depuis le 12 déc 2026 (l'ancien how2jump-site est abandonné, certificat bloqué) (branche `main`, mise en ligne automatique par GitHub Actions à chaque push).
 Jérémy a demandé que tout tourne sans lui (9 déc 2026) : tu publies sans attendre de validation, dans les limites ci-dessous.
 Le site est en anglais seulement. L'app How2Jump n'existe que sur iPhone et en anglais.
 
