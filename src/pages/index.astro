@@ -2,8 +2,8 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import AppCard from '../components/AppCard.astro';
-import { IOS, ORG, SITE } from '../consts';
-import { HEIGHTS, heightLabel, heightUrl } from '../lib/dunk';
+import { IOS, ORG, RATING, SITE } from '../consts';
+import { heightLabel, heightUrl, reachUrl, spanUrl } from '../lib/dunk';
 const guides = (await getCollection('guides')).filter((g) => !g.data.draft);
 
 /* Titres repris de l'app (onboarding et écran d'accueil). */
@@ -33,7 +33,7 @@ const jsonLd = [
 ];
 const APPLE = 'M16.37 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.8-3.5.8s-1.9-.8-3-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.1 5.8c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z';
 ---
-<Base title="How2Jump: #1 Vertical Jump Improvement App for iPhone" description="How2Jump is the iPhone app for vertical jump: a personalized 60-day program, AI jump analysis and a coach. Plus a free dunk calculator." path="/" jsonLd={jsonLd}>
+<Base title="How2Jump: #1 Vertical Jump Improvement App for iPhone" description="How2Jump is the iPhone app to jump higher: a 60-day program, AI jump analysis and a coach. Free dunk calculator and reach, wingspan and vertical charts by height." path="/" jsonLd={jsonLd}>
   <section class="hero">
     <div class="hero-in">
       <div class="hero-txt">
@@ -44,17 +44,21 @@ const APPLE = 'M16.37 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.
           <a class="btn" href={IOS} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={APPLE}/></svg>Download on the App Store</a>
           <a class="btn ghost" href="/tools/dunk-calculator/">Can I dunk? Try the calculator</a>
         </div>
-        <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <b>4.7</b> on the App Store · 150+ ratings</p>
+        <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <b>{RATING.value}</b> on the App Store · {RATING.count} ratings</p>
       </div>
       <img class="hero-img" src="/assets/hero.webp" width="900" height="880" alt="How2Jump app: today's workout, jump body tracking and jump analysis results" fetchpriority="high">
     </div>
   </section>
 
   <section class="band"><div class="wide">
-    <h2 class="center">Can you dunk at your height?</h2>
-    <p class="center sub">Pick your height. See the vertical jump you need to touch the rim and to dunk.</p>
-    <div class="chips center-chips">{HEIGHTS.map((h) => <a href={heightUrl(h)}>{heightLabel(h)}</a>)}</div>
-    <p class="center"><a class="link" href="/tools/dunk-calculator/">Open the full dunk calculator</a></p>
+    <h2 class="center">Your height, in numbers</h2>
+    <p class="center sub">Measured averages from 6,068 people and the vertical you need on a 10 ft rim. Pick your height.</p>
+    <div class="hub">
+      <div class="hub-c"><h3>Can you dunk?</h3><p>Vertical needed to touch the rim and to dunk.</p><div class="chips">{[66, 67, 68, 69, 70, 71, 72, 73, 74].map((h) => <a href={heightUrl(h)}>{heightLabel(h)}</a>)}</div><p style="margin:12px 0 0"><a class="link" href="/dunk/">All heights, men and women</a></p></div>
+      <div class="hub-c"><h3>Standing reach</h3><p>How high you reach flat-footed, measured.</p><div class="chips">{[66, 67, 68, 69, 70, 71, 72, 73, 74].map((h) => <a href={reachUrl(h)}>{heightLabel(h)}</a>)}</div><p style="margin:12px 0 0"><a class="link" href="/standing-reach/">Standing reach chart</a></p></div>
+      <div class="hub-c"><h3>Wingspan</h3><p>Average wingspan and ape index at your height.</p><div class="chips">{[66, 67, 68, 69, 70, 71, 72, 73, 74].map((h) => <a href={spanUrl(h)}>{heightLabel(h)}</a>)}</div><p style="margin:12px 0 0"><a class="link" href="/wingspan/">Wingspan chart</a></p></div>
+    </div>
+    <p class="center"><a class="btn ghost" href="/tools/dunk-calculator/">Use your own measurements in the dunk calculator</a></p>
   </div></section>
 
   <section class="wide">

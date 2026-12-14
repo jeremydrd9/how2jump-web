@@ -1,0 +1,65 @@
+---
+/* « Standing reach for 5'10 », 5'0 à 6'8, hommes et femmes. Mesures ANSUR II. */
+import Article from '../../layouts/Article.astro';
+import Verdict from '../../components/Verdict.astro';
+import { CLEAR_IN, COEF, HEIGHTS, HEIGHTS_BODY, HEIGHTS_F, RIM_IN, UPDATED, around, bin, cm, ftIn, heightLabel, heightSlug, heightUrl, heightUrlF, needIn, r1, reachErrIn, reachIn, reachUrl, spanIn, spanUrl } from '../../lib/dunk';
+import { SRC } from '../../lib/sources';
+
+export function getStaticPaths() { return HEIGHTS_BODY.map((h) => ({ params: { height: heightSlug(h) }, props: { h } })); }
+const { h } = Astro.props as { h: number };
+const L = heightLabel(h);
+const m = reachIn(h), f = reachIn(h, 'female');
+const bm = bin(h, 'male'), bf = bin(h, 'female');
+const big = bm ? bm.reach[1] : m;
+const near = around(HEIGHTS_BODY, h);
+const spans = [-2, 0, 2, 4, 6].map((d) => ({ d, s: h + d, r: reachIn(h, 'male', h + d) }));
+const sign = (d: number) => (d === 0 ? 'same as height' : (d > 0 ? '+' : '') + d + ' in');
+const faq = [
+  { q: `What is the average standing reach for ${L}?`, a: bm ? `For men, ${ftIn(bm.reach[1], true)} (${cm(bm.reach[1])} cm): that is the median of the ${bm.n} men measured at ${L} in ANSUR II.${bf ? ` For women, ${ftIn(bf.reach[1], true)}.` : ''}` : `About ${ftIn(m, true)} (${cm(m)} cm) for a man, estimated from the formula fitted on ${COEF.male.n.toLocaleString('en')} men. Few people in the survey are ${L}.` },
+  { q: `Is a ${ftIn(big + 2, true)} standing reach good for ${L}?`, a: `Yes, that is above the median for ${L}. A longer reach lowers the vertical you need to touch the rim or to dunk, inch for inch.` },
+  { q: `How do I measure my standing reach?`, a: 'Stand flat-footed next to a wall, raise one arm straight up and mark the highest point your fingertips touch. Measure from the floor to the mark. Do it barefoot or always in the same shoes.' },
+  { q: `How much vertical does a ${L} person need to dunk?`, a: `With an average reach, about ${r1(needIn(m, RIM_IN, CLEAR_IN))} inches for a man and ${r1(needIn(f, RIM_IN, CLEAR_IN))} for a woman on a 10 foot rim.` },
+];
+const side = [
+  { h: 'Standing reach, other heights', links: near.map((x) => ({ title: `Standing reach for ${heightLabel(x)}`, url: reachUrl(x), meta: ftIn(bin(x)?.reach[1] ?? reachIn(x), true) })) },
+  { h: `More about ${L}`, links: [
+    ...(HEIGHTS.includes(h) ? [{ title: `Can you dunk at ${L}?`, url: heightUrl(h), meta: `${r1(needIn(m, RIM_IN, CLEAR_IN))} in vertical` }] : []),
+    { title: `Wingspan for ${L}`, url: spanUrl(h), meta: ftIn(spanIn(h), true) },
+    ...(HEIGHTS_F.includes(h) ? [{ title: `Can a ${L} girl dunk?`, url: heightUrlF(h) }] : []),
+  ] },
+];
+---
+<Article kind="tool" path={reachUrl(h)} title={`Standing Reach for ${L}: Average for Men and Women (Measured)`} h1="Standing reach for" h1Accent={L}
+  description={`The average standing reach at ${L} (${cm(h)} cm) is about ${ftIn(big, true)} for men${bf ? ` and ${ftIn(bf.reach[1], true)} for women` : ''}.${bm ? ` From ${bm.n} men measured at ${L}.` : ''} Range, wingspan effect and dunk numbers.`}
+  basis={bm ? `Data: ${bm.n} men${bf ? ` and ${bf.n} women` : ''} measured at ${L} (ANSUR II)` : 'Data: ANSUR II'}
+  published={new Date(UPDATED)} updated={new Date(UPDATED)} crumbs={[{ name: 'Standing reach', url: '/standing-reach/' }]} sources={[SRC.ansur, SRC.ferreira, SRC.nba]} faq={faq} side={side}
+  related={[{ title: 'How to measure your vertical jump at home', url: '/guides/how-to-measure-vertical-jump-at-home/' }, { title: 'How tall do you have to be to dunk?', url: '/guides/how-tall-do-you-have-to-be-to-dunk/' }]}>
+  <Verdict slot="top" kicker={`Average standing reach at ${L}, men`} big={ftIn(big, true)}
+    text={`About ${cm(big)} cm.${bm ? ` Eight in ten men at ${L} reach between ${ftIn(bm.reach[0], true)} and ${ftIn(bm.reach[2], true)}.` : ' Estimated from the formula, few men in the survey are this height.'}`}
+    stats={[{ v: bf ? ftIn(bf.reach[1], true) : ftIn(f, true), l: `Women at ${L}` }, { v: `${r1(needIn(m))} in`, l: 'Vertical to touch a 10 ft rim' }, { v: `${r1(needIn(m, RIM_IN, CLEAR_IN))} in`, l: 'Vertical to dunk' }]} />
+
+  <h2 id="table">Standing reach at {L}, measured</h2>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>People measured</th><th>Shortest 10%</th><th>Median</th><th>Longest 10%</th></tr></thead>
+    <tbody>
+      <tr><th>Men</th>{bm ? <><td>{bm.n}</td><td>{ftIn(bm.reach[0], true)}</td><td><strong>{ftIn(bm.reach[1], true)}</strong></td><td>{ftIn(bm.reach[2], true)}</td></> : <><td>too few</td><td colspan="3">about {ftIn(m, true)} (formula), give or take {r1(reachErrIn())} in</td></>}</tr>
+      <tr><th>Women</th>{bf ? <><td>{bf.n}</td><td>{ftIn(bf.reach[0], true)}</td><td><strong>{ftIn(bf.reach[1], true)}</strong></td><td>{ftIn(bf.reach[2], true)}</td></> : <><td>too few</td><td colspan="3">about {ftIn(f, true)} (formula), give or take {r1(reachErrIn('female'))} in</td></>}</tr>
+    </tbody>
+  </table></div>
+  <p>ANSUR II is a public survey of US Army personnel: {COEF.male.n.toLocaleString('en')} men and {COEF.female.n.toLocaleString('en')} women. It does not measure standing reach directly, so we compute it as height plus how far the fingertips reach above the head with one arm raised, taken from the seated measurements. Heights are rounded to the nearest inch. The survey covers adults, so teenagers who are still growing may differ.</p>
+
+  <h2 id="wingspan">Standing reach and wingspan at {L}</h2>
+  <p>Wingspan predicts reach better than height alone. For a man who is {L}:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Wingspan</th><th>Estimated standing reach</th></tr></thead>
+    <tbody>{spans.map((x) => <tr><td>{ftIn(x.s)} ({sign(x.d)})</td><td><strong>{ftIn(x.r, true)}</strong> ({cm(x.r)} cm)</td></tr>)}</tbody>
+  </table></div>
+  <p>Adding wingspan cuts the typical error of the estimate from {r1(reachErrIn())} to {r1(reachErrIn('male', true))} inches.</p>
+
+  <h2 id="dunk">What a {L} reach means for dunking</h2>
+  <p>The rim is 10 feet (120 inches) high in the NBA rule book. With a median reach of {ftIn(big, true)}, a man at {L} is {r1(RIM_IN - big)} inches below the rim with his feet on the floor. He needs that much vertical to touch it, and about {CLEAR_IN} more to dunk.</p>
+  {HEIGHTS.includes(h) && <p>Full numbers on <a href={heightUrl(h)}>can you dunk at {L}</a>.</p>}
+
+  <h2 id="measure">How to measure your own reach</h2>
+  <p>Stand side-on to a wall, feet flat, and raise the arm closest to the wall straight up. Mark the highest point of your fingertips and measure from the floor. Keep the method the same every time: a 2010 study showed that the way reach is taken changes the jump height you get from a jump-and-reach test.</p>
+</Article>

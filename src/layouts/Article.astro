@@ -1,29 +1,39 @@
 ---
+/* Mise en page des pages de contenu, sur le modèle des fiches Lovi :
+   en-tête (fil d'Ariane, titre, ligne de provenance), colonne principale, colonne de droite collante
+   (app + maillage interne), puis sources, méthode, questions et appel final. */
 import Base from './Base.astro';
 import AppCard from '../components/AppCard.astro';
-import { ORG, SITE } from '../consts';
+import Sidebar from '../components/Sidebar.astro';
+import { IOS, ORG, RATING, SITE } from '../consts';
 interface Crumb { name: string; url: string }
+interface Link { title: string; url: string; meta?: string }
 interface Props {
-  path: string; title: string; description: string; h1: string; lead?: string;
+  path: string; title: string; description: string; h1: string; h1Accent?: string; lead?: string;
   published: Date; updated: Date; crumbs?: Crumb[];
   sources?: { title: string; publisher: string; url: string }[];
   faq?: { q: string; a: string }[];
   related?: { title: string; url: string }[];
   summary?: string[]; toc?: { slug: string; text: string }[];
-  /** guide : article. tool : outil interactif (slot « tool » au-dessus du texte). page : page simple. */
+  /** Provenance affichée sous le titre, ex. « Data: ANSUR II, 4,082 men ». */
+  basis?: string;
+  side?: { h: string; links: Link[] }[];
+  promoTitle?: string; promoText?: string;
+  /** guide : article. tool : outil ou page de données. page : page simple. */
   kind?: 'guide' | 'tool' | 'page';
 }
-const { path, title, description, h1, lead, published, updated, crumbs = [], sources = [], faq = [], related = [], summary = [], toc = [], kind = 'guide' } = Astro.props;
+const { path, title, description, h1, h1Accent, lead, published, updated, crumbs = [], sources = [], faq = [], related = [], summary = [], toc = [], basis, side = [], promoTitle, promoText, kind = 'guide' } = Astro.props;
 const url = SITE + path;
 const iso = (d: Date) => d.toISOString().slice(0, 10);
-const date = new Intl.DateTimeFormat('en', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(updated);
+const date = new Intl.DateTimeFormat('en', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(updated);
 const trail = [{ name: 'Home', url: '/' }, ...crumbs];
+const name = h1Accent ? `${h1} ${h1Accent}` : h1;
 const jsonLd: object[] = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-    itemListElement: [...trail, { name: h1, url: path }].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: SITE + c.url })) },
-  { '@context': 'https://schema.org', '@type': kind === 'guide' ? 'Article' : kind === 'tool' ? 'WebApplication' : 'WebPage',
-    ...(kind === 'tool' ? { applicationCategory: 'SportsApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } : { headline: h1 }),
-    name: kind === 'tool' ? h1 : title, description, url, inLanguage: 'en', mainEntityOfPage: url,
+    itemListElement: [...trail, { name, url: path }].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: SITE + c.url })) },
+  { '@context': 'https://schema.org', '@type': kind === 'guide' ? 'Article' : 'WebPage',
+    ...(kind === 'guide' ? { headline: name } : {}),
+    name: title, description, url, inLanguage: 'en', mainEntityOfPage: url,
     datePublished: iso(published), dateModified: iso(updated), author: ORG, publisher: ORG,
     ...(summary.length ? { abstract: summary.join(' ') } : {}),
     ...(sources.length ? { citation: sources.map((s) => s.url) } : {}) },
@@ -32,38 +42,48 @@ if (faq.length) jsonLd.push({ '@context': 'https://schema.org', '@type': 'FAQPag
   mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 ---
 <Base title={title} description={description} path={path} ogType={kind === 'guide' ? 'article' : 'website'} jsonLd={jsonLd}>
-  <header class="phead">
-    <div class="wrap">
-      <ol class="crumbs">{trail.map((c) => <li><a href={c.url}>{c.name}</a></li>)}</ol>
-      <h1>{h1}</h1>
-      {lead && <p class="lead">{lead}</p>}
-      <p class="byline">{kind === 'guide' && <>By the How2Jump team · </>}Updated <time datetime={iso(updated)}>{date}</time></p>
+  <div class="page wide">
+    <header class="phead">
+      <ol class="crumbs">{trail.map((c) => <li><a href={c.url}>{c.name}</a></li>)}<li aria-current="page">{name}</li></ol>
+      <h1>{h1}{h1Accent && <> <span class="accent">{h1Accent}</span></>}</h1>
+      <p class="byline">
+        {kind === 'guide' ? 'Written' : 'Calculated'} by <a href="/about/">How2Jump</a>
+        {basis && <span> · {basis}</span>}
+        {sources.length > 0 && <span> · <a href="#sources">{sources.length} sources</a></span>}
+        <span> · Updated <time datetime={iso(updated)}>{date}</time></span>
+        <span> · <a href="/methodology/">How we calculate</a></span>
+      </p>
+    </header>
+    <div class="cols">
+      <article class="article">
+        {lead && <p class="lead">{lead}</p>}
+        <slot name="top" />
+        {kind !== 'page' && <a class="mcta" href={IOS} target="_blank" rel="noopener" data-store="ios"><img src="/assets/favicon-64.png" width="36" height="36" alt=""><span><b>{promoTitle ?? 'Train for your dunk'}</b><small>How2Jump · {RATING.value}★ on the App Store</small></span><i>Get</i></a>}
+        {summary.length > 0 && <aside class="tldr">
+          <p class="tldr-h">In short</p>
+          <ul>{summary.map((x) => <li>{x}</li>)}</ul>
+        </aside>}
+        {toc.length > 2 && <nav class="toc" aria-label="On this page">
+          <p class="toc-h">On this page</p>
+          <ol>{toc.map((h) => <li><a href={'#' + h.slug}>{h.text}</a></li>)}{faq.length > 0 && <li><a href="#faq">Questions and answers</a></li>}</ol>
+        </nav>}
+        <slot />
+        {faq.length > 0 && <>
+          <h2 id="faq">Questions and answers</h2>
+          {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        </>}
+        {sources.length > 0 && <>
+          <h2 id="sources">Sources</h2>
+          <ol class="sources">{sources.map((s) => <li>{s.publisher}. <a href={s.url} rel="noopener" target="_blank">{s.title}</a></li>)}</ol>
+        </>}
+        {related.length > 0 && <>
+          <h2>Keep reading</h2>
+          <ul class="related">{related.map((r) => <li><a href={r.url}>{r.title}</a></li>)}</ul>
+        </>}
+        {kind !== 'page' && <p class="note">General information about training and measurement, not medical advice. Jump training loads the knees, ankles and back. If you have pain or an injury, see a health professional first.</p>}
+      </article>
+      <Sidebar groups={side} promoTitle={promoTitle} promoText={promoText} />
     </div>
-  </header>
-  <slot name="tool" />
-  <article class="article wrap">
-    {summary.length > 0 && <aside class="tldr">
-      <p class="tldr-h">In short</p>
-      <ul>{summary.map((x) => <li>{x}</li>)}</ul>
-    </aside>}
-    {toc.length > 2 && <nav class="toc" aria-label="On this page">
-      <p class="toc-h">On this page</p>
-      <ol>{toc.map((h) => <li><a href={'#' + h.slug}>{h.text}</a></li>)}{faq.length > 0 && <li><a href="#faq">Frequently asked questions</a></li>}</ol>
-    </nav>}
-    <slot />
-    {faq.length > 0 && <>
-      <h2 id="faq">Frequently asked questions</h2>
-      {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
-    </>}
-    {sources.length > 0 && <>
-      <h2 id="sources">Sources</h2>
-      <ol class="sources">{sources.map((s) => <li>{s.publisher}. <a href={s.url} rel="noopener" target="_blank">{s.title}</a></li>)}</ol>
-    </>}
-    {related.length > 0 && <>
-      <h2>Keep reading</h2>
-      <ul class="related">{related.map((r) => <li><a href={r.url}>{r.title}</a></li>)}</ul>
-    </>}
-    {kind !== 'page' && <p class="note">This page is general information about training and measurement, not medical advice. Jump training loads the knees, ankles and back. If you have pain or an injury, see a health professional before starting.</p>}
     {kind !== 'page' && <AppCard />}
-  </article>
+  </div>
 </Base>

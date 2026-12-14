@@ -1,15 +1,19 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../consts';
-import { HEIGHTS, PUBLISHED, heightUrl } from '../lib/dunk';
+import { FIRST_BATCH, HEIGHTS, HEIGHTS_BODY, HEIGHTS_F, PUBLISHED, UPDATED, heightUrl, heightUrlF, reachUrl, spanUrl } from '../lib/dunk';
 
 export const GET: APIRoute = async () => {
   const guides = (await getCollection('guides')).filter((g) => !g.data.draft);
   const iso = (d: Date) => d.toISOString().slice(0, 10);
   const last = guides.map((g) => iso(g.data.updated)).sort().pop() ?? PUBLISHED;
   const urls: [string, string, number][] = [
-    ['/', last, 1.0], ['/tools/dunk-calculator/', PUBLISHED, 0.9], ['/guides/', last, 0.8], ['/about/', PUBLISHED, 0.3], ['/privacy/', PUBLISHED, 0.2], ['/terms/', PUBLISHED, 0.2],
-    ...HEIGHTS.map((h) => [heightUrl(h), PUBLISHED, 0.6] as [string, string, number]),
+    ['/', UPDATED, 1.0], ['/tools/dunk-calculator/', UPDATED, 0.9], ['/dunk/', UPDATED, 0.9], ['/standing-reach/', UPDATED, 0.8], ['/wingspan/', UPDATED, 0.8],
+    ['/guides/', last, 0.8], ['/methodology/', UPDATED, 0.4], ['/about/', UPDATED, 0.3], ['/privacy/', PUBLISHED, 0.2], ['/terms/', PUBLISHED, 0.2],
+    ...HEIGHTS.map((h) => [heightUrl(h), UPDATED, FIRST_BATCH.includes(h) ? 0.7 : 0.6] as [string, string, number]),
+    ...HEIGHTS_F.map((h) => [heightUrlF(h), UPDATED, 0.6] as [string, string, number]),
+    ...HEIGHTS_BODY.map((h) => [reachUrl(h), UPDATED, 0.6] as [string, string, number]),
+    ...HEIGHTS_BODY.map((h) => [spanUrl(h), UPDATED, 0.5] as [string, string, number]),
     ...guides.map((g) => [`/guides/${g.id}/`, iso(g.data.updated), 0.7] as [string, string, number]),
   ];
   const body = urls.map(([loc, lastmod, p]) => `  <url>\n    <loc>${SITE + loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <priority>${p.toFixed(1)}</priority>\n  </url>`).join('\n');

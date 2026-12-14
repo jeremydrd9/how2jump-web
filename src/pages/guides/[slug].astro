@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Article from '../../layouts/Article.astro';
+import { CLEAR_IN, RIM_IN, heightLabel, heightUrl, needIn, r1, reachIn } from '../../lib/dunk';
 export async function getStaticPaths() {
   const all = (await getCollection('guides')).filter((g) => !g.data.draft);
   return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
@@ -11,8 +12,9 @@ const d = entry.data;
 const toc = headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text }));
 const related = d.related.map((id) => all.find((g) => g.id === id)).filter((g) => !!g).map((g) => ({ title: g!.data.h1 ?? g!.data.title, url: `/guides/${g!.id}/` }));
 related.push({ title: 'Dunk calculator: can you dunk?', url: '/tools/dunk-calculator/' });
+const side = [{ h: 'Can you dunk at your height?', links: [67, 68, 69, 70, 71, 72].map((h) => ({ title: `Can you dunk at ${heightLabel(h)}?`, url: heightUrl(h), meta: `${r1(needIn(reachIn(h), RIM_IN, CLEAR_IN))} in vertical to dunk` })) }];
 ---
 <Article path={`/guides/${entry.id}/`} title={d.title} description={d.description} h1={d.h1 ?? d.title} lead={d.lead} summary={d.summary} toc={toc}
-  published={d.published} updated={d.updated} crumbs={[{ name: 'Guides', url: '/guides/' }]} sources={d.sources} faq={d.faq} related={related}>
+  published={d.published} updated={d.updated} crumbs={[{ name: 'Guides', url: '/guides/' }]} sources={d.sources} faq={d.faq} related={related} side={side}>
   <Content />
 </Article>

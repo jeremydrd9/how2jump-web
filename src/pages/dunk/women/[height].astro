@@ -1,0 +1,67 @@
+---
+/* « Can a 5'6 girl dunk? », femmes, 4'11 à 6'0. Mesures des femmes d'ANSUR II. */
+import Article from '../../../layouts/Article.astro';
+import DunkCalc from '../../../components/DunkCalc.astro';
+import Verdict from '../../../components/Verdict.astro';
+import { CLEAR_IN, COEF, HEIGHTS, HEIGHTS_F, RIM_IN, UPDATED, around, bin, cm, ftIn, heightLabel, heightSlug, heightUrl, heightUrlF, needIn, r1, reachIn, reachUrl, spanIn, spanUrl } from '../../../lib/dunk';
+import { SRC } from '../../../lib/sources';
+
+export function getStaticPaths() { return HEIGHTS_F.map((h) => ({ params: { height: heightSlug(h) }, props: { h } })); }
+const { h } = Astro.props as { h: number };
+const L = heightLabel(h);
+const reach = reachIn(h, 'female');
+const touch = needIn(reach), dunk = needIn(reach, RIM_IN, CLEAR_IN);
+const span = spanIn(h, 'female');
+const b = bin(h, 'female');
+const male = needIn(reachIn(h), RIM_IN, CLEAR_IN);
+const rims = [120, 114, 108, 102, 96].map((rim) => ({ rim, touch: needIn(reach, rim), dunk: needIn(reach, rim, CLEAR_IN) }));
+const near = around(HEIGHTS_F, h);
+const faq = [
+  { q: `Can a ${L} girl dunk?`, a: `It takes a vertical jump of about ${r1(dunk)} inches (${cm(dunk)} cm) on a 10 foot rim, for an average woman's reach at ${L}. That is a very high jump. On an 8 foot rim the number drops to ${r1(rims[4].dunk)} inches.` },
+  { q: `How much vertical does a ${L} woman need to touch the rim?`, a: `About ${r1(touch)} inches (${cm(touch)} cm) with an average reach of ${ftIn(reach, true)}.` },
+  { q: `What is the standing reach of a ${L} woman?`, a: b ? `In ANSUR II, the ${b.n} women measured at ${L} have a median estimated reach of ${ftIn(b.reach[1], true)}, and eight in ten fall between ${ftIn(b.reach[0], true)} and ${ftIn(b.reach[2], true)}.` : `About ${ftIn(reach, true)}, estimated from the ANSUR II measurements of ${COEF.female.n.toLocaleString('en')} women. Few women in the survey are ${L}, so measure yours.` },
+  { q: `Why is it harder for a woman to dunk than a man of the same height?`, a: `At the same height, the average woman in ANSUR II reaches a little lower than the average man, so the vertical she needs is a little higher: ${r1(dunk)} inches against ${r1(male)} at ${L}. The bigger difference in practice is jump height, which the survey does not measure.` },
+];
+const side = [
+  { h: 'Other heights, women', links: near.map((x) => ({ title: `Can a ${heightLabel(x)} girl dunk?`, url: heightUrlF(x), meta: `${r1(needIn(reachIn(x, 'female'), RIM_IN, CLEAR_IN))} in vertical to dunk` })) },
+  { h: `More about ${L}`, links: [
+    { title: `Standing reach for ${L}`, url: reachUrl(h), meta: 'Men and women' },
+    { title: `Wingspan for ${L}`, url: spanUrl(h), meta: 'Men and women' },
+    ...(HEIGHTS.includes(h) ? [{ title: `Can you dunk at ${L}? (men)`, url: heightUrl(h), meta: `${r1(male)} in vertical to dunk` }] : []),
+  ] },
+];
+---
+<Article kind="tool" path={heightUrlF(h)} title={`Can a ${L} Girl Dunk? Vertical Needed for Women at ${L}`} h1={`Can a ${L} girl`} h1Accent="dunk?"
+  description={`A ${L} woman (${cm(h)} cm) needs about a ${r1(dunk)} inch vertical to dunk on a 10 ft rim and ${r1(touch)} to touch it.${b ? ` Based on ${b.n} women measured at ${L}.` : ''} Lower rims included.`}
+  basis={b ? `Data: ${b.n} women measured at ${L} (ANSUR II)` : `Data: ANSUR II, ${COEF.female.n.toLocaleString('en')} women`}
+  published={new Date(UPDATED)} updated={new Date(UPDATED)} crumbs={[{ name: 'Can I dunk?', url: '/dunk/' }, { name: 'Women', url: '/dunk/#women' }]} sources={[SRC.nba, SRC.ansur]} faq={faq} side={side}
+  promoTitle="Build your jump" promoText="How2Jump turns your height, reach and current jump into a 60-day plan, with jump analysis on your iPhone."
+  related={[{ title: 'What is a good vertical jump?', url: '/guides/what-is-a-good-vertical-jump/' }, { title: 'How to measure your vertical jump at home', url: '/guides/how-to-measure-vertical-jump-at-home/' }]}>
+  <Verdict slot="top" kicker={`Vertical needed for a ${L} woman to dunk`} big={`${r1(dunk)}`} unit=" in"
+    text={`About ${cm(dunk)} cm on a regulation 10 ft rim. To touch the rim: ${r1(touch)} in.`}
+    stats={[{ v: `${r1(touch)} in`, l: 'To touch the rim' }, { v: ftIn(reach, true), l: 'Average standing reach' }, { v: `${r1(rims[4].dunk)} in`, l: 'To dunk on an 8 ft rim' }]} />
+
+  <h2 id="numbers">The numbers for a {L} woman</h2>
+  <div class="tbl"><table><tbody>
+    <tr><th>Height</th><td>{L} ({cm(h)} cm)</td></tr>
+    <tr><th>Estimated standing reach</th><td>{ftIn(reach, true)} ({cm(reach)} cm)</td></tr>
+    <tr><th>Average wingspan</th><td>{ftIn(span, true)} ({cm(span)} cm)</td></tr>
+    <tr><th>Vertical to touch the rim</th><td>{r1(touch)} in ({cm(touch)} cm)</td></tr>
+    <tr><th>Vertical to dunk</th><td><strong>{r1(dunk)} in ({cm(dunk)} cm)</strong></td></tr>
+    {b && <tr><th>Range for 8 in 10 women at {L}</th><td>{r1(needIn(b.reach[2], RIM_IN, CLEAR_IN))} to {r1(needIn(b.reach[0], RIM_IN, CLEAR_IN))} in to dunk</td></tr>}
+  </tbody></table></div>
+  {b ? <p>ANSUR II measured {b.n} women who are {L} to the nearest inch. Their median estimated reach is {ftIn(b.reach[1], true)}, with a spread of {r1(b.reach[2] - b.reach[0])} inches between the shortest-armed and longest-armed tenth.</p>
+     : <p>Few women in ANSUR II are {L}, so this page uses the formula fitted on all {COEF.female.n.toLocaleString('en')} women. Measure your own reach for a better number.</p>}
+  <p>At the same height, the average man needs {r1(male)} inches. The gap comes from reach: women in the survey reach slightly lower for their height.</p>
+
+  <h2 id="rim">On a lower rim</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Rim height</th><th>To touch the rim</th><th>To dunk</th></tr></thead>
+    <tbody>{rims.map((x) => <tr><td>{ftIn(x.rim)} ({(x.rim * 0.0254).toFixed(2)} m)</td><td>{r1(x.touch)} in</td><td><strong>{r1(x.dunk)} in</strong></td></tr>)}</tbody>
+  </table></div>
+  <p>Most players who want to dunk start on a lower rim. It is the fastest way to practice the approach and the ball control.</p>
+
+  <h2 id="calculator">Check with your own measurements</h2>
+  <p>Choose "Women's measurements" in the calculator, then enter your reach or wingspan.</p>
+  <DunkCalc height={h} sex="female" />
+</Article>

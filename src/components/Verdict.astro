@@ -1,0 +1,14 @@
+---
+/* Bloc réponse en haut des pages de données : le chiffre clé, trois repères, une phrase. */
+interface Stat { v: string; l: string }
+interface Props { kicker: string; big: string; unit?: string; stats: Stat[]; text: string }
+const { kicker, big, unit, stats, text } = Astro.props;
+---
+<section class="vbox">
+  <div class="vbox-main">
+    <p class="vbox-k">{kicker}</p>
+    <p class="vbox-big">{big}{unit && <span>{unit}</span>}</p>
+    <p class="vbox-t">{text}</p>
+  </div>
+  <div class="vbox-stats">{stats.map((s) => <div><b>{s.v}</b><span>{s.l}</span></div>)}</div>
+</section>

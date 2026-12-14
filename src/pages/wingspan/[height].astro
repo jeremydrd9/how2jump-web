@@ -1,0 +1,60 @@
+---
+/* « Average wingspan for 5'10 », 5'0 à 6'8, hommes et femmes. Mesures ANSUR II. */
+import Article from '../../layouts/Article.astro';
+import Verdict from '../../components/Verdict.astro';
+import { CLEAR_IN, COEF, HEIGHTS, HEIGHTS_BODY, RIM_IN, UPDATED, around, bin, cm, ftIn, heightLabel, heightSlug, heightUrl, needIn, r1, reachIn, reachUrl, spanErrIn, spanIn, spanUrl } from '../../lib/dunk';
+import { SRC } from '../../lib/sources';
+
+export function getStaticPaths() { return HEIGHTS_BODY.map((h) => ({ params: { height: heightSlug(h) }, props: { h } })); }
+const { h } = Astro.props as { h: number };
+const L = heightLabel(h);
+const m = spanIn(h), f = spanIn(h, 'female');
+const bm = bin(h, 'male'), bf = bin(h, 'female');
+const big = bm ? bm.span[1] : m;
+const ape = (s: number) => { const d = s - h; return (d >= 0 ? '+' : '') + r1(d) + ' in'; };
+const near = around(HEIGHTS_BODY, h);
+const faq = [
+  { q: `What is the average wingspan for ${L}?`, a: bm ? `For men, ${ftIn(bm.span[1], true)} (${cm(bm.span[1])} cm): the median of the ${bm.n} men measured at ${L} in ANSUR II.${bf ? ` For women, ${ftIn(bf.span[1], true)}.` : ''}` : `About ${ftIn(m, true)} for a man, from the formula fitted on ${COEF.male.n.toLocaleString('en')} men. Few people in the survey are ${L}.` },
+  { q: `Is a ${ftIn(h + 3)} wingspan good for ${L}?`, a: `${h + 3 > big ? 'Yes, it is longer than the median' : 'It is close to the median'} for ${L} (${ftIn(big, true)}). A longer wingspan usually means a higher standing reach, which helps for rebounding and dunking.` },
+  { q: `What is the ape index of an average ${L} man?`, a: `The ape index is wingspan minus height. For the median man at ${L}, it is ${ape(big)}.` },
+  { q: 'How do I measure my wingspan?', a: 'Stand with your back to a wall, arms straight out to the sides at shoulder height, palms forward. Measure from the tip of one middle finger to the other.' },
+];
+const side = [
+  { h: 'Wingspan, other heights', links: near.map((x) => ({ title: `Wingspan for ${heightLabel(x)}`, url: spanUrl(x), meta: ftIn(bin(x)?.span[1] ?? spanIn(x), true) })) },
+  { h: `More about ${L}`, links: [
+    { title: `Standing reach for ${L}`, url: reachUrl(h), meta: ftIn(bin(h)?.reach[1] ?? reachIn(h), true) },
+    ...(HEIGHTS.includes(h) ? [{ title: `Can you dunk at ${L}?`, url: heightUrl(h), meta: `${r1(needIn(reachIn(h), RIM_IN, CLEAR_IN))} in vertical` }] : []),
+  ] },
+];
+const reachAt = [-2, 0, 2, 4, 6].map((d) => ({ d, s: h + d, r: reachIn(h, 'male', h + d) }));
+---
+<Article kind="tool" path={spanUrl(h)} title={`Average Wingspan for ${L}: Men and Women (Measured Data)`} h1="Average wingspan for" h1Accent={L}
+  description={`At ${L} (${cm(h)} cm) the median wingspan is ${ftIn(big, true)} for men${bf ? ` and ${ftIn(bf.span[1], true)} for women` : ''}.${bm ? ` Measured on ${bm.n} men at ${L}.` : ''} Range, ape index and what it means for reach.`}
+  basis={bm ? `Data: ${bm.n} men${bf ? ` and ${bf.n} women` : ''} measured at ${L} (ANSUR II)` : 'Data: ANSUR II'}
+  published={new Date(UPDATED)} updated={new Date(UPDATED)} crumbs={[{ name: 'Wingspan', url: '/wingspan/' }]} sources={[SRC.ansur, SRC.nba]} faq={faq} side={side}
+  related={[{ title: 'How tall do you have to be to dunk?', url: '/guides/how-tall-do-you-have-to-be-to-dunk/' }, { title: 'Dunk calculator', url: '/tools/dunk-calculator/' }]}>
+  <Verdict slot="top" kicker={`Median wingspan at ${L}, men`} big={ftIn(big, true)}
+    text={`About ${cm(big)} cm, an ape index of ${ape(big)}.${bm ? ` Eight in ten men at ${L} measure between ${ftIn(bm.span[0], true)} and ${ftIn(bm.span[2], true)}.` : ''}`}
+    stats={[{ v: bf ? ftIn(bf.span[1], true) : ftIn(f, true), l: `Women at ${L}` }, { v: ftIn(bm ? bm.reach[1] : reachIn(h), true), l: 'Standing reach, men' }, { v: ape(big), l: 'Ape index, men' }]} />
+
+  <h2 id="table">Wingspan at {L}, measured</h2>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>People measured</th><th>Shortest 10%</th><th>Median</th><th>Longest 10%</th></tr></thead>
+    <tbody>
+      <tr><th>Men</th>{bm ? <><td>{bm.n}</td><td>{ftIn(bm.span[0], true)}</td><td><strong>{ftIn(bm.span[1], true)}</strong></td><td>{ftIn(bm.span[2], true)}</td></> : <><td>too few</td><td colspan="3">about {ftIn(m, true)} (formula), give or take {r1(spanErrIn())} in</td></>}</tr>
+      <tr><th>Women</th>{bf ? <><td>{bf.n}</td><td>{ftIn(bf.span[0], true)}</td><td><strong>{ftIn(bf.span[1], true)}</strong></td><td>{ftIn(bf.span[2], true)}</td></> : <><td>too few</td><td colspan="3">about {ftIn(f, true)} (formula), give or take {r1(spanErrIn('female'))} in</td></>}</tr>
+    </tbody>
+  </table></div>
+  <p>ANSUR II measured the span of {COEF.male.n.toLocaleString('en')} men and {COEF.female.n.toLocaleString('en')} women in the US Army, fingertip to fingertip with arms stretched out. Heights are rounded to the nearest inch. It is a survey of adults, so it says little about teenagers who are still growing.</p>
+  {bm && <p>The spread is wide: {r1(bm.span[2] - bm.span[0])} inches between the shortest and longest tenth of men at the same height. Height alone does not tell you your wingspan.</p>}
+
+  <h2 id="reach">Wingspan and standing reach at {L}</h2>
+  <p>For jumping sports, wingspan matters because it raises your standing reach. For a man who is {L}:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Wingspan</th><th>Ape index</th><th>Estimated standing reach</th><th>Vertical to dunk</th></tr></thead>
+    <tbody>{reachAt.map((x) => <tr><td>{ftIn(x.s)}</td><td>{x.d >= 0 ? '+' : ''}{x.d} in</td><td>{ftIn(x.r, true)}</td><td><strong>{r1(needIn(x.r, RIM_IN, CLEAR_IN))} in</strong></td></tr>)}</tbody>
+  </table></div>
+
+  <h2 id="measure">How to measure your wingspan</h2>
+  <p>Stand with your back flat against a wall, arms straight out at shoulder height, palms facing forward. Have someone mark the tip of each middle finger, then measure the distance between the marks. Shoes do not matter here, only straight arms.</p>
+</Article>

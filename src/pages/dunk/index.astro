@@ -1,0 +1,40 @@
+---
+import Article from '../../layouts/Article.astro';
+import Verdict from '../../components/Verdict.astro';
+import { CLEAR_IN, COEF, HEIGHTS, HEIGHTS_F, PUBLISHED, RIM_IN, UPDATED, bin, cm, ftIn, heightLabel, heightUrl, heightUrlF, needIn, r1, reachIn } from '../../lib/dunk';
+import { SRC } from '../../lib/sources';
+const men = HEIGHTS.map((h) => { const r = reachIn(h); return { h, r, n: bin(h)?.n, touch: needIn(r), dunk: needIn(r, RIM_IN, CLEAR_IN) }; });
+const women = HEIGHTS_F.map((h) => { const r = reachIn(h, 'female'); return { h, r, n: bin(h, 'female')?.n, touch: needIn(r), dunk: needIn(r, RIM_IN, CLEAR_IN) }; });
+const at = (h: number) => men.find((x) => x.h === h)!;
+const faq = [
+  { q: 'How tall do you have to be to dunk?', a: `There is no minimum height. What matters is standing reach plus vertical jump. At 5'10 an average man needs about ${r1(at(70).dunk)} inches of vertical; at 6'2, about ${r1(at(74).dunk)}.` },
+  { q: 'How much vertical do you need to dunk?', a: `On a 10 foot rim: 126 inches minus your standing reach, counting ${CLEAR_IN} inches of clearance. Use the chart for an average reach at your height, or the calculator with your own reach.` },
+  { q: 'Can a girl dunk?', a: 'Yes, though it takes a very high jump on a 10 foot rim. The women’s table shows the vertical needed at each height, and lower rims bring the number down.' },
+];
+---
+<Article kind="tool" path="/dunk/" title="Vertical Needed to Dunk by Height: Chart for Men and Women" h1="Can you dunk at" h1Accent="your height?"
+  description={`How much vertical you need to dunk at every height from 5'0 to 6'6, for men and women, on a 10 ft rim. Based on ANSUR II body measurements of ${(COEF.male.n + COEF.female.n).toLocaleString('en')} people.`}
+  basis={`Data: ANSUR II, ${(COEF.male.n + COEF.female.n).toLocaleString('en')} people`}
+  published={new Date(PUBLISHED)} updated={new Date(UPDATED)} sources={[SRC.nba, SRC.ansur]} faq={faq}
+  side={[{ h: 'Popular heights', links: [67, 68, 69, 70, 71, 72].map((h) => ({ title: `Can you dunk at ${heightLabel(h)}?`, url: heightUrl(h), meta: `${r1(at(h).dunk)} in vertical` })) }]}
+  related={[{ title: 'How tall do you have to be to dunk?', url: '/guides/how-tall-do-you-have-to-be-to-dunk/' }, { title: 'How long does it take to dunk?', url: '/guides/how-long-does-it-take-to-dunk/' }]}>
+  <Verdict slot="top" kicker="Vertical needed to dunk at 5'10, average man" big={`${r1(at(70).dunk)}`} unit=" in"
+    text="Every inch of height or reach takes about one inch off the vertical you need. Find your height below."
+    stats={[{ v: `${r1(at(66).dunk)} in`, l: "At 5'6" }, { v: `${r1(at(72).dunk)} in`, l: "At 6'0" }, { v: `${r1(at(76).dunk)} in`, l: "At 6'4" }]} />
+
+  <h2 id="men">Men: vertical needed by height</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Height</th><th>Average reach</th><th>To touch the rim</th><th>To dunk</th></tr></thead>
+    <tbody>{men.map((x) => <tr><td><a href={heightUrl(x.h)}>{heightLabel(x.h)} ({cm(x.h)} cm)</a></td><td>{ftIn(x.r, true)}</td><td>{r1(x.touch)} in</td><td><strong>{r1(x.dunk)} in</strong></td></tr>)}</tbody>
+  </table></div>
+
+  <h2 id="women">Women: vertical needed by height</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Height</th><th>Average reach</th><th>To touch the rim</th><th>To dunk</th></tr></thead>
+    <tbody>{women.map((x) => <tr><td><a href={heightUrlF(x.h)}>{heightLabel(x.h)} ({cm(x.h)} cm)</a></td><td>{ftIn(x.r, true)}</td><td>{r1(x.touch)} in</td><td><strong>{r1(x.dunk)} in</strong></td></tr>)}</tbody>
+  </table></div>
+
+  <h2 id="how">How the chart is built</h2>
+  <p>The rim is 10 feet (120 inches) high in the NBA rule book. To dunk, we count {CLEAR_IN} inches of fingertip clearance above it, a working assumption. The vertical you need is that target minus your standing reach.</p>
+  <p>Standing reach is estimated from ANSUR II, a public survey that measured {COEF.male.n.toLocaleString('en')} men and {COEF.female.n.toLocaleString('en')} women in the US Army. The details are on <a href="/methodology/">how we calculate</a>. Your own reach can be a few inches off the average, which is why each height page shows the range and the <a href="/tools/dunk-calculator/">dunk calculator</a> takes your measurements.</p>
+</Article>

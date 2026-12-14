@@ -1,0 +1,24 @@
+---
+/* Colonne de droite, collante sur ordinateur : l'app d'abord, puis du maillage interne vers les familles de pages et les outils. */
+import AppPromo from './AppPromo.astro';
+interface Link { title: string; url: string; meta?: string }
+interface Group { h: string; links: Link[] }
+interface Props { groups?: Group[]; promoTitle?: string; promoText?: string }
+const { groups = [], promoTitle, promoText } = Astro.props;
+const TOOLS: Group = { h: 'Free tools', links: [
+  { title: 'Dunk calculator', url: '/tools/dunk-calculator/', meta: 'Height, reach, vertical' },
+  { title: 'Vertical needed by height', url: '/dunk/', meta: 'Chart, men and women' },
+  { title: 'Standing reach by height', url: '/standing-reach/', meta: 'Measured averages' },
+  { title: 'Wingspan by height', url: '/wingspan/', meta: 'Measured averages' },
+] };
+const all = [...groups, TOOLS];
+---
+<aside class="side">
+  <div class="side-in">
+    <AppPromo title={promoTitle} text={promoText} />
+    {all.map((g) => <nav class="side-g" aria-label={g.h}>
+      <p class="side-h">{g.h}</p>
+      <ul>{g.links.map((l) => <li><a href={l.url}><span>{l.title}</span>{l.meta && <small>{l.meta}</small>}</a></li>)}</ul>
+    </nav>)}
+  </div>
+</aside>

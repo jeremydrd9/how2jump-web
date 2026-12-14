@@ -1,11 +1,11 @@
 ---
 /* Outil « Can I dunk? ». Les calculs sont dans src/lib/dunk.ts (mêmes formules que les pages par taille).
    `height` (pouces) préremplit la taille ; sinon le paramètre d'URL ?h=70 est lu. */
-interface Props { height?: number }
-const { height = 70 } = Astro.props;
+interface Props { height?: number; sex?: 'male' | 'female' }
+const { height = 70, sex = 'male' } = Astro.props;
 ---
 <div class="tool-wrap">
-<section class="tool" id="calc" data-height={height} aria-label="Dunk calculator">
+<section class="tool" id="calc" data-height={height} data-sex={sex} aria-label="Dunk calculator">
   <div class="units" role="group" aria-label="Units">
     <button type="button" data-unit="in" aria-pressed="true">ft / in</button>
     <button type="button" data-unit="cm" aria-pressed="false">cm</button>
@@ -33,7 +33,7 @@ const { height = 70 } = Astro.props;
     </div>
     <div class="f">
       <label for="c-sex">Estimate based on</label>
-      <select id="c-sex"><option value="male">Men's measurements</option><option value="female">Women's measurements</option></select>
+      <select id="c-sex"><option value="male" selected={sex === 'male'}>Men's measurements</option><option value="female" selected={sex === 'female'}>Women's measurements</option></select>
     </div>
     <div class="f">
       <label for="c-rim">Rim height</label>

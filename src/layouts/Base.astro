@@ -1,5 +1,6 @@
 ---
-import { APP_ID, CONTACT, NAME, SITE } from '../consts';
+import { APP_ID, CONTACT, IOS, NAME, RATING, SITE } from '../consts';
+import { heightLabel, heightUrl } from '../lib/dunk';
 interface Props { title: string; description: string; path: string; ogType?: string; noindex?: boolean; jsonLd?: object[] }
 const { title, description, path, ogType = 'website', noindex = false, jsonLd = [] } = Astro.props;
 const url = SITE + path;
@@ -32,16 +33,19 @@ const url = SITE + path;
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Montserrat:wght@500;600&display=swap">
-  <link rel="stylesheet" href="/site.css?v=4">
+  <link rel="stylesheet" href="/site.css?v=5">
 </head>
 <body>
 <header class="nav">
-  <div class="wrap nav-in">
+  <div class="wide nav-in">
     <a class="brand" href="/"><img src="/assets/favicon-64.png" width="32" height="32" alt="">{NAME}</a>
     <nav aria-label="Main">
-      <a href="/tools/dunk-calculator/">Dunk calculator</a>
+      <a href="/dunk/">Can I dunk?</a>
+      <a href="/standing-reach/">Standing reach</a>
+      <a href="/wingspan/">Wingspan</a>
+      <a href="/tools/dunk-calculator/">Calculator</a>
       <a href="/guides/">Guides</a>
-      <a class="nav-cta" href="/#download">Get the app</a>
+      <a class="nav-cta" href={IOS} target="_blank" rel="noopener" data-store="ios">Get the app</a>
     </nav>
   </div>
 </header>
@@ -49,17 +53,18 @@ const url = SITE + path;
   <slot />
 </main>
 <footer class="foot">
-  <div class="wrap foot-in">
-    <p><strong>{NAME}</strong> is an iPhone app that builds a personalized jump training plan. It does not provide medical advice.</p>
-    <p class="foot-links">
-      <a href="/tools/dunk-calculator/">Dunk calculator</a>
-      <a href="/guides/">Guides</a>
-      <a href="/about/">About and method</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/terms/">Terms</a>
-      <a href={'mailto:' + CONTACT}>{CONTACT}</a>
-    </p>
-    <p class="foot-c">© {new Date().getFullYear()} Bsr Labs</p>
+  <div class="wide">
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <a class="brand" href="/"><img src="/assets/favicon-64.png" width="28" height="28" alt="">{NAME}</a>
+        <p>The iPhone app that builds your vertical jump plan. Rated {RATING.value} on the App Store.</p>
+        <a class="btn small" href={IOS} target="_blank" rel="noopener" data-store="ios">Download on the App Store</a>
+      </div>
+      <nav aria-label="Can you dunk"><p>Can you dunk at</p>{[66, 67, 68, 69, 70, 71, 72].map((h) => <a href={heightUrl(h)}>{heightLabel(h)}</a>)}<a href="/dunk/">All heights</a></nav>
+      <nav aria-label="Body measurements"><p>Measurements</p><a href="/standing-reach/">Standing reach by height</a><a href="/wingspan/">Wingspan by height</a><a href="/dunk/women/5-6/">Can a girl dunk?</a><a href="/tools/dunk-calculator/">Dunk calculator</a></nav>
+      <nav aria-label="Site"><p>How2Jump</p><a href="/guides/">Guides</a><a href="/methodology/">How we calculate</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href={'mailto:' + CONTACT}>Contact</a></nav>
+    </div>
+    <p class="foot-c">© {new Date().getFullYear()} Bsr Labs. General information, not medical advice.</p>
   </div>
 </footer>
 <script is:inline src="/analytics.js?v=1" defer></script>

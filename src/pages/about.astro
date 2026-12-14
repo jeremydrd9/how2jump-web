@@ -1,10 +1,10 @@
 ---
 import Article from '../layouts/Article.astro';
 import { CONTACT } from '../consts';
-import { PUBLISHED } from '../lib/dunk';
+import { PUBLISHED, UPDATED } from '../lib/dunk';
 ---
 <Article kind="page" path="/about/" title="About How2Jump and How This Site Is Written" h1="About How2Jump and our method" description="Who makes How2Jump, how the dunk calculator is built, and the rules we follow when we write about jump training: sources read, no promises."
-  published={new Date(PUBLISHED)} updated={new Date(PUBLISHED)}>
+  published={new Date(PUBLISHED)} updated={new Date(UPDATED)}>
   <h2>Who we are</h2>
   <p>How2Jump is an iPhone app made by Bsr Labs. It builds a personalized 60-day jump training plan, analyzes your jump with body tracking and includes an AI coach. You can reach us at <a href={'mailto:' + CONTACT}>{CONTACT}</a>.</p>
   <h2>How we write</h2>

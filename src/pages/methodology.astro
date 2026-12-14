@@ -1,0 +1,38 @@
+---
+import Article from '../layouts/Article.astro';
+import { CLEAR_IN, COEF, PUBLISHED, SPAN, UPDATED, r1, reachErrIn, spanErrIn } from '../lib/dunk';
+import { SRC } from '../lib/sources';
+---
+<Article kind="page" path="/methodology/" title="How We Calculate: Reach, Wingspan and Vertical Needed to Dunk" h1="How we" h1Accent="calculate"
+  description="The data and formulas behind How2Jump's dunk, standing reach and wingspan pages: ANSUR II body measurements, the NBA rim height and our clearance assumption."
+  published={new Date(PUBLISHED)} updated={new Date(UPDATED)} sources={[SRC.ansur, SRC.nba, SRC.ferreira]}>
+  <h2 id="data">The data: ANSUR II</h2>
+  <p>Every reach and wingspan figure on this site comes from ANSUR II, the 2012 anthropometric survey of the US Army, published as open data by the Penn State Open Design Lab. It contains {COEF.male.n.toLocaleString('en')} men and {COEF.female.n.toLocaleString('en')} women, each measured on more than 90 dimensions by trained staff. We downloaded the public files and ran the calculations ourselves.</p>
+  <p>Limits: the people measured are adults serving in the US Army, not athletes and not teenagers. Heights below about 5'2 and above 6'5 for men, or below 4'11 and above 5'10 for women, have fewer than 15 people per inch. On those pages we use a formula fitted on the whole sample and say so.</p>
+
+  <h2 id="reach">Standing reach</h2>
+  <p>ANSUR II does not measure standing reach. We rebuild it as stature plus the overhead fingertip reach measured seated, minus sitting height: in other words, height plus how far the fingertips go above the head with one arm raised.</p>
+  <ul>
+    <li>From height alone, the typical error (residual standard deviation) is {r1(reachErrIn())} in for men and {r1(reachErrIn('female'))} in for women.</li>
+    <li>From height and wingspan, it falls to {r1(reachErrIn('male', true))} in and {r1(reachErrIn('female', true))} in.</li>
+    <li>On height pages we show the median of the people measured at that height (rounded to the nearest inch), plus the 10th and 90th percentiles.</li>
+  </ul>
+
+  <h2 id="wingspan">Wingspan</h2>
+  <p>Wingspan is the ANSUR II "span" measurement, fingertip to fingertip with arms stretched out. The fitted line is wingspan = {SPAN.male.h.toFixed(3)} × height {SPAN.male.a >= 0 ? '+' : '−'} {Math.abs(SPAN.male.a / 10).toFixed(1)} cm for men, with a typical error of {r1(spanErrIn())} in.</p>
+
+  <h2 id="dunk">Vertical needed to touch the rim and to dunk</h2>
+  <ul>
+    <li>Rim height: 10 feet (120 in) to the upper edge, NBA Rule No. 1.</li>
+    <li>To touch the rim: 120 in minus standing reach.</li>
+    <li>To dunk: 120 in plus {CLEAR_IN} in, minus standing reach. The {CLEAR_IN} inches of clearance are our working assumption for getting the ball over the rim, not a measured value.</li>
+  </ul>
+  <p>Vertical jump numbers depend on the method used to measure them. A 2010 study found that the way standing reach is taken changes the jump measured with a jump-and-reach test, so we recommend measuring the same way each time.</p>
+
+  <h2 id="editorial">Editorial rules</h2>
+  <ul>
+    <li>Every training figure comes from a study, a rule book or a public dataset we opened and read. Sources are listed on each page.</li>
+    <li>We do not promise results, and we say when no study answers a question.</li>
+    <li>Pages are written by the How2Jump team at Bsr Labs and updated when the data or the rules change. See <a href="/about/">about us</a>.</li>
+  </ul>
+</Article>

@@ -43,9 +43,43 @@ export function ftIn(inches: number, half = false): string {
   return `${ft}'${rest}"`;
 }
 
-/* Pages générées : premier lot de 10 tailles (5'5 à 6'2). */
+/* Envergure moyenne selon la taille : régression ANSUR II (span ~ stature), calculée le 14 déc 2026. */
+export const SPAN: Record<Sex, { a: number; h: number; sd: number }> = {
+  male: { a: 29.44, h: 1.01623, sd: 48.06 },
+  female: { a: -63.59, h: 1.05859, sd: 47.61 },
+};
+export function spanIn(heightIn: number, sex: Sex = 'male'): number {
+  const c = SPAN[sex];
+  return (c.a + c.h * heightIn * MM) / MM;
+}
+export const spanErrIn = (sex: Sex = 'male') => SPAN[sex].sd / MM;
+
+/* Mesures réelles par taille (pouce le plus proche), ANSUR II : effectif, puis 10e percentile, médiane, 90e percentile.
+   Seules les tailles avec au moins 15 personnes sont gardées (src/data/ansur-bins.json). */
+import BINS from '../data/ansur-bins.json';
+export interface Bin { n: number; span: [number, number, number]; reach: [number, number, number] }
+export function bin(heightIn: number, sex: Sex = 'male'): Bin | undefined {
+  return (BINS as Record<string, Record<string, Bin>>)[sex][String(heightIn)];
+}
+
+/* Familles de pages générées. */
 export const PUBLISHED = '2026-12-09';
-export const HEIGHTS = [65, 66, 67, 68, 69, 70, 71, 72, 73, 74];
+export const UPDATED = '2026-12-14';
+/** Dunk, hommes : 5'5 à 6'2 publiés le 9 déc, 5'0 à 6'6 depuis le 14 déc. */
+export const HEIGHTS = Array.from({ length: 19 }, (_, i) => 60 + i);
+/** Dunk, femmes : 4'11 à 6'0. */
+export const HEIGHTS_F = Array.from({ length: 14 }, (_, i) => 59 + i);
+/** Allonge et envergure : 5'0 à 6'8. */
+export const HEIGHTS_BODY = Array.from({ length: 21 }, (_, i) => 60 + i);
+export const FIRST_BATCH = [65, 66, 67, 68, 69, 70, 71, 72, 73, 74];
 export const heightSlug = (h: number) => `${Math.floor(h / 12)}-${h % 12}`;
 export const heightLabel = (h: number) => `${Math.floor(h / 12)}'${h % 12}`;
 export const heightUrl = (h: number) => `/dunk/${heightSlug(h)}/`;
+export const heightUrlF = (h: number) => `/dunk/women/${heightSlug(h)}/`;
+export const reachUrl = (h: number) => `/standing-reach/${heightSlug(h)}/`;
+export const spanUrl = (h: number) => `/wingspan/${heightSlug(h)}/`;
+/** Hauteurs voisines pour le maillage : 2 en dessous, 2 au-dessus. */
+export function around(list: number[], h: number, k = 2): number[] {
+  const i = list.indexOf(h);
+  return list.slice(Math.max(0, i - k), i).concat(list.slice(i + 1, i + 1 + k));
+}

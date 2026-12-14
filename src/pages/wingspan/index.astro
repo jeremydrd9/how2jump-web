@@ -1,0 +1,22 @@
+---
+import Article from '../../layouts/Article.astro';
+import { COEF, HEIGHTS_BODY, UPDATED, bin, cm, ftIn, heightLabel, spanIn, spanUrl } from '../../lib/dunk';
+import { SRC } from '../../lib/sources';
+const rows = HEIGHTS_BODY.map((h) => { const m = bin(h), f = bin(h, 'female'); return { h, m: m ? m.span[1] : spanIn(h), mn: m?.n, f: f ? f.span[1] : undefined }; });
+const faq = [
+  { q: 'What is the average wingspan by height?', a: 'Slightly longer than height for most men: about 3% on average in ANSUR II. The table gives the measured median at each height.' },
+  { q: 'How do I measure my wingspan?', a: 'Back to a wall, arms straight out at shoulder height, measure from one middle fingertip to the other.' },
+];
+---
+<Article kind="tool" path="/wingspan/" title="Average Wingspan by Height: Chart for Men and Women (Measured)" h1="Average wingspan" h1Accent="by height"
+  description={`Average wingspan at every height from 5'0 to 6'8, for men and women, from ANSUR II measurements of ${(COEF.male.n + COEF.female.n).toLocaleString('en')} people.`}
+  basis={`Data: ANSUR II, ${(COEF.male.n + COEF.female.n).toLocaleString('en')} people`}
+  published={new Date(UPDATED)} updated={new Date(UPDATED)} sources={[SRC.ansur, SRC.nba]} faq={faq}
+  side={[{ h: 'Popular heights', links: [68, 69, 70, 71, 72, 74].map((h) => ({ title: `Wingspan for ${heightLabel(h)}`, url: spanUrl(h) })) }]}>
+  <h2 id="chart">Wingspan by height</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Height</th><th>Men, median</th><th>Women, median</th></tr></thead>
+    <tbody>{rows.map((x) => <tr><td><a href={spanUrl(x.h)}>{heightLabel(x.h)} ({cm(x.h)} cm)</a></td><td><strong>{ftIn(x.m, true)}</strong>{!x.mn && ' (est.)'}</td><td>{x.f ? ftIn(x.f, true) : 'too few measured'}</td></tr>)}</tbody>
+  </table></div>
+  <p>Medians come from people measured at each height, rounded to the nearest inch. Where fewer than 15 people were measured, the value comes from the formula fitted on the whole sample and is marked "est.". Method: <a href="/methodology/">how we calculate</a>.</p>
+</Article>

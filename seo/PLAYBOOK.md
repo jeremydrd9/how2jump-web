@@ -40,16 +40,27 @@ Un guide par exécution. Mieux vaut un guide en `draft: true` qu'un guide bâcl�
 
 ## Pages générées
 
-- **Dunk par taille** : `HEIGHTS` dans `src/lib/dunk.ts`. En ligne : 65 à 74 pouces (5'5 à 6'2). Prochain lot : 59 à 64 et 75 à 76 (8 pages). Uniquement après feu vert de la revue.
-- **Plus tard** (chacune demande un outil ou des normes sourcées) : allonge par taille, détente moyenne par âge et sexe, hauteur du panier par âge.
-- Un lot nouveau n'arrive jamais avant que le précédent soit indexé (règle des 70 %).
+Structure depuis le 14 déc 2026 (refonte sur le modèle de lovi.care) : chaque page de données a une ligne de provenance sous le titre (données, nombre de sources, date, lien « How we calculate »), un bloc réponse en haut (`Verdict.astro`), une colonne de droite collante avec l'app (QR code, bouton, note réelle) et du maillage interne (`Sidebar.astro`), puis questions, sources et encart app en bas. Les pages de données utilisent les mesures réelles d'ANSUR II par pouce (`src/data/ansur-bins.json`, au moins 15 personnes) et la formule seulement en dehors, en le disant.
+
+| Famille | Adresse | Tailles en ligne |
+|---|---|---|
+| Dunk, hommes | `/dunk/5-10/` | 5'0 à 6'6 (`HEIGHTS`) |
+| Dunk, femmes | `/dunk/women/5-6/` | 4'11 à 6'0 (`HEIGHTS_F`) |
+| Allonge debout | `/standing-reach/5-10/` | 5'0 à 6'8 (`HEIGHTS_BODY`) |
+| Envergure | `/wingspan/5-10/` | 5'0 à 6'8 (`HEIGHTS_BODY`) |
+| Pages index | `/dunk/`, `/standing-reach/`, `/wingspan/` | tableaux complets |
+
+- Décision du 14 déc 2026 (Jérémy) : élargir tout de suite, car 19 pages sur 20 étaient indexées en 5 jours et les pages par taille portaient presque toutes les impressions (5'7, 5'8, 6'2 en tête, positions 6 à 15).
+- **Pas de nouvelle famille ni de nouvelles tailles avant le 11 janvier 2027.** Ensuite, règle des 70 % : un nouveau lot seulement si 70 % des adresses de plus de 14 jours ont des impressions.
+- **Familles suivantes**, dans l'ordre, chacune avec des normes sourcées : « is a X inch vertical good » (20 à 40 pouces, normes du guide « what is a good vertical jump »), détente moyenne par âge (10 à 18 ans, seulement si des normes publiées existent pour chaque âge), hauteur du panier par âge et ligue, tailles en centimètres (« can you dunk at 180cm »).
+- Jamais de jugement de niveau sans source (pas de « elite », « average jump » inventés).
 
 ## Revue hebdomadaire
 
 1. **Search Console** : si un connecteur donne accès aux données de how2jump.com (Pushrank, ou les outils GSC d'Ahrefs), lis-les en lecture seule : pages, puis requêtes. Sinon écris-le dans le rapport, ne devine aucun chiffre, garde le rythme de la semaine précédente.
 2. **Indexation** : parmi les adresses du sitemap (`https://how2jump.com/sitemap.xml`) publiées depuis plus de 14 jours, compte celles qui ont au moins une impression.
 3. **Rythme** :
-   - jusqu'au 6 janvier 2027 : 2 guides par semaine, aucun nouveau lot de pages générées ;
+   - jusqu'au 11 janvier 2027 : 2 guides par semaine, aucun nouveau lot de pages générées ;
    - ensuite, 70 % ou plus d'indexation : prochain lot de pages générées et 3 guides par semaine ;
    - entre 40 et 70 % : 2 guides par semaine, pas de lot ;
    - moins de 40 % : pas de nouvelle page générée, on enrichit les pages existantes les plus pauvres.
