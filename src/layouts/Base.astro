@@ -4,6 +4,8 @@ import { heightLabel, heightUrl } from '../lib/dunk';
 interface Props { title: string; description: string; path: string; ogType?: string; noindex?: boolean; jsonLd?: object[] }
 const { title, description, path, ogType = 'website', noindex = false, jsonLd = [] } = Astro.props;
 const url = SITE + path;
+const sec = path.startsWith('/dunk/') ? 'dunk' : path.startsWith('/standing-reach/') || path.startsWith('/wingspan/') ? 'body' : path.startsWith('/tools/') ? 'calc' : path.startsWith('/guides/') ? 'guides' : '';
+const cur = (k: string) => (sec === k ? 'page' : undefined);
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -33,20 +35,24 @@ const url = SITE + path;
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Montserrat:wght@500;600&display=swap">
-  <link rel="stylesheet" href="/site.css?v=5">
+  <link rel="stylesheet" href="/site.css?v=6">
 </head>
 <body>
 <header class="nav">
   <div class="wide nav-in">
     <a class="brand" href="/"><img src="/assets/favicon-64.png" width="32" height="32" alt="">{NAME}</a>
-    <nav aria-label="Main">
-      <a href="/dunk/">Can I dunk?</a>
-      <a href="/standing-reach/">Standing reach</a>
-      <a href="/wingspan/">Wingspan</a>
-      <a href="/tools/dunk-calculator/">Calculator</a>
-      <a href="/guides/">Guides</a>
-      <a class="nav-cta" href={IOS} target="_blank" rel="noopener" data-store="ios">Get the app</a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="/dunk/" aria-current={cur('dunk')}><b>Can I dunk?</b><small>Vertical needed at your height</small></a>
+      <a href="/standing-reach/" aria-current={sec === 'body' && path.startsWith('/standing-reach/') ? 'page' : undefined}><b>Standing reach</b><small>Average reach by height</small></a>
+      <a href="/wingspan/" aria-current={sec === 'body' && path.startsWith('/wingspan/') ? 'page' : undefined}><b>Wingspan</b><small>Average wingspan by height</small></a>
+      <a href="/tools/dunk-calculator/" aria-current={cur('calc')}><b>Dunk calculator</b><small>Use your own measurements</small></a>
+      <a href="/guides/" aria-current={cur('guides')}><b>Guides</b><small>Training, measuring, dunking</small></a>
+      <a class="nav-app" href={IOS} target="_blank" rel="noopener" data-store="ios"><img src="/assets/favicon-64.png" width="40" height="40" alt=""><span><b>Get How2Jump</b><small>On the App Store · {RATING.value}★</small></span></a>
     </nav>
+    <div class="nav-end">
+      <a class="nav-cta" href={IOS} target="_blank" rel="noopener" data-store="ios">Get the app</a>
+      <button class="nav-burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+    </div>
   </div>
 </header>
 <main>
@@ -68,5 +74,6 @@ const url = SITE + path;
   </div>
 </footer>
 <script is:inline src="/analytics.js?v=1" defer></script>
+<script is:inline src="/ui.js?v=1" defer></script>
 </body>
 </html>

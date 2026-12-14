@@ -58,7 +58,7 @@ if (faq.length) jsonLd.push({ '@context': 'https://schema.org', '@type': 'FAQPag
       <article class="article">
         {lead && <p class="lead">{lead}</p>}
         <slot name="top" />
-        {kind !== 'page' && <a class="mcta" href={IOS} target="_blank" rel="noopener" data-store="ios"><img src="/assets/favicon-64.png" width="36" height="36" alt=""><span><b>{promoTitle ?? 'Train for your dunk'}</b><small>How2Jump · {RATING.value}★ on the App Store</small></span><i>Get</i></a>}
+        {kind !== 'page' && <a class="mcta" href={IOS} target="_blank" rel="noopener" data-store="ios"><img src="/assets/favicon-64.png" width="36" height="36" alt=""><span><b>{promoTitle ?? 'Train for your dunk'}</b><small>{RATING.value}★ on the App Store</small></span><i>Get</i></a>}
         {summary.length > 0 && <aside class="tldr">
           <p class="tldr-h">In short</p>
           <ul>{summary.map((x) => <li>{x}</li>)}</ul>

@@ -1,0 +1,40 @@
+// Petites interactions du site : menu mobile et ouverture fluide des questions (details).
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Menu mobile
+  var btn = document.querySelector('.nav-burger'), nav = document.querySelector('.nav');
+  if (btn && nav) {
+    var set = function (open) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); document.documentElement.classList.toggle('menu-open', open); };
+    btn.addEventListener('click', function () { set(!nav.classList.contains('open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    nav.querySelectorAll('.nav-links a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+  }
+
+  // Questions : la hauteur s'anime au lieu de sauter
+  document.querySelectorAll('details').forEach(function (d) {
+    var s = d.querySelector('summary'); if (!s) return;
+    var body = document.createElement('div'); body.className = 'd-body';
+    while (s.nextSibling) body.appendChild(s.nextSibling);
+    d.appendChild(body);
+    var anim = null;
+    s.addEventListener('click', function (e) {
+      if (reduce || !body.animate) return;
+      e.preventDefault();
+      if (anim) anim.cancel();
+      var opening = !d.classList.contains('is-open');
+      if (opening) d.open = true;
+      var h = body.scrollHeight;
+      d.classList.toggle('is-open', opening);
+      anim = body.animate(
+        opening ? [{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }] : [{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+        { duration: opening ? 260 : 200, easing: 'cubic-bezier(.2,.7,.2,1)' }
+      );
+      var mine = anim;
+      var done = function () { if (anim !== mine) return; mine.cancel(); anim = null; if (!opening) d.open = false; };
+      anim.onfinish = done;
+      setTimeout(done, (opening ? 260 : 200) + 80); // filet si l'onglet est en arrière-plan
+    });
+    if (d.open) d.classList.add('is-open');
+  });
+})();

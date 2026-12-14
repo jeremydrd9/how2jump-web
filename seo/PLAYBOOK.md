@@ -71,3 +71,9 @@ Structure depuis le 14 déc 2026 (refonte sur le modèle de lovi.care) : chaque 
 ## Ce qui est en ligne (au 9 déc 2026)
 
 Accueil, outil `/tools/dunk-calculator/`, 10 pages `/dunk/<taille>/`, 3 guides, À propos, confidentialité, conditions. Note de domaine Ahrefs : 0. Concurrents spécialisés : 7 à 28 de note ; calculateurs généralistes (Omni Calculator 83, The Hoops Geek 51). Plan complet : `STRATEGIE-SEO.md`.
+
+## Rythme de publication (avis vérifiés le 14 déc 2026)
+
+- Google ne pénalise pas le volume en soi : la règle « scaled content abuse » (mars 2024) vise les pages faites pour manipuler le classement sans aider l'utilisateur, quel que soit leur nombre. John Mueller (2017, 2023) : publier des milliers de pages d'un coup n'est pas un problème si elles sont utiles, mais elles mettront du temps à être classées.
+- Pour un site neuf, Mueller conseille plutôt moins de pages au départ (2020) : Google doit d'abord comprendre ce que le site apporte, et ne les indexera pas toutes tout de suite.
+- Donc : chaque page générée doit porter une donnée propre (mesures réelles à cette taille, fourchette, tableaux), jamais un simple changement de chiffre dans un texte identique. Lots par paliers, au rythme de l'indexation (règle des 70 %).
