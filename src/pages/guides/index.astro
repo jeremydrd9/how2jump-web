@@ -6,20 +6,21 @@ import { TOPICS, TOPIC_ORDER } from '../../lib/topics';
 const guides = (await getCollection('guides')).filter((g) => !g.data.draft).sort((a, b) => +b.data.updated - +a.data.updated || a.id.localeCompare(b.id));
 const poles = TOPIC_ORDER.map((t) => ({ t, ...TOPICS[t], list: guides.filter((g) => g.data.topic === t) })).filter((p) => p.list.length);
 ---
-<Base title="Jump Higher and Dunk: Guides Backed by Studies | How2Jump" description="Guides on dunking, jump training, technique and measuring your vertical, written from published studies and official rules. Sources on every page." path="/guides/">
+<Base title="Jump Higher Guides: Technique, Physical and Mental | How2Jump" description="Guides to jump higher and dunk, in three parts: technique, physical training and the mental side. Written from published studies, with sources on every page." path="/guides/">
   <div class="page wide">
     <header class="phead">
       <ol class="crumbs"><li><a href="/">Home</a></li><li aria-current="page">Guides</li></ol>
       <h1>Guides to <span class="accent">jump higher</span></h1>
-      <p class="byline">Every figure comes from a study, an official rule book or a public dataset, listed on each page. <a href="/methodology/">How we work</a></p>
-      <nav class="poles-nav" aria-label="Topics">{poles.map((p) => <a href={'#' + p.t}>{p.name}<span>{p.list.length}</span></a>)}</nav>
+      <p class="lead">Three parts of the same jump: how you move, what your body can produce, and what you focus on. Every figure comes from a study or a public dataset, listed on each page. <a href="/methodology/">How we work</a></p>
+      <nav class="poles-nav" aria-label="Parts">{poles.map((p) => <a href={'#' + p.t}>{p.name}<span>{p.list.length}</span></a>)}</nav>
     </header>
-    {poles.map((p, i) => <section class="pole" id={p.t}>
-      <div class="pole-head">
-        <img src={p.image} alt={p.alt} width="1200" height="675" loading={i === 0 ? 'eager' : 'lazy'} decoding="async">
-        <div><h2>{p.name}</h2><p>{p.blurb}</p></div>
+    {poles.map((p, i) => <section class={'pole reveal' + (i % 2 ? ' flip' : '')} id={p.t}>
+      <img class="pic" src={p.image} alt={p.alt} width="1000" height="1000" loading={i === 0 ? 'eager' : 'lazy'} decoding="async">
+      <div>
+        <h2>{p.name}</h2>
+        <p class="sub">{p.blurb}</p>
+        <ul class="g-list">{p.list.map((g) => <li><a href={`/guides/${g.id}/`}><b>{g.data.h1 ?? g.data.title}</b><span>{g.data.description}</span></a></li>)}</ul>
       </div>
-      <div class="cards three">{p.list.map((g) => <a class="card" href={`/guides/${g.id}/`}><b>{g.data.h1 ?? g.data.title}</b><span>{g.data.description}</span></a>)}</div>
     </section>)}
     <AppCard />
   </div>

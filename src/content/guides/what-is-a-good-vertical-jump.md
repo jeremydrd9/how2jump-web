@@ -10,7 +10,7 @@ summary:
   - "Across 3,610 NBA draft combine players from 2000 to 2018, drafted players averaged 70.8 to 76.5 cm (27.9 to 30.1 in) standing and 81.1 to 91.9 cm (31.9 to 36.2 in) with a run up, depending on position."
   - "In a national Canadian survey, jumping height started to decline after adolescence in both sexes."
   - "A 15 inch standing jump is around the median for a 15 to 16 year old boy in one large survey, but it is less than half of what an average 5'10 man needs to dunk by our estimate."
-topic: measure
+topic: physical
 published: 2026-12-11
 updated: 2026-12-14
 sources:

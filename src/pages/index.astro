@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import AppCard from '../components/AppCard.astro';
 import { IOS, ORG, RATING, SITE } from '../consts';
 import { heightLabel, heightUrl, reachUrl, spanUrl } from '../lib/dunk';
-import { TOPICS, TOPIC_ORDER } from '../lib/topics';
+import { TOPICS, TOPIC_ORDER, TOOLS } from '../lib/topics';
 const guides = (await getCollection('guides')).filter((g) => !g.data.draft);
 const poles = TOPIC_ORDER.map((t) => ({ t, ...TOPICS[t], list: guides.filter((g) => g.data.topic === t) })).filter((p) => p.list.length);
 
@@ -53,12 +53,13 @@ const APPLE = 'M16.37 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.
   </section>
 
   <section class="band"><div class="wide">
+    <p class="kicker center">Free tools</p>
     <h2 class="center">Your height, in numbers</h2>
     <p class="center sub">Measured averages from 6,068 people and the vertical you need on a 10 ft rim. Pick your height.</p>
     <div class="hub">
-      <div class="hub-c"><h3>Can you dunk?</h3><p>Vertical needed to touch the rim and to dunk.</p><div class="chips">{[66, 67, 68, 69, 70, 71, 72, 73, 74].map((h) => <a href={heightUrl(h)}>{heightLabel(h)}</a>)}</div><p style="margin:12px 0 0"><a class="link" href="/dunk/">All heights, men and women</a></p></div>
-      <div class="hub-c"><h3>Standing reach</h3><p>How high you reach flat-footed, measured.</p><div class="chips">{[66, 67, 68, 69, 70, 71, 72, 73, 74].map((h) => <a href={reachUrl(h)}>{heightLabel(h)}</a>)}</div><p style="margin:12px 0 0"><a class="link" href="/standing-reach/">Standing reach chart</a></p></div>
-      <div class="hub-c"><h3>Wingspan</h3><p>Average wingspan and ape index at your height.</p><div class="chips">{[66, 67, 68, 69, 70, 71, 72, 73, 74].map((h) => <a href={spanUrl(h)}>{heightLabel(h)}</a>)}</div><p style="margin:12px 0 0"><a class="link" href="/wingspan/">Wingspan chart</a></p></div>
+      <div class="hub-c reveal"><h3>Can you dunk?</h3><p>Vertical needed to touch the rim and to dunk.</p><div class="chips">{[66, 67, 68, 69, 70, 71, 72, 73, 74].map((h) => <a href={heightUrl(h)}>{heightLabel(h)}</a>)}</div><p style="margin:12px 0 0"><a class="link" href="/dunk/">All heights, men and women</a></p></div>
+      <div class="hub-c reveal"><h3>Standing reach</h3><p>How high you reach flat-footed, measured.</p><div class="chips">{[66, 67, 68, 69, 70, 71, 72, 73, 74].map((h) => <a href={reachUrl(h)}>{heightLabel(h)}</a>)}</div><p style="margin:12px 0 0"><a class="link" href="/standing-reach/">Standing reach chart</a></p></div>
+      <div class="hub-c reveal"><h3>Wingspan</h3><p>Average wingspan and ape index at your height.</p><div class="chips">{[66, 67, 68, 69, 70, 71, 72, 73, 74].map((h) => <a href={spanUrl(h)}>{heightLabel(h)}</a>)}</div><p style="margin:12px 0 0"><a class="link" href="/wingspan/">Wingspan chart</a></p></div>
     </div>
     <p class="center"><a class="btn ghost" href="/tools/dunk-calculator/">Use your own measurements in the dunk calculator</a></p>
   </div></section>
@@ -68,22 +69,23 @@ const APPLE = 'M16.37 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.
     <ol class="steps">{STEPS.map((x, i) => <li><span class="n">{i + 1}</span><b>{x.h}</b><p>{x.p}</p></li>)}</ol>
   </section>
 
-  <section class="wide feats">
-    {FEATURES.map((f, i) => <div class={'feat' + (i % 2 ? ' flip' : '')}>
+  <section class="wide feats" id="app">
+    {FEATURES.map((f, i) => <div class={'feat reveal' + (i % 2 ? ' flip' : '')}>
       <div class="feat-txt"><h2>{f.h}</h2><p>{f.p}</p></div>
       <div class="feat-img"><img src={f.img} width="574" height="830" alt={f.alt} loading="lazy" decoding="async"></div>
     </div>)}
     <div class="duo">
-      <div class="tile"><span class="pill">Jump analysis</span><h3>Real-time jump analysis with AI body tracking</h3><p>Film your jump. Get actionable feedback and targeted drills to improve your jump mechanics.</p></div>
-      <div class="tile"><span class="pill">AI coach</span><h3>Your personal AI coach, 24/7</h3><p>Get advice tailored to your body and your goals anytime you need help.</p></div>
+      <div class="tile reveal"><span class="pill">Jump analysis</span><h3>Real-time jump analysis with AI body tracking</h3><p>Film your jump. Get actionable feedback and targeted drills to improve your jump mechanics.</p></div>
+      <div class="tile reveal"><span class="pill">AI coach</span><h3>Your personal AI coach, 24/7</h3><p>Get advice tailored to your body and your goals anytime you need help.</p></div>
     </div>
   </section>
 
   <section class="wide">
-    <h2 class="center">Guides to jump higher</h2>
-    <p class="center sub">Dunking, training, technique and measuring, written from published studies. Sources on every page.</p>
-    <div class="poles">{poles.map((p) => <a class="pole-card" href={`/guides/#${p.t}`}>
-      <img src={p.image} alt={p.alt} width="1200" height="675" loading="lazy" decoding="async">
+    <p class="kicker center">Guides</p>
+    <h2 class="center">Technique, physical, mental</h2>
+    <p class="center sub">The three parts of a higher jump, written from published studies. Sources on every page.</p>
+    <div class="poles">{poles.map((p) => <a class="pole-card reveal" href={`/guides/#${p.t}`}>
+      <img src={p.image} alt={p.alt} width="1000" height="1000" loading="lazy" decoding="async">
       <span><b>{p.name}</b><small>{p.list.length} {p.list.length > 1 ? 'guides' : 'guide'} · {p.blurb}</small></span>
     </a>)}</div>
     <p class="center"><a class="btn ghost" href="/guides/">All guides</a></p>

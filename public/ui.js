@@ -50,3 +50,12 @@
     if (d.open) d.classList.add('is-open');
   });
 })();
+
+/* Apparition douce des blocs marqués .reveal (une seule fois). */
+window.__ui = 1;
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();

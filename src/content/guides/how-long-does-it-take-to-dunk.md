@@ -10,7 +10,7 @@ summary:
   - "In 32 studies on 818 basketball players, program length and weekly frequency did not predict the size of the gains."
   - "A gap of 2 inches on a 28 inch vertical is about 7%, which is within the average gain reported for one training program."
   - "A dunk needs about 6 inches more than touching the rim, plus approach and ball control, which a jump test does not measure."
-topic: dunk
+topic: physical
 published: 2026-12-09
 updated: 2026-12-14
 sources:

@@ -10,7 +10,7 @@ summary:
   - "Standing reach is about 1.29 times height on average in men, with a typical error of 1.75 inches."
   - "With a 30 inch vertical, the height needed to dunk with an average reach is about 6'2."
   - "Arm length can move the vertical you need by several inches at the same height."
-topic: dunk
+topic: physical
 published: 2026-12-09
 updated: 2026-12-14
 sources:

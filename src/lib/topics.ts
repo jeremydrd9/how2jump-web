@@ -1,9 +1,16 @@
-/* Pôles des guides : menu du haut, page /guides/ et fil d'Ariane. Les images sont dans public/assets/topics/. */
-export type Topic = 'dunk' | 'training' | 'technique' | 'measure';
-export const TOPICS: Record<Topic, { name: string; menu: string; blurb: string; image: string; alt: string }> = {
-  dunk: { name: 'Dunking', menu: 'Dunk guides', blurb: 'What it takes to dunk at your height, and how long it takes.', image: '/assets/topics/dunk.webp', alt: 'A player dunking on an outdoor hoop' },
-  training: { name: 'Training', menu: 'Training guides', blurb: 'Exercises and programs that raise your vertical, from the studies.', image: '/assets/topics/training.webp', alt: 'An athlete doing a box jump in a gym' },
-  technique: { name: 'Technique', menu: 'Technique guides', blurb: 'Approach, takeoff and arm swing: the part of the jump you can fix fastest.', image: '/assets/topics/technique.webp', alt: 'A player taking the last steps of a running approach' },
-  measure: { name: 'Measure and benchmarks', menu: 'Measure your jump', blurb: 'How to measure your vertical and what counts as a good one.', image: '/assets/topics/measure.webp', alt: 'An athlete touching a vertical jump measuring device' },
+/* Pôles des guides : menu du haut, page /guides/ et fil d'Ariane. Visuels aux couleurs de l'app dans public/assets/topics/. */
+export type Topic = 'technique' | 'physical' | 'mental';
+export const TOPICS: Record<Topic, { name: string; blurb: string; image: string; alt: string }> = {
+  technique: { name: 'Technique', blurb: 'Approach, takeoff, arm swing: how you turn the jump you have into height.', image: '/assets/topics/technique.webp', alt: 'How2Jump technique pillars: approach and footwork, jump mechanics, arms and timing, common mistakes' },
+  physical: { name: 'Physical', blurb: 'Strength, power, training plans, and the numbers that tell you where you stand.', image: '/assets/topics/physical.webp', alt: 'How2Jump 60-day jump program, week by week schedule' },
+  mental: { name: 'Mental', blurb: 'What you focus on during the jump, and how to stay consistent with training.', image: '/assets/topics/mental.webp', alt: 'An external focus cue, reach for the rim, compared with an internal cue, extend your knees' },
 };
-export const TOPIC_ORDER: Topic[] = ['dunk', 'training', 'technique', 'measure'];
+export const TOPIC_ORDER: Topic[] = ['technique', 'physical', 'mental'];
+
+/* Outils interactifs et pages de données. */
+export const TOOLS = [
+  { t: 'Dunk calculator', d: 'Enter your height, reach and vertical: see your gap to the rim.', u: '/tools/dunk-calculator/' },
+  { t: 'Can I dunk at my height?', d: 'Vertical needed to dunk, from 4\'11 to 6\'6, men and women.', u: '/dunk/' },
+  { t: 'Standing reach by height', d: 'How high people reach flat-footed, measured on 6,068 adults.', u: '/standing-reach/' },
+  { t: 'Wingspan by height', d: 'Average wingspan and ape index at your height.', u: '/wingspan/' },
+];
