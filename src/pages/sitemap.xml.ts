@@ -9,7 +9,7 @@ export const GET: APIRoute = async () => {
   const last = guides.map((g) => iso(g.data.updated)).sort().pop() ?? PUBLISHED;
   const urls: [string, string, number][] = [
     ['/', UPDATED, 1.0], ['/tools/dunk-calculator/', UPDATED, 0.9], ['/dunk/', UPDATED, 0.9], ['/standing-reach/', UPDATED, 0.8], ['/wingspan/', UPDATED, 0.8],
-    ['/guides/', last, 0.8], ['/methodology/', UPDATED, 0.4], ['/about/', UPDATED, 0.3], ['/privacy/', PUBLISHED, 0.2], ['/terms/', PUBLISHED, 0.2],
+    ['/guides/', last, 0.8], ['/tools/', last, 0.8], ['/methodology/', UPDATED, 0.4], ['/about/', UPDATED, 0.3], ['/privacy/', PUBLISHED, 0.2], ['/terms/', PUBLISHED, 0.2],
     ...HEIGHTS.map((h) => [heightUrl(h), UPDATED, FIRST_BATCH.includes(h) ? 0.7 : 0.6] as [string, string, number]),
     ...HEIGHTS_F.map((h) => [heightUrlF(h), UPDATED, 0.6] as [string, string, number]),
     ...HEIGHTS_BODY.map((h) => [reachUrl(h), UPDATED, 0.6] as [string, string, number]),

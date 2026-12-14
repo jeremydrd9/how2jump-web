@@ -10,3 +10,7 @@
 - 4 nouveaux guides (basket, meilleurs exercices, toucher le cercle sans dunker, saut avec élan vs sans élan), 8 au total, classés en 4 pôles (dunk, entraînement, technique, mesure).
 - App intégrée dans le texte des 8 guides ; preuve rééquilibrée (Jiménez-Reyes 2017 vs Lindberg 2021 et Solberg 2025).
 - Images de pôle, page Guides par pôle, captures de l app dans les guides, accueil mobile resserré, bandeau mobile « How2Jump app / Get the app ».
+
+## 2026-12-14 (3)
+- Structure Outils / Guides (technique, physique, mental), page /tools/, guide mental vertical-jump-cues (15 sources, effet faible et discuté).
+- Visuels Canva/IA retirés : tuiles de marque de l app + 2 visuels dessinés maison (mental, outils), apparition douce au défilement.
