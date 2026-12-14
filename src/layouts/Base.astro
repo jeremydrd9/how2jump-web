@@ -1,11 +1,33 @@
 ---
 import { APP_ID, CONTACT, IOS, NAME, RATING, SITE } from '../consts';
+import { getCollection } from 'astro:content';
 import { heightLabel, heightUrl } from '../lib/dunk';
+import { TOPICS, TOPIC_ORDER } from '../lib/topics';
 interface Props { title: string; description: string; path: string; ogType?: string; noindex?: boolean; jsonLd?: object[] }
 const { title, description, path, ogType = 'website', noindex = false, jsonLd = [] } = Astro.props;
 const url = SITE + path;
 const sec = path.startsWith('/dunk/') ? 'dunk' : path.startsWith('/standing-reach/') || path.startsWith('/wingspan/') ? 'body' : path.startsWith('/tools/') ? 'calc' : path.startsWith('/guides/') ? 'guides' : '';
 const cur = (k: string) => (sec === k ? 'page' : undefined);
+const allGuides = (await getCollection('guides')).filter((g) => !g.data.draft);
+const byTopic = (t: string) => allGuides.filter((g) => g.data.topic === t).sort((a, b) => +b.data.updated - +a.data.updated);
+/* Menu en trois pôles. Chaque entrée : titre + une ligne qui dit à quoi elle sert. */
+const MENU = [
+  { key: 'dunk', label: 'Dunk', items: [
+    { t: 'Can I dunk at my height?', d: 'Vertical needed, 5\'0 to 6\'6', u: '/dunk/' },
+    { t: 'Can a girl dunk?', d: 'Women, 4\'11 to 6\'0', u: '/dunk/#women' },
+    { t: 'Dunk calculator', d: 'Use your own measurements', u: '/tools/dunk-calculator/' },
+    ...byTopic('dunk').slice(0, 3).map((g) => ({ t: g.data.h1 ?? g.data.title, d: 'Guide', u: `/guides/${g.id}/` })),
+  ] },
+  { key: 'train', label: 'Jump higher', items: TOPIC_ORDER.filter((t) => t !== 'dunk' && t !== 'measure').flatMap((t) => [
+    ...byTopic(t).slice(0, 3).map((g) => ({ t: g.data.h1 ?? g.data.title, d: TOPICS[t].name, u: `/guides/${g.id}/` })),
+  ]).concat([{ t: 'All guides', d: 'Training, technique, dunking, measuring', u: '/guides/' }]) },
+  { key: 'body', label: 'Measurements', items: [
+    { t: 'Standing reach by height', d: 'Measured averages, men and women', u: '/standing-reach/' },
+    { t: 'Wingspan by height', d: 'Average wingspan and ape index', u: '/wingspan/' },
+    ...byTopic('measure').slice(0, 3).map((g) => ({ t: g.data.h1 ?? g.data.title, d: 'Guide', u: `/guides/${g.id}/` })),
+  ] },
+];
+const menuOn = (key: string) => (key === 'dunk' && (sec === 'dunk' || sec === 'calc')) || (key === 'body' && sec === 'body') || (key === 'train' && sec === 'guides');
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -35,19 +57,19 @@ const cur = (k: string) => (sec === k ? 'page' : undefined);
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Montserrat:wght@500;600&display=swap">
-  <link rel="stylesheet" href="/site.css?v=6">
+  <link rel="stylesheet" href="/site.css?v=8">
 </head>
 <body>
 <header class="nav">
   <div class="wide nav-in">
     <a class="brand" href="/"><img src="/assets/favicon-64.png" width="32" height="32" alt="">{NAME}</a>
     <nav class="nav-links" id="nav-links" aria-label="Main">
-      <a href="/dunk/" aria-current={cur('dunk')}><b>Can I dunk?</b><small>Vertical needed at your height</small></a>
-      <a href="/standing-reach/" aria-current={sec === 'body' && path.startsWith('/standing-reach/') ? 'page' : undefined}><b>Standing reach</b><small>Average reach by height</small></a>
-      <a href="/wingspan/" aria-current={sec === 'body' && path.startsWith('/wingspan/') ? 'page' : undefined}><b>Wingspan</b><small>Average wingspan by height</small></a>
-      <a href="/tools/dunk-calculator/" aria-current={cur('calc')}><b>Dunk calculator</b><small>Use your own measurements</small></a>
-      <a href="/guides/" aria-current={cur('guides')}><b>Guides</b><small>Training, measuring, dunking</small></a>
-      <a class="nav-app" href={IOS} target="_blank" rel="noopener" data-store="ios"><img src="/assets/favicon-64.png" width="40" height="40" alt=""><span><b>Get How2Jump</b><small>On the App Store · {RATING.value}★</small></span></a>
+      {MENU.map((g) => <div class={'nav-g' + (menuOn(g.key) ? ' on' : '')}>
+        <button class="nav-top" type="button" aria-expanded="false">{g.label}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        <div class="nav-panel">{g.items.map((i) => <a href={i.u} aria-current={i.u === path ? 'page' : undefined}><b>{i.t}</b><small>{i.d}</small></a>)}</div>
+      </div>)}
+      <a class="nav-plain" href="/guides/" aria-current={cur('guides')}>Guides</a>
+      <a class="nav-app" href={IOS} target="_blank" rel="noopener" data-store="ios"><img src="/assets/favicon-64.png" width="40" height="40" alt=""><span><b>How2Jump app</b><small>Jump training on iPhone · {RATING.value}★</small></span></a>
     </nav>
     <div class="nav-end">
       <a class="nav-cta" href={IOS} target="_blank" rel="noopener" data-store="ios">Get the app</a>
@@ -74,6 +96,6 @@ const cur = (k: string) => (sec === k ? 'page' : undefined);
   </div>
 </footer>
 <script is:inline src="/analytics.js?v=1" defer></script>
-<script is:inline src="/ui.js?v=1" defer></script>
+<script is:inline src="/ui.js?v=2" defer></script>
 </body>
 </html>

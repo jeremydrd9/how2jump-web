@@ -1,0 +1,16 @@
+---
+import { IOS } from '../consts';
+/* Trois vraies captures de l'app, placées dans le fil d'un guide : ce que l'app fait, sans promesse. */
+const F = [
+  { img: '/assets/app/program.webp', w: 900, h: 882, h3: 'A plan from your numbers', p: 'Your jump, your goal and your training history set the 60-day program and its daily workouts.' },
+  { img: '/assets/app/film-your-jump.webp', w: 720, h: 904, h3: 'Film your jump', p: 'Body tracking follows your takeoff and landing on video, so you see your own technique. Subscription.' },
+  { img: '/assets/app/progress.webp', w: 900, h: 878, h3: 'Track every test', p: 'Each retest goes in one place, with new recommendations as your jump changes.' },
+];
+---
+<section class="appfeats" aria-label="The How2Jump app">
+  <p class="appfeats-k">Inside the How2Jump app</p>
+  <div class="appfeats-g">
+    {F.map((f) => <figure><img src={f.img} width={f.w} height={f.h} alt="" loading="lazy" decoding="async"><figcaption><b>{f.h3}</b><span>{f.p}</span></figcaption></figure>)}
+  </div>
+  <a class="btn small" href={IOS} target="_blank" rel="noopener" data-store="ios">Get the app</a>
+</section>

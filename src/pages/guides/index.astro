@@ -2,15 +2,25 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import AppCard from '../../components/AppCard.astro';
-const guides = (await getCollection('guides')).filter((g) => !g.data.draft).sort((a, b) => +b.data.published - +a.data.published || a.id.localeCompare(b.id));
+import { TOPICS, TOPIC_ORDER } from '../../lib/topics';
+const guides = (await getCollection('guides')).filter((g) => !g.data.draft).sort((a, b) => +b.data.updated - +a.data.updated || a.id.localeCompare(b.id));
+const poles = TOPIC_ORDER.map((t) => ({ t, ...TOPICS[t], list: guides.filter((g) => g.data.topic === t) })).filter((p) => p.list.length);
 ---
-<Base title="Jump Higher and Dunk: Sourced Guides | How2Jump" description="Guides on vertical jump and dunking, written from published studies and official rules. What is known, what is not, and what to do next." path="/guides/">
-  <header class="phead"><div class="wrap">
-    <h1>Guides</h1>
-    <p class="lead">Each guide answers one question about jumping higher or dunking. Every figure comes from a study, an official rule book or a public dataset, listed at the bottom of the page.</p>
-  </div></header>
-  <div class="wrap article">
-    <div class="cards">{guides.map((g) => <a class="card" href={`/guides/${g.id}/`}><b>{g.data.h1 ?? g.data.title}</b><span>{g.data.description}</span></a>)}</div>
+<Base title="Jump Higher and Dunk: Guides Backed by Studies | How2Jump" description="Guides on dunking, jump training, technique and measuring your vertical, written from published studies and official rules. Sources on every page." path="/guides/">
+  <div class="page wide">
+    <header class="phead">
+      <ol class="crumbs"><li><a href="/">Home</a></li><li aria-current="page">Guides</li></ol>
+      <h1>Guides to <span class="accent">jump higher</span></h1>
+      <p class="byline">Every figure comes from a study, an official rule book or a public dataset, listed on each page. <a href="/methodology/">How we work</a></p>
+      <nav class="poles-nav" aria-label="Topics">{poles.map((p) => <a href={'#' + p.t}>{p.name}<span>{p.list.length}</span></a>)}</nav>
+    </header>
+    {poles.map((p, i) => <section class="pole" id={p.t}>
+      <div class="pole-head">
+        <img src={p.image} alt={p.alt} width="1200" height="675" loading={i === 0 ? 'eager' : 'lazy'} decoding="async">
+        <div><h2>{p.name}</h2><p>{p.blurb}</p></div>
+      </div>
+      <div class="cards three">{p.list.map((g) => <a class="card" href={`/guides/${g.id}/`}><b>{g.data.h1 ?? g.data.title}</b><span>{g.data.description}</span></a>)}</div>
+    </section>)}
     <AppCard />
   </div>
 </Base>

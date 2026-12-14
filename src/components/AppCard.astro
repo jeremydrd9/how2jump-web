@@ -1,8 +1,8 @@
 ---
 import { IOS } from '../consts';
 /* Encart de l'app : icône, promesse, ce que fait l'app (fonctions réelles de la fiche App Store), bouton App Store. */
-interface Props { title?: string; text?: string; id?: string }
-const { title = 'A personalized program made for you', text = 'A 60-day plan tailored to your body, your level, and your jump profile.', id } = Astro.props;
+interface Props { title?: string; text?: string; id?: string; shot?: { src: string; w: number; h: number; alt: string } }
+const { title = 'A personalized program made for you', text = 'A 60-day plan tailored to your body, your level, and your jump profile.', id, shot = { src: '/assets/program.webp', w: 574, h: 830, alt: 'Your program screen in the How2Jump app' } } = Astro.props;
 const BULLETS = ['Daily workouts that make you jump higher', 'Real-time jump analysis with AI body tracking', 'Your personal AI coach, 24/7'];
 ---
 <aside class="appcard" id={id}>
@@ -22,5 +22,5 @@ const BULLETS = ['Daily workouts that make you jump higher', 'Real-time jump ana
   </a>
   <p class="appcard-note">Free to download. The personalized plan and jump analysis require a subscription.</p>
   </div>
-  <img class="appcard-shot" src="/assets/program.webp" width="574" height="830" alt="Your program screen in the How2Jump app" loading="lazy" decoding="async">
+  <img class="appcard-shot" src={shot.src} width={shot.w} height={shot.h} alt={shot.alt} loading="lazy" decoding="async">
 </aside>

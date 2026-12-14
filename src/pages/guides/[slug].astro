@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Article from '../../layouts/Article.astro';
+import { TOPICS } from '../../lib/topics';
 import { CLEAR_IN, RIM_IN, heightLabel, heightUrl, needIn, r1, reachIn } from '../../lib/dunk';
 export async function getStaticPaths() {
   const all = (await getCollection('guides')).filter((g) => !g.data.draft);
@@ -12,9 +13,18 @@ const d = entry.data;
 const toc = headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text }));
 const related = d.related.map((id) => all.find((g) => g.id === id)).filter((g) => !!g).map((g) => ({ title: g!.data.h1 ?? g!.data.title, url: `/guides/${g!.id}/` }));
 related.push({ title: 'Dunk calculator: can you dunk?', url: '/tools/dunk-calculator/' });
-const side = [{ h: 'Can you dunk at your height?', links: [67, 68, 69, 70, 71, 72].map((h) => ({ title: `Can you dunk at ${heightLabel(h)}?`, url: heightUrl(h), meta: `${r1(needIn(reachIn(h), RIM_IN, CLEAR_IN))} in vertical to dunk` })) }];
+const T = TOPICS[d.topic];
+const SHOTS = {
+  dunk: { src: '/assets/app/analysis.webp', w: 900, h: 1002, alt: 'Jump analysis screens in the How2Jump app' },
+  training: { src: '/assets/app/program.webp', w: 900, h: 882, alt: 'Program screens in the How2Jump app' },
+  technique: { src: '/assets/app/film-your-jump.webp', w: 720, h: 904, alt: 'Filming a jump with the How2Jump app' },
+  measure: { src: '/assets/app/progress.webp', w: 900, h: 878, alt: 'Progress screen in the How2Jump app' },
+};
+const same = all.filter((g) => g.data.topic === d.topic && g.id !== entry.id).map((g) => ({ title: g.data.h1 ?? g.data.title, url: `/guides/${g.id}/`, meta: T.name }));
+const side = [...(same.length ? [{ h: `More ${T.name.toLowerCase()} guides`, links: same.slice(0, 5) }] : []),{ h: 'Can you dunk at your height?', links: [67, 68, 69, 70, 71, 72].map((h) => ({ title: `Can you dunk at ${heightLabel(h)}?`, url: heightUrl(h), meta: `${r1(needIn(reachIn(h), RIM_IN, CLEAR_IN))} in vertical to dunk` })) }];
 ---
 <Article path={`/guides/${entry.id}/`} title={d.title} description={d.description} h1={d.h1 ?? d.title} lead={d.lead} summary={d.summary} toc={toc}
-  published={d.published} updated={d.updated} crumbs={[{ name: 'Guides', url: '/guides/' }]} sources={d.sources} faq={d.faq} related={related} side={side}>
+  published={d.published} updated={d.updated} crumbs={[{ name: 'Guides', url: '/guides/' }, { name: T.name, url: `/guides/#${d.topic}` }]} sources={d.sources} faq={d.faq} related={related} side={side} shot={SHOTS[d.topic]}
+  cover={{ src: d.image ?? T.image, alt: T.alt, w: 1200, h: 675 }}>
   <Content />
 </Article>

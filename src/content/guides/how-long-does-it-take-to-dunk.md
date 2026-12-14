@@ -10,8 +10,9 @@ summary:
   - "In 32 studies on 818 basketball players, program length and weekly frequency did not predict the size of the gains."
   - "A gap of 2 inches on a 28 inch vertical is about 7%, which is within the average gain reported for one training program."
   - "A dunk needs about 6 inches more than touching the rim, plus approach and ball control, which a jump test does not measure."
+topic: dunk
 published: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-14
 sources:
   - title: "Does plyometric training improve vertical jump height? A meta-analytical review (2007)"
     publisher: "Markovic G, British Journal of Sports Medicine"
@@ -31,6 +32,15 @@ sources:
   - title: "ANSUR II: anthropometric survey of US Army personnel, public data files"
     publisher: "Penn State Open Design Lab"
     url: "https://www.openlab.psu.edu/ansur2/"
+  - title: "Effectiveness of an Individualized Training Based on Force-Velocity Profiling during Jumping (2017)"
+    publisher: "Jiménez-Reyes P et al., Frontiers in Physiology"
+    url: "https://pubmed.ncbi.nlm.nih.gov/28119624/"
+  - title: "Should we individualize training based on force-velocity profiling to improve physical performance in athletes? (2021)"
+    publisher: "Lindberg K et al., Scandinavian Journal of Medicine & Science in Sports"
+    url: "https://pubmed.ncbi.nlm.nih.gov/34473848/"
+  - title: "Force-velocity profile based training to improve vertical jump performance a systematic review and meta analysis (2025)"
+    publisher: "Solberg P et al., Scientific Reports"
+    url: "https://pubmed.ncbi.nlm.nih.gov/40593873/"
 faq:
   - q: "How long does it take to dunk a basketball?"
     a: "No study gives a number. It depends on the gap between your current vertical and the vertical you need. A gap of about 2 inches is in the range of the average gain from one plyometric program. A gap of 8 inches is several times that."
@@ -70,8 +80,6 @@ So the vertical you need is 126 inches minus your standing reach. Your gap is th
 
 The reach values are estimates from the ANSUR II survey of US Army personnel. Yours may differ by a couple of inches, which changes the gap by the same amount. The [dunk calculator](/tools/dunk-calculator/) does this with your own numbers, and [how to measure your vertical jump at home](/guides/how-to-measure-vertical-jump-at-home/) explains how to get them.
 
-> **Your gap, your plan.** How2Jump builds a 60-day program from your profile and your goal, and updates it as you log sessions. [Get the app](/#download).
-
 ## Step 2: what training studies report
 
 Four reviews that pool many studies give a consistent picture.
@@ -85,6 +93,8 @@ Four reviews that pool many studies give a consistent picture.
 **But length is not a simple dial.** In the basketball review, training duration, weekly frequency and total number of sessions did not predict the size of the gains. Doing more does not automatically give more.
 
 **Lifting helps as well.** A 2022 review of 16 studies with 427 participants found that weightlifting training and plyometric training produced similar improvements in jump height. Weightlifting training improved it more than traditional resistance training.
+
+**Does a plan matched to you work better?** Whether a program matched to your profile beats a standard one is not settled. In a 2017 study of 84 people, programs built from each person's force-velocity profile improved squat jump in everyone who followed them, while one classic program for all gave more variable results. But a 2021 trial in 40 team sport athletes found no significant difference between profile-based and standard training over 10 weeks, and a 2025 review that pooled 4 studies found similar jump gains with both. What is not in doubt is that people start from different places: a different jump, a different reach, a different gap to the rim. A plan that starts from your own numbers and goal, and tracks how they change, is the practical way to handle that. That is how the 60-day plan in [How2Jump](/#download) works.
 
 ## Step 3: compare your gap with those gains
 
@@ -105,6 +115,8 @@ Read this table with care. An average hides people who gained more and people wh
 Touching the rim is the milestone most players reach first, so it is a useful marker. By our working assumption, a dunk needs about 6 more inches.
 
 If you touch the rim with a 30 inch vertical, 6 inches is a 20% increase. That is more than twice the average gain reported for one plyometric program. If you can already grab the rim, part of the 6 inches is done, and the rest may be technique: a better approach, a cleaner takeoff, a firmer grip on the ball.
+
+Technique is personal too. Your build and your arms are not those of the player in the highlight video, so copying their details only goes so far. Filming your own jump shows what your approach and takeoff actually look like, and How2Jump's jump analysis does this with body tracking on your video, as part of the subscription.
 
 Ball control is the part that a vertical test never shows. A dunk with a small ball or with a lob can come before a dunk with a full size ball off the dribble. Practicing on a lower rim lets you work on that part while your jump improves.
 

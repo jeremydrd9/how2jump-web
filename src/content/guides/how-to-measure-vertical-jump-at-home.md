@@ -10,8 +10,9 @@ summary:
   - "In a study of 20 men, an iPhone app using flight time agreed with a force platform within about 1 cm."
   - "A jump-and-reach test gives higher numbers than a flight time test, so the two should not be compared."
   - "In 18 elite volleyball players, using an arm swing increased jump height by 38%."
+topic: measure
 published: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-14
 sources:
   - title: "Reach height and jump displacement: implications for standardization of reach determination (2010)"
     publisher: "Ferreira LC et al., Journal of Strength and Conditioning Research"
@@ -28,6 +29,15 @@ sources:
   - title: "Official Rules, Rule No. 1: Court Dimensions, Equipment"
     publisher: "National Basketball Association"
     url: "https://official.nba.com/rule-no-1-court-dimensions-equipment/"
+  - title: "Effectiveness of an Individualized Training Based on Force-Velocity Profiling during Jumping (2017)"
+    publisher: "Jiménez-Reyes P et al., Frontiers in Physiology"
+    url: "https://pubmed.ncbi.nlm.nih.gov/28119624/"
+  - title: "Should we individualize training based on force-velocity profiling to improve physical performance in athletes? (2021)"
+    publisher: "Lindberg K et al., Scandinavian Journal of Medicine & Science in Sports"
+    url: "https://pubmed.ncbi.nlm.nih.gov/34473848/"
+  - title: "Force-velocity profile based training to improve vertical jump performance a systematic review and meta analysis (2025)"
+    publisher: "Solberg P et al., Scientific Reports"
+    url: "https://pubmed.ncbi.nlm.nih.gov/40593873/"
 faq:
   - q: "How do you measure vertical jump at home without equipment?"
     a: "Use a wall. Mark your standing reach with chalk or tape, jump next to the wall and mark the highest point you touch. The distance between the two marks is your vertical jump."
@@ -107,7 +117,7 @@ Some apps do the frame counting for you. The best studied one uses exactly the f
 
 That result applies to that app, that phone and careful frame selection. It does not prove that every jump app is accurate. Before you trust one, compare it with your own slow motion count on a few jumps.
 
-The How2Jump app includes jump analysis with body tracking, which follows your movement on video. It needs a subscription.
+Video is also how you work on technique. Every body jumps a little differently, so filming and analyzing your own jump shows you your takeoff and landing, not someone else's. [How2Jump](/#download) includes jump analysis with body tracking, which follows your movement on video. It needs a subscription.
 
 ## Which jump should you test?
 
@@ -123,4 +133,4 @@ Once you have a vertical and a standing reach, add them. A regulation rim is 10 
 
 Then retest under the same conditions every few weeks: same method, same time of day, same warm-up. A change of 1 cm from one day to the next is noise. A change that holds over several tests is progress. To see what kind of progress studies report, read [how long it takes to dunk](/guides/how-long-does-it-take-to-dunk/).
 
-> **Tracking by hand gets old.** How2Jump logs your sessions and shows your progress day by day, with new recommendations as you improve.
+What you do between two tests is where the plan comes in. Whether a program matched to your profile beats a standard one is not settled. In a 2017 study of 84 people, programs built from each person's force-velocity profile improved squat jump in everyone who followed them, while one classic program for all gave more variable results. But a 2021 trial in 40 team sport athletes found no significant difference between profile-based and standard training over 10 weeks, and a 2025 review that pooled 4 studies found similar jump gains with both. So the safe point is simpler: start from your own measured numbers and goal, and check them again. How2Jump builds its 60-day plan from your profile, and its progress tracking keeps each retest in one place.

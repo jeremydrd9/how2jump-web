@@ -11,6 +11,18 @@
     nav.querySelectorAll('.nav-links a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
   }
 
+  // Groupes du menu : clic pour ouvrir (mobile, clavier, tactile), un seul ouvert à la fois
+  var groups = document.querySelectorAll('.nav-g');
+  groups.forEach(function (g) {
+    var b = g.querySelector('.nav-top');
+    b.addEventListener('click', function () {
+      var open = !g.classList.contains('open');
+      groups.forEach(function (o) { o.classList.remove('open'); o.querySelector('.nav-top').setAttribute('aria-expanded', 'false'); });
+      g.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open));
+    });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.nav-g') && window.innerWidth > 980) groups.forEach(function (o) { o.classList.remove('open'); }); });
+
   // Questions : la hauteur s'anime au lieu de sauter
   document.querySelectorAll('details').forEach(function (d) {
     var s = d.querySelector('summary'); if (!s) return;

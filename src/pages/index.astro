@@ -4,7 +4,9 @@ import Base from '../layouts/Base.astro';
 import AppCard from '../components/AppCard.astro';
 import { IOS, ORG, RATING, SITE } from '../consts';
 import { heightLabel, heightUrl, reachUrl, spanUrl } from '../lib/dunk';
+import { TOPICS, TOPIC_ORDER } from '../lib/topics';
 const guides = (await getCollection('guides')).filter((g) => !g.data.draft);
+const poles = TOPIC_ORDER.map((t) => ({ t, ...TOPICS[t], list: guides.filter((g) => g.data.topic === t) })).filter((p) => p.list.length);
 
 /* Titres repris de l'app (onboarding et écran d'accueil). */
 const FEATURES = [
@@ -78,9 +80,13 @@ const APPLE = 'M16.37 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.
   </section>
 
   <section class="wide">
-    <h2 class="center">Guides</h2>
-    <p class="center sub">Written from published studies and official rules. Sources on every page.</p>
-    <div class="cards three">{guides.map((g) => <a class="card" href={`/guides/${g.id}/`}><i class="pill">Guide</i><b>{g.data.h1 ?? g.data.title}</b><span>{g.data.description}</span><em>Read the guide →</em></a>)}</div>
+    <h2 class="center">Guides to jump higher</h2>
+    <p class="center sub">Dunking, training, technique and measuring, written from published studies. Sources on every page.</p>
+    <div class="poles">{poles.map((p) => <a class="pole-card" href={`/guides/#${p.t}`}>
+      <img src={p.image} alt={p.alt} width="1200" height="675" loading="lazy" decoding="async">
+      <span><b>{p.name}</b><small>{p.list.length} {p.list.length > 1 ? 'guides' : 'guide'} · {p.blurb}</small></span>
+    </a>)}</div>
+    <p class="center"><a class="btn ghost" href="/guides/">All guides</a></p>
   </section>
 
   <section class="wrap faq">

@@ -24,7 +24,11 @@ Les guides doivent être repris tels quels par Google et par les assistants IA :
 - **Corps** : 1 200 à 2 000 mots (900 minimum technique). 5 à 8 intertitres de niveau 2 formulés comme les recherches réelles. Chaque section commence par sa réponse. Au moins un tableau et une liste. Les chiffres portent leur unité et leur origine dans la phrase (« dans une revue de 26 études »).
 - **Notre différence** : un chiffre recalculé par nous (avec `src/lib/dunk.ts` ou ANSUR II), ou une section « ce que personne n'a montré ». Sans cela le guide n'apporte rien.
 - **Fin** : FAQ de 5 à 7 questions tirées des suggestions Google, réponses de 2 à 4 phrases ; 4 à 15 sources aux titres exacts ; au moins 3 liens internes avec une ancre descriptive (outil `/tools/dunk-calculator/`, pages `/dunk/5-10/` etc., autres guides).
-- **L'app, deux ou trois fois**, en encadré (`> **Accroche.** Texte.`), rattachée à ce que le lecteur vient de lire. Le premier encadré contient un lien vers `/#download`. Fonctions réelles à citer, et seulement celles-là : plan personnalisé de 60 jours, entraînements quotidiens, analyse du saut par suivi du corps (abonnement), coach IA, suivi des progrès. Jamais de promesse de gain.
+- **L'app dans le texte, pas seulement en encadré** (demande de Jérémy, 14 déc 2026). Le texte amène l'app là où elle répond au problème qu'il vient de décrire, en une ou deux phrases, avec un lien `/#download` la première fois. Angles à utiliser quand ils collent au sujet, toujours appuyés sur une source lue :
+  - chacun part d'un point différent (détente, allonge, écart au cercle, passé sportif), donc un plan qui part de tes chiffres et de ton objectif, puis suit tes progrès, est l'approche pratique → le plan de 60 jours de How2Jump. Attention : la supériorité d'un programme individualisé n'est PAS établie (Jiménez-Reyes 2017 pour, mais Lindberg 2021 et la méta-analyse Solberg 2025 trouvent des gains comparables) ; ne jamais écrire qu'un plan personnalisé bat un programme générique ;
+  - la technique se corrige en se filmant et en analysant son propre saut, pas en copiant un modèle → l'analyse du saut de How2Jump (suivi du corps sur vidéo, abonnement) ;
+  - mesurer, s'entraîner, remesurer → le suivi des progrès.
+  En plus, un ou deux encadrés (`> **Accroche.** Texte.`). Fonctions réelles à citer, et seulement celles-là : plan personnalisé de 60 jours, entraînements quotidiens, analyse du saut par suivi du corps (abonnement), coach IA, suivi des progrès. Jamais de promesse de gain, jamais « remplace un coach ».
 
 ## Écrire un guide
 
@@ -32,7 +36,7 @@ Les guides doivent être repris tels quels par Google et par les assistants IA :
 2. **Demande** : suggestions Google en anglais (`curl -s -A 'Mozilla/5.0' 'https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q=REQUETE'`), sur la requête du sujet et ses variantes (« how », « can », « does », « vs », la requête suivie d'une espace). Note les formulations exactes : elles donnent le titre, les intertitres et la FAQ.
 3. **Sources** : cherche et lis 4 à 15 sources. PubMed : `esearch` puis `efetch` en `rettype=abstract` pour lire les résumés. Relève tailles d'échantillon, chiffres, limites.
 4. **Modèle** : lis `src/content/guides/how-long-does-it-take-to-dunk.md` pour le ton et la structure.
-5. **Fichier** : `src/content/guides/<slug>.md`, slug calqué sur la recherche principale. `related` liste 2 slugs de guides existants.
+5. **Fichier** : `src/content/guides/<slug>.md`, slug calqué sur la recherche principale. `related` liste 2 slugs de guides existants. `topic` vaut `dunk`, `training`, `technique` ou `measure` (pôle du menu).
 6. **Publier** : `npm run build`, puis `git add -A ':!.DS_Store'`, commit en anglais (`feat: guide, <sujet>` puis une ligne vide et `Co-Authored-By: Claude <noreply@anthropic.com>`), `git push origin main`. Attends le déploiement (`gh run watch`), puis vérifie que l'adresse répond 200.
 7. **Tracer** : dans `seo/backlog.json`, passe le sujet à `done` avec la date et l'adresse. Ajoute une ligne à `seo/LOG.md` : date, ce qui est publié, ce qui est resté sans source.
 

@@ -5,6 +5,7 @@
 import Base from './Base.astro';
 import AppCard from '../components/AppCard.astro';
 import Sidebar from '../components/Sidebar.astro';
+import AppFeatures from '../components/AppFeatures.astro';
 import { IOS, ORG, RATING, SITE } from '../consts';
 interface Crumb { name: string; url: string }
 interface Link { title: string; url: string; meta?: string }
@@ -21,8 +22,11 @@ interface Props {
   promoTitle?: string; promoText?: string;
   /** guide : article. tool : outil ou page de données. page : page simple. */
   kind?: 'guide' | 'tool' | 'page';
+  /** Image d'en-tête (guides) et capture de l'encart app final. */
+  cover?: { src: string; alt: string; w: number; h: number };
+  shot?: { src: string; w: number; h: number; alt: string };
 }
-const { path, title, description, h1, h1Accent, lead, published, updated, crumbs = [], sources = [], faq = [], related = [], summary = [], toc = [], basis, side = [], promoTitle, promoText, kind = 'guide' } = Astro.props;
+const { path, title, description, h1, h1Accent, lead, published, updated, crumbs = [], sources = [], faq = [], related = [], summary = [], toc = [], basis, side = [], promoTitle, promoText, kind = 'guide', cover, shot } = Astro.props;
 const url = SITE + path;
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 const date = new Intl.DateTimeFormat('en', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(updated);
@@ -54,11 +58,12 @@ if (faq.length) jsonLd.push({ '@context': 'https://schema.org', '@type': 'FAQPag
         <span> · <a href="/methodology/">How we calculate</a></span>
       </p>
     </header>
+    {cover && <figure class="cover"><img src={cover.src} alt={cover.alt} width={cover.w} height={cover.h} fetchpriority="high" decoding="async"></figure>}
     <div class="cols">
       <article class="article">
         {lead && <p class="lead">{lead}</p>}
         <slot name="top" />
-        {kind !== 'page' && <a class="mcta" href={IOS} target="_blank" rel="noopener" data-store="ios"><img src="/assets/favicon-64.png" width="36" height="36" alt=""><span><b>{promoTitle ?? 'Train for your dunk'}</b><small>{RATING.value}★ on the App Store</small></span><i>Get</i></a>}
+        {kind !== 'page' && <a class="mcta" href={IOS} target="_blank" rel="noopener" data-store="ios"><img src="/assets/favicon-64.png" width="36" height="36" alt=""><span><b>How2Jump app</b><small>Jump training on iPhone · {RATING.value}★</small></span><i>Get the app</i></a>}
         {summary.length > 0 && <aside class="tldr">
           <p class="tldr-h">In short</p>
           <ul>{summary.map((x) => <li>{x}</li>)}</ul>
@@ -68,6 +73,7 @@ if (faq.length) jsonLd.push({ '@context': 'https://schema.org', '@type': 'FAQPag
           <ol>{toc.map((h) => <li><a href={'#' + h.slug}>{h.text}</a></li>)}{faq.length > 0 && <li><a href="#faq">Questions and answers</a></li>}</ol>
         </nav>}
         <slot />
+        {kind === 'guide' && <AppFeatures />}
         {faq.length > 0 && <>
           <h2 id="faq">Questions and answers</h2>
           {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
@@ -84,6 +90,6 @@ if (faq.length) jsonLd.push({ '@context': 'https://schema.org', '@type': 'FAQPag
       </article>
       <Sidebar groups={side} promoTitle={promoTitle} promoText={promoText} />
     </div>
-    {kind !== 'page' && <AppCard />}
+    {kind !== 'page' && <AppCard shot={shot} />}
   </div>
 </Base>

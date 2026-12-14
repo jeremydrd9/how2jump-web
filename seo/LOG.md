@@ -5,3 +5,8 @@
 - 2026-12-12 : site republié depuis le dépôt jeremydrd9/how2jump-web (certificat bloqué sur how2jump-site, support GitHub refusé en plan gratuit). Certificat émis, Enforce HTTPS activé, http redirige en 301. Sitemap soumis dans la Search Console : succès, 20 pages découvertes.
 - 2026-12-13 : revue hebdo. Site et sitemap en 200 (20 adresses). Search Console illisible (Pushrank sans projet how2jump.com, Ahrefs plan insuffisant). Indexation non mesurable (pages de moins de 14 jours). Rythme : 2 guides par semaine, pas de lot. 16 sujets todo. Rapport : seo/reports/2026-12-13.md.
 - 2026-12-14 : refonte de la structure (modèle lovi.care) : colonne app collante avec QR code, ligne de provenance, bloc réponse, page « How we calculate », nouveau menu et pied de page. Pages générées : dunk hommes 5'0 à 6'6 (19), dunk femmes 4'11 à 6'0 (14), allonge debout 5'0 à 6'8 (21), envergure 5'0 à 6'8 (21), 3 pages index. Titres et descriptions refaits à partir des requêtes Search Console (can a 5'7 person dunk, can you dunk at 5 11, standing reach). Search Console au 14 déc : 85 impressions, 0 clic, position moyenne 12,6, 19 pages indexées sur 21.
+
+## 2026-12-14 (2)
+- 4 nouveaux guides (basket, meilleurs exercices, toucher le cercle sans dunker, saut avec élan vs sans élan), 8 au total, classés en 4 pôles (dunk, entraînement, technique, mesure).
+- App intégrée dans le texte des 8 guides ; preuve rééquilibrée (Jiménez-Reyes 2017 vs Lindberg 2021 et Solberg 2025).
+- Images de pôle, page Guides par pôle, captures de l app dans les guides, accueil mobile resserré, bandeau mobile « How2Jump app / Get the app ».

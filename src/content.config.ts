@@ -17,6 +17,10 @@ const guides = defineCollection({
     sources: z.array(z.object({ title: z.string(), publisher: z.string(), url: z.string().url() })).min(2),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).min(3),
     related: z.array(z.string()).default([]),
+    /* Pôle du guide, pour le menu et la page /guides/ : dunk, training (entraînement), technique, measure (mesures et repères). */
+    topic: z.enum(['dunk', 'training', 'technique', 'measure']),
+    /* Image d'en-tête facultative, chemin sous public/ (ex. /assets/guides/xxx.webp). */
+    image: z.string().optional(),
   }),
 });
 export const collections = { guides };

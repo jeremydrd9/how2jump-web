@@ -10,8 +10,9 @@ summary:
   - "Across 3,610 NBA draft combine players from 2000 to 2018, drafted players averaged 70.8 to 76.5 cm (27.9 to 30.1 in) standing and 81.1 to 91.9 cm (31.9 to 36.2 in) with a run up, depending on position."
   - "In a national Canadian survey, jumping height started to decline after adolescence in both sexes."
   - "A 15 inch standing jump is around the median for a 15 to 16 year old boy in one large survey, but it is less than half of what an average 5'10 man needs to dunk by our estimate."
+topic: measure
 published: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-14
 sources:
   - title: "Vertical Jump and Leg Power Normative Data for Colombian Schoolchildren Aged 9-17.9 Years: The FUPRECOL Study (2017)"
     publisher: "Ramírez-Vélez R et al., Journal of Strength and Conditioning Research"
@@ -43,6 +44,15 @@ sources:
   - title: "ANSUR II: anthropometric survey of US Army personnel, public data files"
     publisher: "Penn State Open Design Lab"
     url: "https://www.openlab.psu.edu/ansur2/"
+  - title: "Effectiveness of an Individualized Training Based on Force-Velocity Profiling during Jumping (2017)"
+    publisher: "Jiménez-Reyes P et al., Frontiers in Physiology"
+    url: "https://pubmed.ncbi.nlm.nih.gov/28119624/"
+  - title: "Should we individualize training based on force-velocity profiling to improve physical performance in athletes? (2021)"
+    publisher: "Lindberg K et al., Scandinavian Journal of Medicine & Science in Sports"
+    url: "https://pubmed.ncbi.nlm.nih.gov/34473848/"
+  - title: "Force-velocity profile based training to improve vertical jump performance a systematic review and meta analysis (2025)"
+    publisher: "Solberg P et al., Scientific Reports"
+    url: "https://pubmed.ncbi.nlm.nih.gov/40593873/"
 faq:
   - q: "What is a good vertical jump for a 15 year old?"
     a: "In a survey of 3,705 untrained Ecuadorian teenagers, the median standing jump at 15 to 16 was 39 cm (15.4 in) for boys and 28 cm (11 in) for girls. The top quarter started at 47 cm (18.5 in) for boys and 33 cm (13 in) for girls. Other surveys with other devices give somewhat different numbers."
@@ -90,8 +100,6 @@ The Ecuadorian survey is the most detailed for the ages that people search most 
 | 95th (talented) | 40 cm (15.7 in) | 42 cm (16.5 in) | 47 cm (18.5 in) | 57 cm (22.4 in) |
 
 Each group had between 854 and 983 teenagers. The inch values are our conversions. The study found higher jumps in urban boys than in rural boys, and differences by socioeconomic level and ethnic group, so a different country can give different cutoffs.
-
-> **Know where you stand.** How2Jump starts from your own profile and goal, builds a 60-day plan around it and tracks your progress as you train. [Get the app](/#download).
 
 ## Average vertical jump for men and women
 
@@ -141,7 +149,7 @@ A regulation rim is 10 feet (120 inches) high in the NBA rule book. We estimate 
 
 Put the two tables side by side. A 15 to 16 year old boy at the 95th percentile of the Ecuadorian survey jumps 22.4 inches standing. An average 5'10 man would need about 36 inches to dunk by our estimate, which is close to the run up average of a drafted NBA point guard. A run up adds height compared with a standing jump, as the combine data show, but the gap stays large.
 
-This is why "good" and "enough to dunk" should not be confused. You can be in the top quarter for your age and still be far from the rim. Pages such as [dunking at 5'10](/dunk/5-10/) and [dunking at 6'0](/dunk/6-0/) give the full numbers by height, and the [dunk calculator](/tools/dunk-calculator/) uses your own height and reach.
+This is why "good" and "enough to dunk" should not be confused. You can be in the top quarter for your age and still be far from the rim. How best to close that gap is still debated. Whether a program matched to your profile beats a standard one is not settled. In a 2017 study of 84 people, programs built from each person's force-velocity profile improved squat jump in everyone who followed them, while one classic program for all gave more variable results. But a 2021 trial in 40 team sport athletes found no significant difference between profile-based and standard training over 10 weeks, and a 2025 review that pooled 4 studies found similar jump gains with both. What is certain is that the gap itself differs from person to person, with age, height, reach and current jump. The 60-day plan in [How2Jump](/#download) starts from your own numbers and goal, and tracks your progress as you train. Pages such as [dunking at 5'10](/dunk/5-10/) and [dunking at 6'0](/dunk/6-0/) give the full numbers by height, and the [dunk calculator](/tools/dunk-calculator/) uses your own height and reach.
 
 > **Turn your number into a plan.** How2Jump gives you daily workouts and an AI coach to answer questions along the way, so you can work on your jump between two tests.
 

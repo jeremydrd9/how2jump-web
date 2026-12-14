@@ -10,8 +10,9 @@ summary:
   - "Standing reach is about 1.29 times height on average in men, with a typical error of 1.75 inches."
   - "With a 30 inch vertical, the height needed to dunk with an average reach is about 6'2."
   - "Arm length can move the vertical you need by several inches at the same height."
+topic: dunk
 published: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-14
 sources:
   - title: "Official Rules, Rule No. 1: Court Dimensions, Equipment"
     publisher: "National Basketball Association"
@@ -25,6 +26,15 @@ sources:
   - title: "Reach height and jump displacement: implications for standardization of reach determination (2010)"
     publisher: "Ferreira LC et al., Journal of Strength and Conditioning Research"
     url: "https://pubmed.ncbi.nlm.nih.gov/20508464/"
+  - title: "Effectiveness of an Individualized Training Based on Force-Velocity Profiling during Jumping (2017)"
+    publisher: "Jiménez-Reyes P et al., Frontiers in Physiology"
+    url: "https://pubmed.ncbi.nlm.nih.gov/28119624/"
+  - title: "Should we individualize training based on force-velocity profiling to improve physical performance in athletes? (2021)"
+    publisher: "Lindberg K et al., Scandinavian Journal of Medicine & Science in Sports"
+    url: "https://pubmed.ncbi.nlm.nih.gov/34473848/"
+  - title: "Force-velocity profile based training to improve vertical jump performance a systematic review and meta analysis (2025)"
+    publisher: "Solberg P et al., Scientific Reports"
+    url: "https://pubmed.ncbi.nlm.nih.gov/40593873/"
 faq:
   - q: "How tall do you have to be to dunk a basketball?"
     a: "There is no minimum. With an average standing reach, a 6'2 player needs about 30 inches of vertical and a 5'8 player about 38 inches. The shorter you are, the more you have to jump."
@@ -128,8 +138,8 @@ First, measure. Many players guess their vertical and are several inches off.
 
 Second, compare the gap with what training studies report. A review of 26 studies found that plyometric training raised jump height by 4.7% to 8.7% on average, depending on the jump tested. On a 28 inch vertical, 8.7% is about 2.4 inches. A gap of 2 inches is within the range of one training block. A gap of 8 inches is not, and nothing in the research says the gains keep adding up at the same rate.
 
-Third, use a lower rim while you build the jump. On a 9 foot rim, every number in the first table drops by 12 inches. It lets you practice the approach, the takeoff and the grip, which are part of a dunk and are not measured by a vertical test.
+Whether a program matched to your profile beats a standard one is not settled. In a 2017 study of 84 people, programs built from each person's force-velocity profile improved squat jump in everyone who followed them, while one classic program for all gave more variable results. But a 2021 trial in 40 team sport athletes found no significant difference between profile-based and standard training over 10 weeks, and a 2025 review that pooled 4 studies found similar jump gains with both. What does not change is that two players of the same height start from different reaches, jumps and training histories, so their gaps differ. The 60-day plan in [How2Jump](/#download) starts from your own numbers and goal, and tracks your progress as you train.
 
-> **Short by a few inches?** How2Jump analyzes your jump with body tracking on your iPhone and adjusts your plan as your numbers change.
+Third, use a lower rim while you build the jump. On a 9 foot rim, every number in the first table drops by 12 inches. It lets you practice the approach, the takeoff and the grip, which are part of a dunk and are not measured by a vertical test. Your arm length and build are your own, so film your attempts instead of copying a pro's form detail by detail. How2Jump's jump analysis tracks your body on that video, with a subscription.
 
 For a realistic view of timing, read [how long it takes to dunk](/guides/how-long-does-it-take-to-dunk/).
