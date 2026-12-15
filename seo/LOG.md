@@ -14,3 +14,10 @@
 ## 2026-12-14 (3)
 - Structure Outils / Guides (technique, physique, mental), page /tools/, guide mental vertical-jump-cues (15 sources, effet faible et discuté).
 - Visuels Canva/IA retirés : tuiles de marque de l app + 2 visuels dessinés maison (mental, outils), apparition douce au défilement.
+
+## 2026-12-15
+- Guide publié : « How to jump higher for volleyball » (/guides/how-to-jump-higher-for-volleyball/), 15 sources (13 études PubMed, règlement FIVB 2025-2028, ANSUR II). Tableau maison : détente nécessaire pour atteindre le haut du filet, puis un ballon au-dessus, selon la taille.
+- Sans source : gain moyen en pouces chez les volleyeurs (les revues ne donnent que des tailles d'effet), effet des chaussures de volley sur la détente, effet de la pratique du beach-volley, meilleur programme. Les études de technique portent sur des joueuses et joueurs d'élite ou universitaires.
+- File corrigée : 4 sujets encore « todo » étaient en ligne depuis le 14 déc (basket, meilleurs exercices, toucher le cercle, avec ou sans élan), passés à « done ».
+- fivb.com ajouté aux sources autorisées (fédération internationale, règlement officiel).
+- À noter : le mode d'emploi cite encore les pôles dunk, training, technique, measure ; le site n'accepte que technique, physical, mental.
