@@ -44,21 +44,29 @@
    "topic": "How to jump higher for basketball",
    "queries": "how to jump higher in basketball; how to jump higher to dunk",
    "cluster": "training",
-   "status": "todo"
+   "status": "done",
+   "date": "2026-12-14",
+   "urls": [
+    "/guides/how-to-jump-higher-for-basketball/"
+   ]
   },
   {
    "key": "jump-higher-volleyball",
    "topic": "How to jump higher for volleyball",
    "queries": "how to jump higher in volleyball; volleyball vertical jump training",
    "cluster": "training",
-   "status": "todo"
+   "status": "doing"
   },
   {
    "key": "best-exercises-jump-higher",
    "topic": "Best exercises to jump higher",
    "queries": "exercises to jump higher; best exercises to dunk",
    "cluster": "exercises",
-   "status": "todo"
+   "status": "done",
+   "date": "2026-12-14",
+   "urls": [
+    "/guides/best-exercises-to-jump-higher/"
+   ]
   },
   {
    "key": "jump-higher-at-home",
@@ -86,7 +94,11 @@
    "topic": "I can grab the rim, how do I dunk?",
    "queries": "how to dunk if i can grab rim; how long does it take to dunk after touching rim",
    "cluster": "dunk",
-   "status": "todo"
+   "status": "done",
+   "date": "2026-12-14",
+   "urls": [
+    "/guides/can-grab-rim-but-cant-dunk/"
+   ]
   },
   {
    "key": "one-foot-vs-two-foot",
@@ -135,7 +147,11 @@
    "topic": "Approach jump vs standing vertical",
    "queries": "approach jump vs vertical jump",
    "cluster": "technique",
-   "status": "todo"
+   "status": "done",
+   "date": "2026-12-14",
+   "urls": [
+    "/guides/running-vertical-vs-standing-vertical/"
+   ]
   },
   {
    "key": "palm-basketball-small-hands",
