@@ -28,4 +28,4 @@
 ## 2026-12-17
 - Guide publié : « How to jump higher at home without equipment » (/guides/how-to-jump-higher-at-home/), 14 sources (toutes PubMed, résumés lus). Tableau maison : gain moyen de 7,5 % (Markovic 2007, IC 4,2 à 10,8 %) converti en pouces pour 20 à 32 pouces de détente. Programme Air Alert évalué (1 essai, groupes de 6).
 - Sans source : comparaison maison contre salle, effet de la corde à sauter seule sur la détente chez l'adulte, effet des surfaces domestiques (moquette, pelouse), résultats au-delà de 12 semaines chez les joueurs amateurs. Écrit tel quel dans la page.
-- Exécution du 15 déc lancée en retard (17 déc). Le passage du sujet à « doing » n'avait pas été enregistré, corrigé directement en « done ».
+- Exécution du 15 déc lancée en retard (17 déc), en même temps que la revue hebdo : la file a été relue sur disque avant écriture, les ajouts de la revue sont conservés (13 sujets todo). Le sujet « Does jumping rope make you jump higher? » ajouté par la revue est déjà traité en partie dans ce guide (section dédiée, aucune étude adulte trouvée) : à fusionner ou à garder pour un angle plus précis.
