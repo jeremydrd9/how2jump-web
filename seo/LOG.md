@@ -21,3 +21,6 @@
 - File corrigée : 4 sujets encore « todo » étaient en ligne depuis le 14 déc (basket, meilleurs exercices, toucher le cercle, avec ou sans élan), passés à « done ».
 - fivb.com ajouté aux sources autorisées (fédération internationale, règlement officiel).
 - À noter : le mode d'emploi cite encore les pôles dunk, training, technique, measure ; le site n'accepte que technique, physical, mental.
+
+## 2026-12-17
+- Revue hebdo (prévue le 13, lancée le 17). Site et sitemap en 200 (96 adresses, toutes en 200). Search Console illisible (Pushrank sans projet how2jump.com, Ahrefs plan insuffisant). Indexation non mesurable (aucune adresse de plus de 14 jours). Rythme : 2 guides par semaine, pas de lot avant le 11 janv. File : 3 sujets ajoutés (dunk si petit, mesurer son allonge, corde à sauter), vertical-jump-cues ajouté en done, 13 todo. Rapport : seo/reports/2026-12-17.md.
