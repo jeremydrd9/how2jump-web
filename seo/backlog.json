@@ -77,7 +77,11 @@
    "topic": "How to jump higher at home without equipment",
    "queries": "how to jump higher at home no equipment; without weights",
    "cluster": "training",
-   "status": "doing"
+   "status": "done",
+   "date": "2026-12-17",
+   "urls": [
+    "/guides/how-to-jump-higher-at-home/"
+   ]
   },
   {
    "key": "dunk-if-short",
