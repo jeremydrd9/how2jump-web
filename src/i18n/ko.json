@@ -290,5 +290,7 @@
  "p_home_sport_volley": "배구",
  "p_home_sport_volley_d": "스파이크, 블로킹, 점프 서브. 실내든 모래 위든.",
  "p_home_sport_other": "기타 종목",
- "p_home_sport_other_d": "핸드볼, 축구, 육상: 점프력과 순발력을 위한 플랜."
+ "p_home_sport_other_d": "핸드볼, 축구, 육상: 점프력과 순발력을 위한 플랜.",
+ "guides": "가이드",
+ "in_english": "영어"
 }

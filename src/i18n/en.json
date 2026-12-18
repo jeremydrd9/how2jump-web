@@ -170,5 +170,7 @@
  "tool_reach": "Standing reach calculator",
  "tool_reach_d": "Estimate your reach from your height and wingspan.",
  "tool_span": "Wingspan and ape index",
- "tool_span_d": "Compare your arms with people your height."
+ "tool_span_d": "Compare your arms with people your height.",
+ "guides": "Guides",
+ "in_english": "in English"
 }

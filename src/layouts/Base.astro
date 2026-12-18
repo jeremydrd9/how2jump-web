@@ -17,11 +17,13 @@ const cur = (k: string) => (sec === k ? 'page' : undefined);
 const allGuides = (await getCollection('guides')).filter((g) => !g.data.draft);
 const byTopic = (t: string) => allGuides.filter((g) => g.data.topic === t).sort((a, b) => +b.data.updated - +a.data.updated);
 /* Menu : deux rubriques claires. Outils = ce qu'on utilise sur soi ; Guides = ce qu'on lit, en trois pôles. */
-const MENU = !en ? [{ key: 'tools', label: t('tools'), items: toolCards(lang) }] : [
+const guideItems = [...TOPIC_ORDER.filter((t) => byTopic(t).length).map((t) => ({ t: TOPICS[t].name, d: `${byTopic(t).length} guide${byTopic(t).length > 1 ? 's' : ''} · ${TOPICS[t].blurb}`, u: `/guides/#${t}` })), { t: 'All guides', d: 'Every guide, with its sources', u: '/guides/' }];
+/* Les guides n'existent qu'en anglais : dans les autres langues, le menu y mène en le disant. */
+const MENU = !en ? [{ key: 'tools', label: t('tools'), items: toolCards(lang) }, { key: 'guides', label: `${t('guides')} (${t('in_english')})`, items: guideItems }] : [
   { key: 'tools', label: 'Tools', items: [...TOOLS.map((x) => ({ t: x.t, d: x.d, u: x.u })), { t: 'All tools', d: 'Calculators and measured data', u: '/tools/' }] },
-  { key: 'guides', label: 'Guides', items: [...TOPIC_ORDER.filter((t) => byTopic(t).length).map((t) => ({ t: TOPICS[t].name, d: `${byTopic(t).length} guide${byTopic(t).length > 1 ? 's' : ''} · ${TOPICS[t].blurb}`, u: `/guides/#${t}` })), { t: 'All guides', d: 'Every guide, with its sources', u: '/guides/' }] },
+  { key: 'guides', label: 'Guides', items: guideItems },
 ];
-const menuOn = (key: string) => (!en && path !== home) || (key === 'tools' && ['dunk', 'body', 'calc'].includes(sec)) || (key === 'guides' && sec === 'guides');
+const menuOn = (key: string) => (!en && key === 'tools' && path !== home) || (key === 'tools' && ['dunk', 'body', 'calc'].includes(sec)) || (key === 'guides' && sec === 'guides');
 ---
 <!DOCTYPE html>
 <html lang={lang} dir={RTL.includes(lang) ? 'rtl' : undefined}>
@@ -54,7 +56,7 @@ const menuOn = (key: string) => (!en && path !== home) || (key === 'tools' && ['
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Montserrat:wght@500;600&display=swap">
   <script is:inline>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__ui)document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')})},2500)</script>
-  <link rel="stylesheet" href="/site.css?v=15">
+  <link rel="stylesheet" href="/site.css?v=16">
 </head>
 <body>
 <header class="nav">
@@ -98,6 +100,6 @@ const menuOn = (key: string) => (!en && path !== home) || (key === 'tools' && ['
   </div>
 </footer>
 <script is:inline src="/analytics.js?v=1" defer></script>
-<script is:inline src="/ui.js?v=3" defer></script>
+<script is:inline src="/ui.js?v=4" defer></script>
 </body>
 </html>

@@ -109,7 +109,7 @@
  "video_speed": "Vitesse de la vidéo",
  "frames_per_second": "images par seconde",
  "iphone_settings_camera_record_slo_mo": "iPhone : Réglages, Appareil photo, Enregistrer un ralenti.",
- "see_my_gap_to_the_rim": "Voir ce qu'il me manque pour dunker",
+ "see_my_gap_to_the_rim": "Voir si je peux dunker",
  "pth": "{p}e",
  "count_the_frames_you_spend_in_the": "Compte les images passées en l'air",
  "film_your_feet_in_slow_motion_from": "Filme tes pieds au ralenti, téléphone au sol, à quelques pas.",
@@ -290,5 +290,7 @@
  "p_home_sport_volley": "Volley",
  "p_home_sport_volley_d": "Attaque, contre et service smashé, en salle ou sur le sable.",
  "p_home_sport_other": "Autres sports",
- "p_home_sport_other_d": "Handball, foot, athlétisme : un plan pour ta détente et ton explosivité."
+ "p_home_sport_other_d": "Handball, foot, athlétisme : un plan pour ta détente et ton explosivité.",
+ "guides": "Guides",
+ "in_english": "en anglais"
 }

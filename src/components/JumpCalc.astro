@@ -41,7 +41,7 @@ const who: [string, string][] = [['b15', t('boys_15_to_16')], ['b13', t('boys_13
 </section>
 <script>
   import { reachIn } from '../lib/dunk';
-  import { jumper } from '../lib/figure';
+  import { jumper, reachFigure } from '../lib/figure';
   import { NBA_CM, PCT, TEENS, flightToM, frameErrM } from '../lib/jump';
   import { fmtLen, initTool, isFr, num, t } from '../lib/tool';
   const root = document.getElementById('jump')!;
@@ -59,9 +59,8 @@ const who: [string, string][] = [['b15', t('boys_15_to_16')], ['b13', t('boys_13
     /** Athlète du logo, levé de v ; pointillés au niveau de l'allonge et du point touché. */
     const draw = (v: number | null) => {
       const lift = v ?? 24, r = (wall && val.r) || reachIn(70), k = Math.min(2.1, 236 / (r + lift)), a = 300 - r * k, b = 300 - (r + lift) * k;
-      $('j-fig').innerHTML = jumper(r, k, false); $('j-fig').style.transform = `translateY(${-lift * k}px)`;
-      $('j-fig').classList.toggle('ghost', v === null);
-      $('j-dim').innerHTML = `<path class="dash" d="M80 ${a}H270M80 ${b}H270"/>` + (v === null ? '' : `<path d="M92 ${a}V${b}M87 ${a}h10M87 ${b}h10"/><text x="82" y="${(a + b) / 2 + 6}" text-anchor="end">${len(v)}</text>`);
+      $('j-fig').innerHTML = v === null ? reachFigure(r / 1.29, r, k) : jumper(r, k, false); $('j-fig').style.transform = `translateY(${v === null ? 0 : -lift * k}px)`;
+      $('j-dim').innerHTML = `<path class="dash" d="M80 ${a}H270${v === null ? '' : `M80 ${b}H270`}"/>` + (v === null ? '' : `<path d="M92 ${a}V${b}M87 ${a}h10M87 ${b}h10"/><text x="82" y="${(a + b) / 2 + 6}" text-anchor="end">${len(v)}</text>`);
     };
 
     if (!wall) {

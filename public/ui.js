@@ -54,6 +54,11 @@
 /* Apparition douce des blocs marqués .reveal (une seule fois). */
 window.__ui = 1;
 (function () {
+  // Les blocs sous l'écran au chargement apparaissent en douceur quand on y arrive ; ce qui est déjà visible ne bouge pas.
+  var vh = window.innerHeight;
+  document.querySelectorAll('main h2, main .th-c, main .th-main, main .gp-l li, main .steps li, main .hub-c, main .feat, main .tile, main details, main table, main .appcard, main .mcta').forEach(function (e) {
+    if (!e.closest('.tool') && !e.closest('.reveal') && e.getBoundingClientRect().top > vh) e.classList.add('reveal');
+  });
   var els = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });

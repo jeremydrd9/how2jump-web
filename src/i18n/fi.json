@@ -290,5 +290,7 @@
  "p_home_sport_volley": "Lentopallo",
  "p_home_sport_volley_d": "Hyökkäys, torjunta ja hyppysyöttö, sisällä tai hiekalla.",
  "p_home_sport_other": "Muut lajit",
- "p_home_sport_other_d": "Käsipallo, jalkapallo, yleisurheilu: suunnitelma hyppykorkeuteen ja räjähtävyyteen."
+ "p_home_sport_other_d": "Käsipallo, jalkapallo, yleisurheilu: suunnitelma hyppykorkeuteen ja räjähtävyyteen.",
+ "guides": "Oppaat",
+ "in_english": "englanniksi"
 }
