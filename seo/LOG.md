@@ -52,3 +52,4 @@
 - Accueil : textes de l'analyse de saut et du coach IA remis sous leurs titres, question « Comment savoir si je peux dunker ? » remise (17 langues).
 - Accueil : une mise en page par section. Sports en panneaux qui s'empilent au défilement (position: sticky), avec trois illustrations faites avec ChatGPT dans le style des exercices de l'app (public/assets/sports). Logos NBA, FIVB et PubMed en blanc dans le bandeau des sources (public/assets/logos). Étapes en frise, quatre outils au même format (ToolsHub, aussi sur /tools/), guides en grande liste.
 - Page Guides (anglais et français) : une grande illustration par partie (public/assets/guides), même style que les sports de l'accueil. Les petites silhouettes (Art.astro) sont supprimées.
+- Guides signés par Alexandre Zambonetti, basketteur universitaire (src/data/author.ts) : nom, photo et une ligne sous le titre, auteur dans les données structurées. Outils et pages par taille toujours signés How2Jump.

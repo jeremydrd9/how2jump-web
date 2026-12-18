@@ -682,6 +682,7 @@ div.th-c:hover{background:var(--card)}
   .gp-h h2{font-size:24px;margin-bottom:4px}
 }
 /* v22 : auteur des guides */
-.by-a{gap:12px;font-size:15px}
-.by-a img,.by-i{width:46px;height:46px;border-radius:50%;flex:none;object-fit:cover;object-position:50% 20%}
-.by-i{display:grid;place-items:center;background:linear-gradient(160deg,#FF8A34,#FF6A00);color:#170A00;font-size:15px;font-weight:700}
+.by-a{gap:16px;font-size:16.5px;margin:16px 0 16px}.by-a small{font-size:14px;margin-top:2px}
+.by-a img,.by-i{width:84px;height:84px;border-radius:20px;flex:none;object-fit:cover}
+.by-i{display:grid;place-items:center;background:linear-gradient(160deg,#FF8A34,#FF6A00);color:#170A00;font-size:24px;font-weight:700}
+@media(max-width:760px){.by-a{gap:14px;font-size:16px}.by-a small{font-size:13px}.by-a img,.by-i{width:72px;height:72px;border-radius:18px}}
