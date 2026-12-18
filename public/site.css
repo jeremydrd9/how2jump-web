@@ -177,7 +177,7 @@ details p{margin:10px 0 0;color:var(--mut)}
 .scale-t{position:relative}
 .scale-t span{position:absolute;top:14px;transform:translateX(-50%);text-align:center;font-family:var(--ui);font-size:12.5px;font-weight:600;line-height:1.3;white-space:nowrap}
 .scale-t small{display:block;font-size:11.5px;font-weight:500;color:var(--dim)}
-.tool{background:var(--card);border-radius:28px;margin:20px 0 8px;overflow:hidden}
+.tool{background:var(--card);border-radius:28px;margin:20px 0 8px;overflow:clip}
 .tool-g{display:block}
 .tool-in{padding:26px 26px 4px;align-content:start}
 .stack{display:grid;gap:22px}
@@ -524,3 +524,13 @@ details.is-open summary:after{transform:rotate(45deg)}
 [dir=rtl] .nav-panel{left:auto;right:-8px}[dir=rtl] .nav-lang .nav-panel{right:auto;left:-8px}
 [dir=rtl] .crumbs li+li:before{margin-right:0;margin-left:6px}
 @media(max-width:700px){[dir=rtl] .stats div,[dir=rtl] .stats div+div{padding-left:0;padding-right:0}}
+
+/* v14 : outils, le dessin reste sous les yeux pendant qu'on règle */
+.tool .scene{position:sticky;top:64px;z-index:2}
+.seg label{display:flex}
+.seg span{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;line-height:1.25;padding:9px 6px}
+.seg b{font-weight:inherit}
+.seg small{font-size:12.5px;font-weight:500;opacity:.8;font-variant-numeric:tabular-nums}
+.seg small:empty{display:none}
+@media(max-width:860px){.ans{min-height:188px}}
+@media(max-height:720px) and (max-width:860px){.tool .scene{height:210px}}

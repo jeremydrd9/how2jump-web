@@ -53,7 +53,7 @@ const clear = (v: number) => (lang === 'en' ? `${v} in (${Math.round(v * 2.54)} 
 </section>
 <script>
   import { GRAB_IN, needIn, reachErrIn, reachIn, type Sex } from '../lib/dunk';
-  import { hoop, jumper } from '../lib/figure';
+  import { hoop, jumper, reachFigure } from '../lib/figure';
   import { fmtFeet, fmtLen, initTool, t } from '../lib/tool';
   const root = document.getElementById('calc')!;
   const $ = (id: string) => document.getElementById(id)!;
@@ -93,12 +93,12 @@ const clear = (v: number) => (lang === 'en' ? `${v} in (${Math.round(v * 2.54)} 
     $('c-cta').textContent = able || need === 0 ? t('keep_adding_inches_with_how2jump') : t('train_for_the_missing_inches');
 
     // Dessin : l'athlète du logo monte de la détente saisie, sinon de celle qu'il faudrait.
-    const lift = v ?? need, fig = $('c-fig');
-    fig.innerHTML = jumper(r, S, goal === 'dunk');
+    const lift = v ?? 0, fig = $('c-fig'), standing = lift < 1;
+    fig.innerHTML = standing ? reachFigure(h ?? r / 1.29, r, S) : jumper(r, S, goal === 'dunk');
     fig.style.transform = `translateY(${-lift * S}px)`;
-    fig.classList.toggle('ghost', v === null);
+    for (const g of ['touch', 'grab', 'dunk']) root.querySelector(`[data-o="${g}"]`)!.textContent = len(needIn(r, rim, g === 'dunk' ? +c.clear : g === 'grab' ? GRAB_IN : 0));
     $('c-hoop').innerHTML = hoop(y(rim), FLOOR);
-    const from = v === null ? y(r) : y(r + lift), target = y(rim + clear), gap = v === null ? need : need - v;
+    const from = y(r + lift), target = y(rim + clear), gap = v === null ? need : need - v;
     $('c-goal').style.transform = `translateY(${target}px)`;
     $('c-gap').style.display = gap > 0.2 ? '' : 'none';
     $('c-gap-l').setAttribute('d', `M70 ${from}V${target}M65 ${from}h10M65 ${target}h10`);

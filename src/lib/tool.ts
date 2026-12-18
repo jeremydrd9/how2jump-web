@@ -74,17 +74,17 @@ export function initTool(root: HTMLElement, name: string, render: (v: Values, c:
       f.range.setAttribute('aria-valuetext', v === null ? t('not_set') : fmt(f, v));
     }
   }
-  function read(f: Field, src: EventTarget | null) {
+  /** Lit le champ. Pendant la frappe, une valeur vide ou hors limites ne change rien ; en quittant le champ, elle est ramenée dans les limites. */
+  function read(f: Field, src: EventTarget | null, done = false): boolean {
     let v: number | null;
     if (src === f.range) v = unit === 'cm' ? Math.round(+f.range!.value * 2.54) / 2.54 : round(+f.range!.value, 0.5);
     else if (unit === 'cm') { const c = parse(f.cm); v = c === null ? null : c / 2.54; }
     else if (f.ft) { const a = parse(f.ft), b = parse(f.inch); v = a === null ? null : a * 12 + (b ?? 0); }
     else v = parse(f.inch);
-    const bad = v !== null && !ok(f, v);
-    f.el.classList.toggle('bad', bad);
-    const lo = fmt(f, f.min), hi = fmt(f, f.max);
-    f.err.textContent = bad ? t('enter_a_value_from_lo_to_hi', { lo, hi }) : '';
-    values[f.name] = bad ? null : v;
+    const required = f.el.dataset.def !== undefined;
+    if (v === null) { if (required) return false; values[f.name] = null; return true; }
+    if (!ok(f, v)) { if (!done) return false; v = Math.min(f.max, Math.max(f.min, v)); }
+    values[f.name] = v; return true;
   }
   const draw = () => render(values, choices(), unit);
   function showUnit() {
@@ -94,8 +94,9 @@ export function initTool(root: HTMLElement, name: string, render: (v: Values, c:
   const track = () => { if (used) return; used = true; (window as any).posthog?.capture?.('tool_used', { tool: name, path: location.pathname }); };
 
   for (const f of fields) {
-    f.el.addEventListener('input', (e) => { read(f, e.target); fill(f, e.target); track(); draw(); });
-    f.el.addEventListener('change', () => { if (values[f.name] !== null) fill(f); });
+    f.el.addEventListener('input', (e) => { if (!read(f, e.target)) return; fill(f, e.target); track(); draw(); });
+    f.el.addEventListener('change', (e) => { read(f, e.target, true); fill(f); draw(); });
+    f.el.addEventListener('focusin', (e) => { const i = e.target; if (i instanceof HTMLInputElement && i.type === 'text') setTimeout(() => i.select(), 0); });
   }
   root.querySelectorAll('[data-c]').forEach((g) => g.addEventListener('change', () => { track(); draw(); }));
   root.querySelectorAll<HTMLButtonElement>('[data-unit]').forEach((b) => b.addEventListener('click', () => {
