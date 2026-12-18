@@ -301,5 +301,9 @@
  "p_home_step3": "Få din 60-dages plan",
  "p_home_step3_d": "Lavet ud fra din profil.",
  "p_home_step4": "Følg din fremgang hver dag",
- "p_home_step4_d": "Opdateringer og nye anbefalinger, efterhånden som du træner."
+ "p_home_step4_d": "Opdateringer og nye anbefalinger, efterhånden som du træner.",
+ "p_home_analysis_d": "Film dit hop. Du får konkret feedback og målrettede øvelser, så du kan forbedre din teknik.",
+ "p_home_coach_d": "Råd tilpasset din krop og dine mål, når du har brug for dem.",
+ "p_home_faq_dunk": "Hvordan ved jeg, om jeg kan dunke?",
+ "p_home_faq_dunk_a": "Brug den gratis dunkberegner på dette site. Indtast din højde, din stående rækkehøjde eller dit vingefang og din hophøjde: Den viser, hvad du mangler."
 }

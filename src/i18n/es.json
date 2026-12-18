@@ -301,5 +301,9 @@
  "p_home_step3": "Consigue tu plan de 60 días",
  "p_home_step3_d": "Creado a partir de tu perfil.",
  "p_home_step4": "Sigue tu progreso cada día",
- "p_home_step4_d": "Novedades y nuevas recomendaciones a medida que entrenas."
+ "p_home_step4_d": "Novedades y nuevas recomendaciones a medida que entrenas.",
+ "p_home_analysis_d": "Graba tu salto. Recibes comentarios concretos y ejercicios específicos para corregir tu técnica.",
+ "p_home_coach_d": "Consejos adaptados a tu cuerpo y a tus objetivos, cuando los necesites.",
+ "p_home_faq_dunk": "¿Cómo sé si puedo hacer un mate?",
+ "p_home_faq_dunk_a": "Usa la calculadora de mates gratis de este sitio. Pon tu altura, tu alcance de pie o tu envergadura y tu salto vertical: te dice lo que te falta."
 }

@@ -301,5 +301,9 @@
  "p_home_step3": "Odbierz swój 60-dniowy plan",
  "p_home_step3_d": "Ułożony na podstawie twojego profilu.",
  "p_home_step4": "Śledź swoje postępy każdego dnia",
- "p_home_step4_d": "Aktualizacje i nowe zalecenia z każdym treningiem."
+ "p_home_step4_d": "Aktualizacje i nowe zalecenia z każdym treningiem.",
+ "p_home_analysis_d": "Nagraj swój skok. Dostajesz konkretne uwagi i dobrane ćwiczenia, żeby poprawić technikę.",
+ "p_home_coach_d": "Wskazówki dopasowane do twojego ciała i twoich celów, kiedy tylko ich potrzebujesz.",
+ "p_home_faq_dunk": "Skąd mam wiedzieć, czy zrobię wsad?",
+ "p_home_faq_dunk_a": "Skorzystaj z darmowego kalkulatora wsadu na tej stronie. Wpisz swój wzrost, zasięg stojąc lub rozpiętość ramion i wyskok: zobaczysz, ile ci brakuje."
 }

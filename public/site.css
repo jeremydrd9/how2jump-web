@@ -595,3 +595,4 @@ div.th-c:hover{background:var(--card)}
   .bt{padding:22px}.bt-a,.bt-b,.bt-c{grid-column:span 12}.bt-a,.bt-b{height:430px}.bt h3{font-size:21px}
   .bt-c{min-height:0;gap:14px}
 }
+.bt-c h3{margin:0 0 8px}

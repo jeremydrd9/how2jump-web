@@ -211,5 +211,9 @@
  "p_home_step3": "Receive your 60-day plan",
  "p_home_step3_d": "Built from your profile.",
  "p_home_step4": "Track your progress every day",
- "p_home_step4_d": "Updates and new recommendations as you go."
+ "p_home_step4_d": "Updates and new recommendations as you go.",
+ "p_home_analysis_d": "Film your jump. Get concrete feedback and targeted drills to improve your technique.",
+ "p_home_coach_d": "Advice tailored to your body and your goals, whenever you need it.",
+ "p_home_faq_dunk": "How do I know if I can dunk?",
+ "p_home_faq_dunk_a": "Use the free dunk calculator on this site. Enter your height, your standing reach or wingspan and your vertical jump: it shows what you are missing."
 }

@@ -301,5 +301,9 @@
  "p_home_step3": "Dostaneš svůj plán na 60 dní",
  "p_home_step3_d": "Sestavený podle tvého profilu.",
  "p_home_step4": "Sleduj svůj pokrok každý den",
- "p_home_step4_d": "Aktualizace a nová doporučení s každým tréninkem."
+ "p_home_step4_d": "Aktualizace a nová doporučení s každým tréninkem.",
+ "p_home_analysis_d": "Natoč svůj skok. Dostaneš konkrétní zpětnou vazbu a cílená cvičení na vyladění techniky.",
+ "p_home_coach_d": "Rady na míru tvému tělu a tvým cílům, kdykoli je potřebuješ.",
+ "p_home_faq_dunk": "Jak poznám, jestli zvládnu smeč?",
+ "p_home_faq_dunk_a": "Použij bezplatnou kalkulačku smeče na tomhle webu. Zadej svou výšku, dosah ve stoje nebo rozpětí paží a výskok: ukáže ti, kolik ti chybí."
 }

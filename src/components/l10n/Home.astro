@@ -20,6 +20,7 @@ const FAQ = [
   { q: t('p_home_l_app_est_elle_gratuite'), a: t('p_home_le_telechargement_est_gratuit_le') },
   { q: t('p_home_c_est_seulement_pour_le'), a: t('p_home_non_le_plan_s_adapte') },
   { q: t('p_home_l_app_existe_sur_android'), a: t('p_home_pas_encore_how2jump_est_disponible') },
+  { q: t('p_home_faq_dunk'), a: t('p_home_faq_dunk_a') },
   ...(APP_LANGS.includes(lang) ? [] : [{ q: t('p_home_l_app_est_elle_dans'), a: t('the_app_is_available_in_english_and') }]),
 ];
 const SPORTS = [['dunk', 'basket'], ['volley', 'volley'], ['jump', 'other']];
@@ -67,8 +68,8 @@ if (en) jsonLd.push({ '@context': 'https://schema.org', '@type': 'WebSite', name
       <div class="bento">
         <div class="bt bt-a"><h3>{t('a_personalized_program_made_for_you')}</h3><p>{t('a_60_day_plan_tailored_to_your')}</p><img src="/assets/program.webp" width="574" height="830" alt={t('your_program_screen_in_the_how2jump_app')} loading="lazy" decoding="async"></div>
         <div class="bt bt-b"><h3>{t('daily_workouts_that_make_you_jump_higher')}</h3><img src="/assets/workouts.webp" width="574" height="842" alt="" loading="lazy" decoding="async"></div>
-        <div class="bt bt-c"><i aria-hidden="true">01</i><h3>{t('real_time_jump_analysis_with_ai_body')}</h3></div>
-        <div class="bt bt-c"><i aria-hidden="true">02</i><h3>{t('your_personal_ai_coach_24_7')}</h3></div>
+        <div class="bt bt-c"><i aria-hidden="true">01</i><div><h3>{t('real_time_jump_analysis_with_ai_body')}</h3><p>{t('p_home_analysis_d')}</p></div></div>
+        <div class="bt bt-c"><i aria-hidden="true">02</i><div><h3>{t('your_personal_ai_coach_24_7')}</h3><p>{t('p_home_coach_d')}</p></div></div>
       </div>
     </section>
 

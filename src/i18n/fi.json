@@ -301,5 +301,9 @@
  "p_home_step3": "Saat 60 päivän ohjelmasi",
  "p_home_step3_d": "Tehty profiilisi pohjalta.",
  "p_home_step4": "Seuraa edistymistäsi joka päivä",
- "p_home_step4_d": "Päivityksiä ja uusia suosituksia sitä mukaa kun treenaat."
+ "p_home_step4_d": "Päivityksiä ja uusia suosituksia sitä mukaa kun treenaat.",
+ "p_home_analysis_d": "Kuvaa hyppysi. Saat konkreettista palautetta ja kohdennettuja harjoituksia tekniikkasi korjaamiseen.",
+ "p_home_coach_d": "Kehoosi ja tavoitteisiisi sopivia neuvoja aina, kun tarvitset niitä.",
+ "p_home_faq_dunk": "Mistä tiedän, pystynkö donkkaamaan?",
+ "p_home_faq_dunk_a": "Käytä tämän sivuston ilmaista donkkilaskuria. Syötä pituutesi, ulottuvuutesi seisten tai siipivälisi sekä hyppykorkeutesi: laskuri näyttää, paljonko vielä puuttuu."
 }
