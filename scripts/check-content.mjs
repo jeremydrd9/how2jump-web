@@ -3,16 +3,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = 'src/content/guides';
+const ROOTS = ['src/content/guides', 'src/content/guides-fr'];
 // Organismes officiels, revues scientifiques et jeux de données publics uniquement.
 const SOURCE_DOMAINS = ['pubmed.ncbi.nlm.nih.gov', 'ncbi.nlm.nih.gov', 'doi.org', 'official.nba.com', 'fiba.basketball', 'fivb.com', 'openlab.psu.edu', 'nsca.com', 'acsm.org',
   'bjsm.bmj.com', 'link.springer.com', 'sciencedirect.com', 'journals.lww.com', 'onlinelibrary.wiley.com', 'who.int', 'cdc.gov', 'nhs.uk'];
 const BANNED = [/\bguaranteed?\b/i, /\bmiracle\b/i, /\bsecret\b/i, /\bovernight\b/i, /\bclinically proven\b/i, /\binstantly\b/i,
-  /\b(add|gain) \d+ inches (in|within) \d+ (days?|weeks?)\b/i, /\banyone can dunk\b/i, /\byou will dunk\b/i];
+  /\b(add|gain) \d+ inches (in|within) \d+ (days?|weeks?)\b/i, /\banyone can dunk\b/i, /\byou will dunk\b/i,
+  /\bgaranti/i, /\bdu jour au lendemain\b/i, /cliniquement prouvé/i, /\btu vas dunker\b/i, /tout le monde peut dunker/i];
 const MIN_WORDS = 900, MIN_INTERNAL_LINKS = 3;
 
 const errors = [];
-const files = fs.existsSync(ROOT) ? fs.readdirSync(ROOT).filter((f) => f.endsWith('.md')).map((f) => path.join(ROOT, f)) : [];
+const files = ROOTS.flatMap((ROOT) => (fs.existsSync(ROOT) ? fs.readdirSync(ROOT).filter((f) => f.endsWith('.md')).map((f) => path.join(ROOT, f)) : []));
 for (const file of files) {
   const raw = fs.readFileSync(file, 'utf8');
   const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);

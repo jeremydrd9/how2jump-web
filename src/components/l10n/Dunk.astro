@@ -2,6 +2,7 @@
 import { nf, tx } from '../../lib/i18n';
 import { toolUrl, type Lang } from '../../lib/lang';
 import Article from '../../layouts/Article.astro';
+import { frDunkUrl, mLabel } from '../../lib/fr';
 import DunkCalc from '../DunkCalc.astro';
 import { CLEAR_IN, GRAB_IN, RIM_IN, needIn, reachIn } from '../../lib/dunk';
 import { SRC } from '../../lib/sources';
@@ -42,4 +43,9 @@ const faq = [
   </table></div>
   <h2 id="allonge">{t('p_dunk_d_ou_vient_l_allonge')}</h2>
   <p>{t('p_dunk_si_tu_ne_la_renseignes')}</p>
+{lang === 'fr' && <>
+    <h2 id="tailles">Peut-on dunker à ta taille ?</h2>
+    <div class="chips">{[65, 67, 69, 70, 71, 72, 73, 75, 77].map((h) => <a href={frDunkUrl(h)}>{mLabel(h)}</a>)}</div>
+    <p><a href="/fr/dunk/">Tableau complet : la détente nécessaire selon la taille</a></p>
+  </>}
 </Article>

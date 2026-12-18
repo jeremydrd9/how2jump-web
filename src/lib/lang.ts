@@ -1,3 +1,4 @@
+import { FR_PAIRS } from './fr';
 /* Langues du site : les 17 d'acne-track.com. Un fichier de textes par langue dans src/i18n/.
    Traduits : accueil et 4 outils. Les guides et les pages par taille n'existent qu'en anglais.
    L'app, elle, n'existe qu'en anglais et en français : les autres langues l'affichent (clé the_app_is_available_in). */
@@ -43,4 +44,8 @@ export const toolUrl = (l: Lang, k: ToolKey) => (l === 'en' ? EN_URL[k] : `/${l}
 const byLang = (f: (l: Lang) => string) => Object.fromEntries(LANGS.map((l) => [l, f(l)])) as Record<Lang, string>;
 const GROUPS = [byLang(homeUrl), ...TOOL_KEYS.map((k) => byLang((l) => toolUrl(l, k)))];
 /** La même page dans chaque langue, si elle est traduite. */
-export const alternates = (path: string) => GROUPS.find((g) => g[langOf(path)] === path);
+export const alternates = (path: string): Partial<Record<Lang, string>> | undefined => {
+  const g = GROUPS.find((x) => x[langOf(path)] === path); if (g) return g;
+  const p = FR_PAIRS.find((x) => x[0] === path || x[1] === path);
+  return p && { en: p[0], fr: p[1] };
+};

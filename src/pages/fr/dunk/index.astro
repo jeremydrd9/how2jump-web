@@ -1,0 +1,44 @@
+---
+/* Version française de /dunk/ : détente nécessaire pour dunker selon la taille, en centimètres. */
+import Article from '../../../layouts/Article.astro';
+import Verdict from '../../../components/Verdict.astro';
+import { CLEAR_IN, COEF, HEIGHTS, HEIGHTS_F, PUBLISHED, RIM_IN, UPDATED, bin, cm, needIn, reachIn } from '../../../lib/dunk';
+import { cmLabel, frDunkUrl, frDunkUrlF, guideUrlFr, mLabel } from '../../../lib/fr';
+import { SRC } from '../../../lib/sources';
+const nf = (n: number) => n.toLocaleString('fr');
+const men = HEIGHTS.map((h) => { const r = reachIn(h); return { h, r, n: bin(h)?.n, touch: needIn(r), dunk: needIn(r, RIM_IN, CLEAR_IN) }; });
+const women = HEIGHTS_F.map((h) => { const r = reachIn(h, 'female'); return { h, r, n: bin(h, 'female')?.n, touch: needIn(r), dunk: needIn(r, RIM_IN, CLEAR_IN) }; });
+const at = (h: number) => men.find((x) => x.h === h)!;
+const total = nf(COEF.male.n + COEF.female.n);
+const faq = [
+  { q: 'Quelle taille faut-il pour dunker ?', a: `Il n'y a pas de taille minimale. Ce qui compte, c'est ton allonge debout plus ta détente verticale. À ${mLabel(70)}, un homme d'allonge moyenne a besoin d'environ ${cmLabel(at(70).dunk)} de détente ; à ${mLabel(74)}, d'environ ${cmLabel(at(74).dunk)}.` },
+  { q: 'Quelle détente faut-il pour dunker ?', a: `Sur un cercle à 3,05 m : ${mLabel(RIM_IN + CLEAR_IN)} moins ton allonge debout, en comptant ${cmLabel(CLEAR_IN)} de marge au-dessus du cercle. Sers-toi du tableau pour une allonge moyenne à ta taille, ou du calculateur avec ta propre allonge.` },
+  { q: 'Une fille peut-elle dunker ?', a: 'Oui, mais il faut sauter très haut sur un cercle à 3,05 m. Le tableau des femmes donne la détente nécessaire pour chaque taille, et un cercle plus bas fait baisser le chiffre.' },
+];
+---
+<Article kind="tool" path="/fr/dunk/" title="Détente pour dunker selon la taille : tableau hommes, femmes" h1="Tu peux dunker" h1Accent="avec ta taille ?"
+  description={`Quelle détente faut-il pour dunker, de ${mLabel(HEIGHTS[0])} à ${mLabel(HEIGHTS[HEIGHTS.length - 1])}, hommes et femmes, sur un cercle à 3,05 m ? D'après les mesures de ${total} personnes (ANSUR II).`}
+  basis={`Mesuré sur ${total} personnes`}
+  published={new Date(PUBLISHED)} updated={new Date(UPDATED)} sources={[SRC.nba, SRC.ansur]} faq={faq}
+  side={[{ h: 'Tailles les plus consultées', links: [67, 68, 69, 70, 71, 72].map((h) => ({ title: `Peut-on dunker à ${mLabel(h)} ?`, url: frDunkUrl(h), meta: `${cmLabel(at(h).dunk)} de détente` })) }]}
+  related={[{ title: 'Quelle taille faut-il pour dunker ?', url: guideUrlFr('how-tall-do-you-have-to-be-to-dunk') }, { title: 'Combien de temps faut-il pour dunker ?', url: guideUrlFr('how-long-does-it-take-to-dunk') }]}>
+  <Verdict slot="top" kicker={`Détente nécessaire pour dunker à ${mLabel(70)}, homme d'allonge moyenne`} big={`${cm(at(70).dunk)}`} unit=" cm"
+    text="Chaque centimètre de taille ou d'allonge en plus retire environ un centimètre à la détente qu'il te faut. Cherche ta taille plus bas."
+    stats={[{ v: cmLabel(at(66).dunk), l: `À ${mLabel(66)}` }, { v: cmLabel(at(72).dunk), l: `À ${mLabel(72)}` }, { v: cmLabel(at(76).dunk), l: `À ${mLabel(76)}` }]} />
+
+  <h2 id="hommes">Hommes : détente nécessaire selon la taille</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Taille</th><th>Allonge moyenne</th><th>Pour toucher le cercle</th><th>Pour dunker</th></tr></thead>
+    <tbody>{men.map((x) => <tr><td><a href={frDunkUrl(x.h)}>{mLabel(x.h)}</a></td><td>{cmLabel(x.r)}</td><td>{cmLabel(x.touch)}</td><td><strong>{cmLabel(x.dunk)}</strong></td></tr>)}</tbody>
+  </table></div>
+
+  <h2 id="femmes">Femmes : détente nécessaire selon la taille</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Taille</th><th>Allonge moyenne</th><th>Pour toucher le cercle</th><th>Pour dunker</th></tr></thead>
+    <tbody>{women.map((x) => <tr><td><a href={frDunkUrlF(x.h)}>{mLabel(x.h)}</a></td><td>{cmLabel(x.r)}</td><td>{cmLabel(x.touch)}</td><td><strong>{cmLabel(x.dunk)}</strong></td></tr>)}</tbody>
+  </table></div>
+
+  <h2 id="methode">Comment le tableau est construit</h2>
+  <p>Le cercle est à 3,05 m du sol (10 pieds) dans le règlement de la NBA. Pour dunker, on compte {cmLabel(CLEAR_IN)} de marge entre le bout des doigts et le cercle : c'est notre hypothèse de travail, pas une mesure. La détente qu'il te faut, c'est cette hauteur cible moins ton allonge debout.</p>
+  <p>L'allonge debout est estimée à partir d'ANSUR II, une enquête publique qui a mesuré {nf(COEF.male.n)} hommes et {nf(COEF.female.n)} femmes de l'armée américaine, tous adultes. Les tailles y sont relevées au pouce près, d'où des pas d'environ 2,5 cm dans les tableaux. Le détail est sur la page <a href="/methodology/">comment on calcule</a> (en anglais). Ton allonge peut s'écarter de la moyenne de plusieurs centimètres : c'est pour ça que chaque page par taille donne la fourchette, et que le <a href="/fr/calculateur-dunk/">calculateur de dunk</a> part de tes propres mesures.</p>
+</Article>

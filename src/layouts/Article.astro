@@ -33,7 +33,7 @@ const lang = langOf(path), t = tx(lang), { v } = rating(lang);
 /* La marque est un lien au milieu de la phrase, dont l'ordre change selon la langue. */
 const [by0, by1] = t('by_brand_the_jump_training_app').split('{brand}');
 /* Sous le titre : qui parle, et sur quoi repose la page. Date et méthode sont avec les sources, en bas. */
-const claim = basis ?? (kind === 'guide' ? 'Based on published studies' : kind === 'tool' ? t('built_on_real_measurements_from_6_068') : undefined);
+const claim = basis ?? (kind === 'guide' ? t('based_on_published_studies') : kind === 'tool' ? t('built_on_real_measurements_from_6_068') : undefined);
 const url = SITE + path;
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 const date = new Intl.DateTimeFormat(lang, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(updated);
@@ -66,15 +66,15 @@ if (faq.length) jsonLd.push({ '@context': 'https://schema.org', '@type': 'FAQPag
         <slot name="top" />
         {kind !== 'page' && <a class="mcta" href={storeUrl(lang)} target="_blank" rel="noopener" data-store="ios"><img src="/assets/favicon-64.png" width="36" height="36" alt=""><span><b>{t('how2jump_app')}</b><small>{t('jump_training_on_iphone')} · {v}★</small></span><i>{t('get_the_app')}</i></a>}
         {summary.length > 0 && <aside class="tldr">
-          <p class="tldr-h">In short</p>
+          <p class="tldr-h">{t('in_short')}</p>
           <ul>{summary.map((x) => <li>{x}</li>)}</ul>
         </aside>}
-        {toc.length > 2 && <nav class="toc" aria-label="On this page">
-          <p class="toc-h">On this page</p>
-          <ol>{toc.map((h) => <li><a href={'#' + h.slug}>{h.text}</a></li>)}{faq.length > 0 && <li><a href="#faq">Questions and answers</a></li>}</ol>
+        {toc.length > 2 && <nav class="toc" aria-label={t('on_this_page')}>
+          <p class="toc-h">{t('on_this_page')}</p>
+          <ol>{toc.map((h) => <li><a href={'#' + h.slug}>{h.text}</a></li>)}{faq.length > 0 && <li><a href="#faq">{t('questions_and_answers')}</a></li>}</ol>
         </nav>}
         <slot />
-        {kind === 'guide' && <AppFeatures />}
+        {kind === 'guide' && <AppFeatures lang={lang} />}
         {faq.length > 0 && <>
           <h2 id="faq">{t('questions_and_answers')}</h2>
           {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}

@@ -1,9 +1,13 @@
 ---
 /* Encart dans le fil d'un guide : l'app, sans capture ni promesse. Même style que la carte du calculateur de dunk. */
-import { IOS } from '../consts';
+import { storeUrl, tx } from '../lib/i18n';
+import type { Lang } from '../lib/lang';
 import { hoop, jumper } from '../lib/figure';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const t = tx(lang), en = lang === 'en';
 ---
-<aside class="th-main gcta" aria-label="The How2Jump app">
-  <div class="th-t"><b>Train for your jump</b><span>A 60-day program, daily workouts and video jump analysis, on iPhone.</span><a class="th-b" href={IOS} target="_blank" rel="noopener" data-store="ios">Get the app</a></div>
+<aside class="th-main gcta" aria-label={t('how2jump_app')}>
+  <div class="th-t"><b>{en ? 'Train for your jump' : t('train_for_your_dunk')}</b><span>{en ? 'A 60-day program, daily workouts and video jump analysis, on iPhone.' : t('your_height_your_reach_your_jump_how2jump')}</span><a class="th-b" href={storeUrl(lang)} target="_blank" rel="noopener" data-store="ios">{t('get_the_app')}</a></div>
   <svg viewBox="0 0 250 190" aria-hidden="true"><g class="hoop" transform="translate(-30 0)" set:html={hoop(66, 190)} /><g class="fig" transform="translate(112 178)" set:html={jumper(90, 1.42)} /></svg>
 </aside>

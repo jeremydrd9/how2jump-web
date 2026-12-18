@@ -1,0 +1,68 @@
+---
+/* « Allonge debout à 1,78 m », hommes et femmes. Version française et métrique de /standing-reach/[height]. Mesures ANSUR II. */
+import Article from '../../../layouts/Article.astro';
+import Verdict from '../../../components/Verdict.astro';
+import { CLEAR_IN, COEF, HEIGHTS, HEIGHTS_BODY, HEIGHTS_F, RIM_IN, UPDATED, around, bin, cm, heightLabel, needIn, reachErrIn, reachIn, spanIn } from '../../../lib/dunk';
+import { cmLabel, cmSlug, frDunkUrl, frDunkUrlF, frReachUrl, frSpanUrl, guideUrlFr, mLabel } from '../../../lib/fr';
+import { SRC } from '../../../lib/sources';
+
+export function getStaticPaths() { return HEIGHTS_BODY.map((h) => ({ params: { height: cmSlug(h) }, props: { h } })); }
+const { h } = Astro.props as { h: number };
+const L = mLabel(h);
+const nf = (n: number) => n.toLocaleString('fr');
+const m = reachIn(h), f = reachIn(h, 'female');
+const bm = bin(h, 'male'), bf = bin(h, 'female');
+const big = bm ? bm.reach[1] : m;
+const near = around(HEIGHTS_BODY, h);
+/* Écarts d'envergure en centimètres ronds, convertis en pouces pour le calcul. */
+const spans = [-5, 0, 5, 10, 15].map((d) => ({ d, s: cm(h) + d, r: reachIn(h, 'male', h + d / 2.54) }));
+const sign = (d: number) => (d === 0 ? 'égale à la taille' : (d > 0 ? '+' : '') + d + ' cm');
+const faq = [
+  { q: `Quelle est l'allonge debout moyenne à ${L} ?`, a: bm ? `Chez les hommes, ${cmLabel(bm.reach[1])} : c'est la médiane des ${bm.n} hommes mesurés à ${L} dans ANSUR II.${bf ? ` Chez les femmes, ${cmLabel(bf.reach[1])}.` : ''}` : `Environ ${cmLabel(m)} pour un homme, d'après la formule ajustée sur ${nf(COEF.male.n)} hommes. Peu de personnes de l'enquête mesurent ${L}.` },
+  { q: `Une allonge debout de ${cm(big) + 5} cm, c'est bien pour ${L} ?`, a: `Oui, c'est au-dessus de la médiane à ${L}. Une allonge plus haute réduit d'autant la détente qu'il te faut pour toucher le cercle ou pour dunker, centimètre pour centimètre.` },
+  { q: 'Comment mesurer mon allonge debout ?', a: "Mets-toi debout contre un mur, pieds à plat, lève un bras bien tendu et marque le point le plus haut que touche le bout de tes doigts. Mesure du sol jusqu'à la marque. Fais-le pieds nus, ou toujours avec les mêmes chaussures." },
+  { q: `Quelle détente faut-il pour dunker à ${L} ?`, a: `Avec une allonge moyenne, environ ${cmLabel(needIn(m, RIM_IN, CLEAR_IN))} pour un homme et ${cmLabel(needIn(f, RIM_IN, CLEAR_IN))} pour une femme, sur un cercle à 3,05 m.` },
+];
+const side = [
+  { h: 'Allonge debout, autres tailles', links: near.map((x) => ({ title: `Allonge debout à ${mLabel(x)}`, url: frReachUrl(x), meta: cmLabel(bin(x)?.reach[1] ?? reachIn(x)) })) },
+  { h: `Tout sur ${L}`, links: [
+    ...(HEIGHTS.includes(h) ? [{ title: `Peut-on dunker à ${L} ?`, url: frDunkUrl(h), meta: `${cmLabel(needIn(m, RIM_IN, CLEAR_IN))} de détente` }] : []),
+    { title: `Envergure à ${L}`, url: frSpanUrl(h), meta: cmLabel(spanIn(h)) },
+    ...(HEIGHTS_F.includes(h) ? [{ title: `Une fille de ${L} peut-elle dunker ?`, url: frDunkUrlF(h) }] : []),
+  ] },
+];
+---
+<Article kind="tool" path={`/fr/allonge-debout/${cmSlug(h)}/`} title={`Allonge debout à ${L} : moyenne et tableau`} h1="Allonge debout à" h1Accent={L}
+  description={`À ${L}, l'allonge debout moyenne est d'environ ${cmLabel(big)} chez les hommes${bf ? ` et ${cmLabel(bf.reach[1])} chez les femmes` : ''}.${bm ? ` D'après ${bm.n} hommes mesurés.` : ''} Fourchette et envergure.`}
+  basis={bm ? `D'après ${bm.n} hommes${bf ? ` et ${bf.n} femmes` : ''} mesurés à ${L} (ANSUR II)` : "D'après l'enquête ANSUR II"}
+  published={new Date(UPDATED)} updated={new Date(UPDATED)} crumbs={[{ name: 'Allonge debout', url: '/fr/allonge-debout/' }]} sources={[SRC.ansur, SRC.ferreira, SRC.nba]} faq={faq} side={side}
+  related={[{ title: 'Comment mesurer sa détente verticale', url: guideUrlFr('how-to-measure-vertical-jump-at-home') }, { title: 'Quelle taille faut-il pour dunker ?', url: guideUrlFr('how-tall-do-you-have-to-be-to-dunk') }]}>
+  <Verdict slot="top" kicker={`Allonge debout moyenne à ${L}, hommes`} big={`${cm(big)}`} unit=" cm"
+    text={`Soit ${mLabel(big)}.${bm ? ` Huit hommes sur dix à ${L} ont une allonge comprise entre ${cmLabel(bm.reach[0])} et ${cmLabel(bm.reach[2])}.` : " Estimation par la formule : peu d'hommes de l'enquête font cette taille."}`}
+    stats={[{ v: cmLabel(bf ? bf.reach[1] : f), l: `Femmes à ${L}` }, { v: cmLabel(needIn(m)), l: 'Détente pour toucher un cercle à 3,05 m' }, { v: cmLabel(needIn(m, RIM_IN, CLEAR_IN)), l: 'Détente pour dunker' }]} />
+
+  <h2 id="tableau">L'allonge debout à {L}, mesurée</h2>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Personnes mesurées</th><th>10 % les plus courtes</th><th>Médiane</th><th>10 % les plus longues</th></tr></thead>
+    <tbody>
+      <tr><th>Hommes</th>{bm ? <><td>{bm.n}</td><td>{cmLabel(bm.reach[0])}</td><td><strong>{cmLabel(bm.reach[1])}</strong></td><td>{cmLabel(bm.reach[2])}</td></> : <><td>trop peu</td><td colspan="3">environ {cmLabel(m)} (formule), à {cmLabel(reachErrIn())} près</td></>}</tr>
+      <tr><th>Femmes</th>{bf ? <><td>{bf.n}</td><td>{cmLabel(bf.reach[0])}</td><td><strong>{cmLabel(bf.reach[1])}</strong></td><td>{cmLabel(bf.reach[2])}</td></> : <><td>trop peu</td><td colspan="3">environ {cmLabel(f)} (formule), à {cmLabel(reachErrIn('female'))} près</td></>}</tr>
+    </tbody>
+  </table></div>
+  <p>ANSUR II est une enquête publique menée sur le personnel de l'armée américaine : {nf(COEF.male.n)} hommes et {nf(COEF.female.n)} femmes. Elle ne mesure pas directement l'allonge debout. On la calcule donc en ajoutant à la taille la distance que le bout des doigts atteint au-dessus de la tête, un bras levé, relevée en position assise. Les tailles sont arrondies au pouce le plus proche : {L} correspond ici à {heightLabel(h)}. L'enquête porte sur des adultes, les chiffres peuvent donc être différents pour un ado encore en pleine croissance.</p>
+
+  <h2 id="envergure">Allonge debout et envergure à {L}</h2>
+  <p>L'envergure prédit mieux l'allonge que la taille seule. Pour un homme de {L} :</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Envergure</th><th>Allonge debout estimée</th></tr></thead>
+    <tbody>{spans.map((x) => <tr><td>{x.s} cm ({sign(x.d)})</td><td><strong>{cmLabel(x.r)}</strong></td></tr>)}</tbody>
+  </table></div>
+  <p>Ajouter l'envergure ramène l'erreur type de l'estimation de {cm(reachErrIn())} à {cmLabel(reachErrIn('male', true))}.</p>
+
+  <h2 id="dunk">Ce que cette allonge veut dire pour dunker</h2>
+  <p>Le cercle est à 3,05 m du sol (10 pieds) dans le règlement de la NBA. Avec une allonge médiane de {cmLabel(big)}, un homme de {L} a le bout des doigts à {cmLabel(RIM_IN - big)} sous le cercle, pieds au sol. C'est la détente qu'il lui faut pour le toucher, et il faut compter environ {cmLabel(CLEAR_IN)} de plus pour dunker (notre hypothèse de travail, pas une mesure).</p>
+  {HEIGHTS.includes(h) && <p>Tous les chiffres sont sur la page <a href={frDunkUrl(h)}>peut-on dunker à {L} ?</a></p>}
+
+  <h2 id="mesurer">Comment mesurer ta propre allonge</h2>
+  <p>Place-toi de profil contre un mur, pieds à plat, et lève bien haut le bras qui est côté mur. Marque le point le plus haut atteint par le bout de tes doigts et mesure depuis le sol. Garde toujours la même méthode : une étude de 2010 a montré que la façon de prendre l'allonge change la hauteur de saut obtenue avec un test de détente où l'on saute pour toucher le plus haut possible.</p>
+</Article>

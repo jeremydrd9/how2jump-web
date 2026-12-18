@@ -1,0 +1,70 @@
+---
+/* « Une fille de 1,68 m peut-elle dunker ? », femmes. Version française et métrique de /dunk/women/[height]. Mesures des femmes d'ANSUR II. */
+import Article from '../../../../layouts/Article.astro';
+import DunkCalc from '../../../../components/DunkCalc.astro';
+import Verdict from '../../../../components/Verdict.astro';
+import { CLEAR_IN, COEF, HEIGHTS, HEIGHTS_F, RIM_IN, UPDATED, around, bin, cm, heightLabel, needIn, reachIn, spanIn } from '../../../../lib/dunk';
+import { cmLabel, cmSlug, frDunkUrl, frDunkUrlF, frReachUrl, frSpanUrl, guideUrlFr, mLabel } from '../../../../lib/fr';
+import { SRC } from '../../../../lib/sources';
+
+export function getStaticPaths() { return HEIGHTS_F.map((h) => ({ params: { height: cmSlug(h) }, props: { h } })); }
+const { h } = Astro.props as { h: number };
+const L = mLabel(h);
+const nf = (n: number) => n.toLocaleString('fr');
+const rimM = (rim: number) => (rim * 0.0254).toFixed(2).replace('.', ',') + ' m';
+const reach = reachIn(h, 'female');
+const touch = needIn(reach), dunk = needIn(reach, RIM_IN, CLEAR_IN);
+const span = spanIn(h, 'female');
+const b = bin(h, 'female');
+const male = needIn(reachIn(h), RIM_IN, CLEAR_IN);
+const rims = [120, 114, 108, 102, 96].map((rim) => ({ rim, touch: needIn(reach, rim), dunk: needIn(reach, rim, CLEAR_IN) }));
+const near = around(HEIGHTS_F, h);
+const faq = [
+  { q: `Une fille de ${L} peut-elle dunker ?`, a: `Il faut une détente verticale d'environ ${cmLabel(dunk)} sur un cercle à 3,05 m, pour une femme d'allonge moyenne à ${L}. C'est un saut très haut. Sur un cercle à ${rimM(rims[4].rim)}, le chiffre descend à ${cmLabel(rims[4].dunk)}.` },
+  { q: `Quelle détente faut-il à une femme de ${L} pour toucher le cercle ?`, a: `Environ ${cmLabel(touch)} avec une allonge moyenne de ${cmLabel(reach)}.` },
+  { q: `Quelle est l'allonge debout d'une femme de ${L} ?`, a: b ? `Dans ANSUR II, les ${b.n} femmes mesurées à ${L} ont une allonge estimée médiane de ${cmLabel(b.reach[1])}, et huit sur dix se situent entre ${cmLabel(b.reach[0])} et ${cmLabel(b.reach[2])}.` : `Environ ${cmLabel(reach)}, estimation tirée des mesures ANSUR II de ${nf(COEF.female.n)} femmes. Peu de femmes de l'enquête mesurent ${L}, alors mesure la tienne.` },
+  { q: "Pourquoi est-ce plus dur de dunker pour une femme que pour un homme de la même taille ?", a: `À taille égale, la femme moyenne d'ANSUR II a une allonge un peu plus basse que l'homme moyen, donc il lui faut un peu plus de détente : ${cmLabel(dunk)} contre ${cmLabel(male)} à ${L}. En pratique, la plus grosse différence vient de la hauteur de saut, que l'enquête ne mesure pas.` },
+];
+const side = [
+  { h: 'Autres tailles, femmes', links: near.map((x) => ({ title: `Une fille de ${mLabel(x)} peut-elle dunker ?`, url: frDunkUrlF(x), meta: `${cmLabel(needIn(reachIn(x, 'female'), RIM_IN, CLEAR_IN))} de détente pour dunker` })) },
+  { h: `Tout sur ${L}`, links: [
+    { title: `Allonge debout à ${L}`, url: frReachUrl(h), meta: 'Hommes et femmes' },
+    { title: `Envergure à ${L}`, url: frSpanUrl(h), meta: 'Hommes et femmes' },
+    ...(HEIGHTS.includes(h) ? [{ title: `Peut-on dunker à ${L} ? (hommes)`, url: frDunkUrl(h), meta: `${cmLabel(male)} de détente pour dunker` }] : []),
+  ] },
+];
+---
+<Article kind="tool" path={frDunkUrlF(h)} title={`Une fille de ${L} peut-elle dunker ? Détente nécessaire`} h1={`Une fille de ${L}`} h1Accent="peut-elle dunker ?"
+  description={`À ${L}, une femme doit sauter environ ${cmLabel(dunk)} pour dunker à 3,05 m et ${cmLabel(touch)} pour toucher le cercle.${b ? ` D'après ${b.n} femmes mesurées.` : ''} Cercles bas inclus.`}
+  basis={b ? `D'après ${b.n} femmes mesurées à ${L} (ANSUR II)` : `Mesuré sur ${nf(COEF.female.n)} femmes`}
+  published={new Date(UPDATED)} updated={new Date(UPDATED)} crumbs={[{ name: 'Puis-je dunker ?', url: '/fr/dunk/' }, { name: 'Femmes', url: '/fr/dunk/#femmes' }]} sources={[SRC.nba, SRC.ansur]} faq={faq} side={side}
+  promoTitle="Travaille ta détente" promoText="How2Jump construit un plan de 60 jours à partir de ta taille, de ton allonge et de ta détente."
+  related={[{ title: "C'est quoi, une bonne détente verticale ?", url: guideUrlFr('what-is-a-good-vertical-jump') }, { title: 'Comment mesurer sa détente verticale', url: guideUrlFr('how-to-measure-vertical-jump-at-home') }]}>
+  <Verdict slot="top" kicker={`Détente nécessaire à une femme de ${L} pour dunker`} big={`${cm(dunk)}`} unit=" cm"
+    text={`Sur un cercle réglementaire à 3,05 m, avec une allonge moyenne. Pour toucher le cercle : ${cmLabel(touch)}.`}
+    stats={[{ v: cmLabel(touch), l: 'Pour toucher le cercle' }, { v: cmLabel(reach), l: 'Allonge debout moyenne' }, { v: cmLabel(rims[4].dunk), l: `Pour dunker sur un cercle à ${rimM(rims[4].rim)}` }]} />
+
+  <h2 id="chiffres">Les chiffres pour une femme de {L}</h2>
+  <div class="tbl"><table><tbody>
+    <tr><th>Taille</th><td>{L} ({heightLabel(h)} en pieds et pouces)</td></tr>
+    <tr><th>Allonge debout estimée</th><td>{cmLabel(reach)}</td></tr>
+    <tr><th>Envergure moyenne</th><td>{cmLabel(span)}</td></tr>
+    <tr><th>Détente pour toucher le cercle</th><td>{cmLabel(touch)}</td></tr>
+    <tr><th>Détente pour dunker</th><td><strong>{cmLabel(dunk)}</strong></td></tr>
+    {b && <tr><th>Fourchette pour 8 femmes sur 10 à {L}</th><td>de {cm(needIn(b.reach[2], RIM_IN, CLEAR_IN))} à {cmLabel(needIn(b.reach[0], RIM_IN, CLEAR_IN))} pour dunker</td></tr>}
+  </tbody></table></div>
+  {b ? <p>ANSUR II a mesuré {b.n} femmes de {L}, taille arrondie au pouce le plus proche. Leur allonge estimée médiane est de {cmLabel(b.reach[1])}, avec {cm(b.reach[2]) - cm(b.reach[0])} cm d'écart entre les 10 % aux bras les plus courts et les 10 % aux bras les plus longs.</p>
+     : <p>Peu de femmes d'ANSUR II mesurent {L} : cette page utilise donc la formule ajustée sur l'ensemble des {nf(COEF.female.n)} femmes. Mesure ta propre allonge pour un chiffre plus juste.</p>}
+  <p>À la même taille, l'homme moyen a besoin de {cmLabel(male)}. L'écart vient de l'allonge : les femmes de l'enquête ont une allonge légèrement plus basse pour leur taille. ANSUR II porte sur des adultes de l'armée américaine, et les {cmLabel(CLEAR_IN)} de marge comptés au-dessus du cercle sont notre hypothèse de travail, pas une mesure.</p>
+
+  <h2 id="cercle">Sur un cercle plus bas</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Hauteur du cercle</th><th>Pour toucher le cercle</th><th>Pour dunker</th></tr></thead>
+    <tbody>{rims.map((x) => <tr><td>{rimM(x.rim)}</td><td>{cmLabel(x.touch)}</td><td><strong>{cmLabel(x.dunk)}</strong></td></tr>)}</tbody>
+  </table></div>
+  <p>La plupart des joueuses qui veulent dunker commencent sur un cercle plus bas. C'est le moyen le plus rapide de travailler la course d'élan et le contrôle du ballon.</p>
+
+  <h2 id="calculateur">Vérifie avec tes propres mesures</h2>
+  <p>Le calculateur est déjà réglé sur « Femmes ». Entre ton allonge debout ou ton envergure pour remplacer les moyennes.</p>
+  <DunkCalc height={h} sex="female" lang="fr" />
+</Article>

@@ -4,6 +4,7 @@ import { APP_LANGS, homeUrl, toolUrl, type Lang } from '../../lib/lang';
 import Base from '../../layouts/Base.astro';
 import AppCard from '../AppCard.astro';
 import Art from '../Art.astro';
+import { TOPICS_FR, TOPIC_ORDER } from '../../lib/topics';
 import ToolsHub from '../ToolsHub.astro';
 import { ORG } from '../../consts';
 interface Props { lang: Lang }
@@ -42,6 +43,12 @@ const jsonLd = [{ '@context': 'https://schema.org', ...ORG }, { '@context': 'htt
     <p class="center sub">{t('p_home_quatre_outils_gratuits_calcules_sur')}</p>
     <ToolsHub lang={lang} />
   </section>
+  {lang === 'fr' && <section class="wide">
+    <h2 class="center">Apprends à sauter plus haut</h2>
+    <p class="center sub">Des guides écrits à partir d'études publiées. Les sources sont sur chaque page.</p>
+    <div class="th-g gp-home">{TOPIC_ORDER.map((k) => <a class="th-c" href={`/fr/guides/#${k}`}><Art k={k} /><span><b>{TOPICS_FR[k].name}</b><small>{TOPICS_FR[k].blurb}</small></span></a>)}</div>
+    <p class="center"><a class="btn ghost" href="/fr/guides/">Tous les guides</a></p>
+  </section>}
   <section class="wrap faq"><h2 class="center">{t('p_home_questions_sur_l_app')}</h2>{FAQ.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>
   <div class="wide" id="app"><AppCard id="download" /></div>
 </Base>

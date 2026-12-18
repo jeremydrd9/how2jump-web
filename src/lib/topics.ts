@@ -18,3 +18,10 @@ export const TOOLS = [
   { t: 'Wingspan and ape index', d: 'Compare your arms with people your height.', u: '/wingspan/' },
   { t: 'Can I dunk at my height?', d: 'Vertical needed to dunk, from 4\'11 to 6\'6, men and women.', u: '/dunk/' },
 ];
+
+export const TOPICS_FR: Record<Topic, { name: string; blurb: string }> = {
+  dunk: { name: 'Peux-tu dunker ?', blurb: 'La taille, le temps et les derniers centimètres.' },
+  training: { name: 'Entraînement', blurb: 'Exercices et plans pour sauter plus haut.' },
+  technique: { name: 'Technique et concentration', blurb: "La course d'élan, l'appel, à quoi penser." },
+  measure: { name: 'Mesurer sa détente', blurb: 'Trouve ton chiffre et situe-toi.' },
+};

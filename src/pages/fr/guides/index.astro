@@ -1,0 +1,24 @@
+---
+/* Guides en français : même page que /guides/, avec les guides traduits (src/content/guides-fr/). */
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import AppCard from '../../../components/AppCard.astro';
+import Art from '../../../components/Art.astro';
+import { TOPICS_FR, TOPIC_ORDER, firstSentence } from '../../../lib/topics';
+const guides = (await getCollection('guidesFr')).filter((g) => !g.data.draft).sort((a, b) => +b.data.updated - +a.data.updated || a.id.localeCompare(b.id));
+const parts = TOPIC_ORDER.map((t) => ({ t, ...TOPICS_FR[t], list: guides.filter((g) => g.data.topic === t) })).filter((p) => p.list.length);
+---
+<Base title="Guides pour sauter plus haut et dunker | How2Jump" description="Des guides pour sauter plus haut et dunker : entraînement, technique, mesure de la détente. Écrits à partir d'études publiées, sources sur chaque page." path="/fr/guides/">
+  <div class="page wide">
+    <header class="phead">
+      <ol class="crumbs"><li><a href="/fr/">Accueil</a></li><li aria-current="page">Guides</li></ol>
+      <h1>Des guides pour <span class="accent">sauter plus haut</span></h1>
+      <p class="lead">Des réponses claires, tirées d'études publiées. Les sources sont sur chaque page.</p>
+    </header>
+    {parts.map((p) => <section class="gp" id={p.t}>
+      <div class="gp-h"><Art k={p.t} /><div><h2>{p.name}</h2><p>{p.blurb}</p></div></div>
+      <ul class="gp-l">{p.list.map((g) => <li><a href={`/fr/guides/${g.id}/`}><b>{g.data.h1 ?? g.data.title}</b><span>{firstSentence(g.data.description)}</span><i aria-hidden="true">→</i></a></li>)}</ul>
+    </section>)}
+    <AppCard />
+  </div>
+</Base>

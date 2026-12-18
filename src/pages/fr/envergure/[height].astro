@@ -1,0 +1,66 @@
+---
+/* « Envergure à 1,78 m », hommes et femmes. Version française et métrique de /wingspan/[height]. Mesures ANSUR II. */
+import Article from '../../../layouts/Article.astro';
+import Verdict from '../../../components/Verdict.astro';
+import { CLEAR_IN, COEF, HEIGHTS, HEIGHTS_BODY, RIM_IN, UPDATED, around, bin, cm, heightLabel, needIn, reachIn, spanErrIn, spanIn } from '../../../lib/dunk';
+import { cmLabel, cmSlug, frDunkUrl, frReachUrl, frSpanUrl, guideUrlFr, mLabel } from '../../../lib/fr';
+import { SRC } from '../../../lib/sources';
+
+export function getStaticPaths() { return HEIGHTS_BODY.map((h) => ({ params: { height: cmSlug(h) }, props: { h } })); }
+const { h } = Astro.props as { h: number };
+const L = mLabel(h);
+const nf = (n: number) => n.toLocaleString('fr');
+const m = spanIn(h), f = spanIn(h, 'female');
+const bm = bin(h, 'male'), bf = bin(h, 'female');
+const big = bm ? bm.span[1] : m;
+/* Ape index en centimètres entiers, à partir des valeurs affichées. */
+const ape = (s: number) => { const d = cm(s) - cm(h); return (d >= 0 ? '+' : '') + d + ' cm'; };
+const near = around(HEIGHTS_BODY, h);
+const ask = cm(h) + 10;
+const faq = [
+  { q: `Quelle est l'envergure moyenne à ${L} ?`, a: bm ? `Chez les hommes, ${cmLabel(bm.span[1])} : c'est la médiane des ${bm.n} hommes mesurés à ${L} dans ANSUR II.${bf ? ` Chez les femmes, ${cmLabel(bf.span[1])}.` : ''}` : `Environ ${cmLabel(m)} pour un homme, d'après la formule ajustée sur ${nf(COEF.male.n)} hommes. Peu de personnes de l'enquête mesurent ${L}.` },
+  { q: `Une envergure de ${ask} cm, c'est bien pour ${L} ?`, a: `${ask > cm(big) ? "Oui, c'est plus long que la médiane" : "C'est proche de la médiane"} à ${L} (${cmLabel(big)}). Une envergure plus longue va en général avec une allonge debout plus haute, ce qui aide au rebond et pour dunker.` },
+  { q: `Quel est l'ape index d'un homme moyen de ${L} ?`, a: `L'ape index, c'est l'envergure moins la taille. Pour l'homme médian à ${L}, il est de ${ape(big)}.` },
+  { q: 'Comment mesurer mon envergure ?', a: "Mets-toi dos à un mur, bras tendus sur les côtés à hauteur d'épaules, paumes vers l'avant. Mesure du bout d'un majeur à l'autre." },
+];
+const side = [
+  { h: 'Envergure, autres tailles', links: near.map((x) => ({ title: `Envergure à ${mLabel(x)}`, url: frSpanUrl(x), meta: cmLabel(bin(x)?.span[1] ?? spanIn(x)) })) },
+  { h: `Tout sur ${L}`, links: [
+    { title: `Allonge debout à ${L}`, url: frReachUrl(h), meta: cmLabel(bin(h)?.reach[1] ?? reachIn(h)) },
+    ...(HEIGHTS.includes(h) ? [{ title: `Peut-on dunker à ${L} ?`, url: frDunkUrl(h), meta: `${cmLabel(needIn(reachIn(h), RIM_IN, CLEAR_IN))} de détente` }] : []),
+  ] },
+];
+/* Écarts d'envergure en centimètres ronds, convertis en pouces pour le calcul. */
+const reachAt = [-5, 0, 5, 10, 15].map((d) => ({ d, s: cm(h) + d, r: reachIn(h, 'male', h + d / 2.54) }));
+---
+<Article kind="tool" path={`/fr/envergure/${cmSlug(h)}/`} title={`Envergure à ${L} : moyenne et ape index`} h1="Envergure moyenne à" h1Accent={L}
+  description={`À ${L}, l'envergure médiane est de ${cmLabel(big)} chez les hommes${bf ? ` et ${cmLabel(bf.span[1])} chez les femmes` : ''}.${bm ? ` Mesurée sur ${bm.n} hommes.` : ''} Fourchette, ape index et allonge.`}
+  basis={bm ? `D'après ${bm.n} hommes${bf ? ` et ${bf.n} femmes` : ''} mesurés à ${L} (ANSUR II)` : "D'après l'enquête ANSUR II"}
+  published={new Date(UPDATED)} updated={new Date(UPDATED)} crumbs={[{ name: 'Envergure', url: '/fr/envergure/' }]} sources={[SRC.ansur, SRC.nba]} faq={faq} side={side}
+  related={[{ title: 'Quelle taille faut-il pour dunker ?', url: guideUrlFr('how-tall-do-you-have-to-be-to-dunk') }, { title: 'Calculateur de dunk', url: '/fr/calculateur-dunk/' }]}>
+  <Verdict slot="top" kicker={`Envergure médiane à ${L}, hommes`} big={`${cm(big)}`} unit=" cm"
+    text={`Soit un ape index de ${ape(big)}.${bm ? ` Huit hommes sur dix à ${L} ont une envergure comprise entre ${cmLabel(bm.span[0])} et ${cmLabel(bm.span[2])}.` : ''}`}
+    stats={[{ v: cmLabel(bf ? bf.span[1] : f), l: `Femmes à ${L}` }, { v: cmLabel(bm ? bm.reach[1] : reachIn(h)), l: 'Allonge debout, hommes' }, { v: ape(big), l: 'Ape index, hommes' }]} />
+
+  <h2 id="tableau">L'envergure à {L}, mesurée</h2>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Personnes mesurées</th><th>10 % les plus courtes</th><th>Médiane</th><th>10 % les plus longues</th></tr></thead>
+    <tbody>
+      <tr><th>Hommes</th>{bm ? <><td>{bm.n}</td><td>{cmLabel(bm.span[0])}</td><td><strong>{cmLabel(bm.span[1])}</strong></td><td>{cmLabel(bm.span[2])}</td></> : <><td>trop peu</td><td colspan="3">environ {cmLabel(m)} (formule), à {cmLabel(spanErrIn())} près</td></>}</tr>
+      <tr><th>Femmes</th>{bf ? <><td>{bf.n}</td><td>{cmLabel(bf.span[0])}</td><td><strong>{cmLabel(bf.span[1])}</strong></td><td>{cmLabel(bf.span[2])}</td></> : <><td>trop peu</td><td colspan="3">environ {cmLabel(f)} (formule), à {cmLabel(spanErrIn('female'))} près</td></>}</tr>
+    </tbody>
+  </table></div>
+  <p>ANSUR II a mesuré l'envergure de {nf(COEF.male.n)} hommes et {nf(COEF.female.n)} femmes de l'armée américaine, du bout des doigts d'une main à l'autre, bras tendus. Les tailles sont arrondies au pouce le plus proche : {L} correspond ici à {heightLabel(h)}. C'est une enquête sur des adultes, elle ne dit donc pas grand-chose des ados encore en pleine croissance.</p>
+  {bm && <p>L'écart est large : {cm(bm.span[2]) - cm(bm.span[0])} cm entre les 10 % d'hommes aux envergures les plus courtes et les 10 % aux plus longues, à taille égale. Ta taille seule ne te donne pas ton envergure.</p>}
+
+  <h2 id="allonge">Envergure et allonge debout à {L}</h2>
+  <p>Dans les sports de saut, l'envergure compte parce qu'elle fait monter ton allonge debout. Pour un homme de {L} :</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Envergure</th><th>Ape index</th><th>Allonge debout estimée</th><th>Détente pour dunker</th></tr></thead>
+    <tbody>{reachAt.map((x) => <tr><td>{x.s} cm</td><td>{x.d >= 0 ? '+' : ''}{x.d} cm</td><td>{cmLabel(x.r)}</td><td><strong>{cmLabel(needIn(x.r, RIM_IN, CLEAR_IN))}</strong></td></tr>)}</tbody>
+  </table></div>
+  <p>La détente pour dunker est calculée sur un cercle à 3,05 m avec {cmLabel(CLEAR_IN)} de marge au-dessus : c'est notre hypothèse de travail, pas une mesure.</p>
+
+  <h2 id="mesurer">Comment mesurer ton envergure</h2>
+  <p>Mets-toi dos bien à plat contre un mur, bras tendus à hauteur d'épaules, paumes vers l'avant. Demande à quelqu'un de marquer le bout de chaque majeur, puis mesure la distance entre les deux marques. Les chaussures ne changent rien ici, seuls comptent des bras bien tendus.</p>
+</Article>

@@ -540,7 +540,8 @@ div.th-c:hover{background:var(--card)}
 .hero h1 .grad{display:inline-block}
 /* v16 : entrée du haut de page */
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.hero-txt>*,.phead>*,.hero-img,.tool,.page>.gp,.page>.th-main,.page>.th-g,.article>*{animation:rise .55s cubic-bezier(.2,.7,.2,1) backwards}
+/* .anim n'est posée que si le navigateur dessine vraiment des images : sinon tout reste visible. */
+.anim .hero-txt>*,.anim .phead>*,.anim .hero-img,.anim .tool,.anim .page>.gp,.anim .page>.th-main,.anim .page>.th-g,.anim .article>*{animation:rise .55s cubic-bezier(.2,.7,.2,1) backwards}
 .hero-txt>:nth-child(2),.phead>:nth-child(2){animation-delay:.06s}
 .hero-txt>:nth-child(3),.phead>:nth-child(3){animation-delay:.12s}
 .hero-txt>:nth-child(4),.phead>:nth-child(4){animation-delay:.18s}

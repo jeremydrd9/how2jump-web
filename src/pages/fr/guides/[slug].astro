@@ -1,0 +1,26 @@
+---
+import { getCollection, render } from 'astro:content';
+import Article from '../../../layouts/Article.astro';
+import { TOPICS_FR } from '../../../lib/topics';
+import { CLEAR_IN, HEIGHTS, RIM_IN, cm, needIn, reachIn } from '../../../lib/dunk';
+import { frDunkUrl, mLabel } from '../../../lib/fr';
+export async function getStaticPaths() {
+  const all = (await getCollection('guidesFr')).filter((g) => !g.data.draft);
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+const { entry, all } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const toc = headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text }));
+const link = (g: (typeof all)[number]) => ({ title: g.data.h1 ?? g.data.title, url: `/fr/guides/${g.id}/` });
+/* `related` garde les adresses anglaises : on retrouve le guide français par son champ `en`. */
+const related = d.related.map((id) => all.find((g) => g.data.en === id)).filter((g) => !!g).map((g) => link(g!));
+related.push({ title: 'Calculateur de dunk : peux-tu dunker ?', url: '/fr/calculateur-dunk/' });
+const T = TOPICS_FR[d.topic];
+const same = all.filter((g) => g.data.topic === d.topic && g.id !== entry.id).map((g) => ({ ...link(g), meta: T.name }));
+const side = [...(same.length ? [{ h: T.name, links: same.slice(0, 5) }] : []), { h: 'Peux-tu dunker à ta taille ?', links: [67, 68, 69, 70, 71, 72].filter((h) => HEIGHTS.includes(h)).map((h) => ({ title: `Peut-on dunker à ${mLabel(h)} ?`, url: frDunkUrl(h), meta: `${cm(needIn(reachIn(h), RIM_IN, CLEAR_IN))} cm de détente pour dunker` })) }];
+---
+<Article path={`/fr/guides/${entry.id}/`} title={d.title} description={d.description} h1={d.h1 ?? d.title} lead={d.lead} summary={d.summary} toc={toc}
+  published={d.published} updated={d.updated} crumbs={[{ name: 'Guides', url: '/fr/guides/' }, { name: T.name, url: `/fr/guides/#${d.topic}` }]} sources={d.sources} faq={d.faq} related={related} side={side}>
+  <Content />
+</Article>

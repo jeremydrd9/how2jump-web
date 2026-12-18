@@ -1,0 +1,99 @@
+---
+/* « Peut-on dunker à 1,78 m ? », hommes. Version française et métrique de /dunk/[height] :
+   mêmes calculs (src/lib/dunk.ts, en pouces), affichage en centimètres. Une page par taille au pouce, adresse au centimètre. */
+import Article from '../../../layouts/Article.astro';
+import DunkCalc from '../../../components/DunkCalc.astro';
+import Verdict from '../../../components/Verdict.astro';
+import { CLEAR_IN, COEF, FIRST_BATCH, HEIGHTS, HEIGHTS_F, PUBLISHED, RIM_IN, UPDATED, around, bin, cm, heightLabel, needIn, reachErrIn, reachIn, spanIn } from '../../../lib/dunk';
+import { cmLabel, cmSlug, frDunkUrl, frDunkUrlF, frReachUrl, frSpanUrl, guideUrlFr, mLabel } from '../../../lib/fr';
+import { SRC } from '../../../lib/sources';
+
+export function getStaticPaths() { return HEIGHTS.map((h) => ({ params: { height: cmSlug(h) }, props: { h } })); }
+const { h } = Astro.props as { h: number };
+const L = mLabel(h);
+const nf = (n: number) => n.toLocaleString('fr');
+const rimM = (rim: number) => (rim * 0.0254).toFixed(2).replace('.', ',') + ' m';
+/** Écart non nul affiché en centimètres entiers : jamais « 0 cm ». */
+const gapCm = (inches: number) => Math.max(1, cm(inches)) + ' cm';
+const reach = reachIn(h), err = reachErrIn('male');
+const touch = needIn(reach), dunk = needIn(reach, RIM_IN, CLEAR_IN);
+const span = spanIn(h);
+const b = bin(h, 'male');
+/* Écarts d'envergure et détentes en valeurs métriques rondes, converties en pouces pour les calculs. */
+const arms = [-5, 0, 5, 10, 15].map((d) => { const s = h + d / 2.54; const r = reachIn(h, 'male', s); return { d, span: cm(h) + d, r, touch: needIn(r), dunk: needIn(r, RIM_IN, CLEAR_IN) }; });
+const rims = [120, 114, 108, 96].map((rim) => ({ rim, touch: needIn(reach, rim), dunk: needIn(reach, rim, CLEAR_IN) }));
+const verts = [50, 60, 70, 80, 90].map((v) => { const top = reach + v / 2.54; return { v, top, gap: needIn(top, RIM_IN, CLEAR_IN) }; });
+const near = around(HEIGHTS, h);
+const sign = (d: number) => (d === 0 ? 'égale à la taille' : (d > 0 ? '+' : '') + d + ' cm');
+const fem = HEIGHTS_F.includes(h);
+const published = FIRST_BATCH.includes(h) ? PUBLISHED : UPDATED;
+const lo = b ? needIn(b.reach[2], RIM_IN, CLEAR_IN) : 0, hi = b ? needIn(b.reach[0], RIM_IN, CLEAR_IN) : 0;
+
+const faq = [
+  { q: `Peut-on dunker à ${L} ?`, a: `Oui, si ta détente verticale atteint environ ${cmLabel(dunk)}. Ce chiffre vaut pour une allonge debout moyenne à ${L} (${cmLabel(reach)}), sur un cercle à 3,05 m, avec ${cmLabel(CLEAR_IN)} de marge au-dessus du cercle.` },
+  { q: `Quelle détente faut-il pour toucher le cercle à ${L} ?`, a: `Environ ${cmLabel(touch)} avec une allonge moyenne. Des bras plus longs font baisser ce chiffre, des bras plus courts le font monter.` },
+  { q: `Quelle est l'allonge debout d'un homme de ${L} ?`, a: b ? `Dans ANSUR II, les ${b.n} hommes mesurés à ${L} ont une allonge estimée médiane de ${cmLabel(b.reach[1])}. Huit sur dix se situent entre ${cmLabel(b.reach[0])} et ${cmLabel(b.reach[2])}.` : `Environ ${cmLabel(reach)}, estimation tirée des mesures ANSUR II de ${nf(COEF.male.n)} hommes. Peu d'hommes de l'enquête mesurent ${L}, alors mesure la tienne si tu peux.` },
+  { q: `Peut-on dunker à ${L} sur un cercle plus bas ?`, a: `Oui, il faut moins de détente. Sur un cercle à ${rimM(rims[2].rim)}, la détente nécessaire tombe à environ ${cmLabel(rims[2].dunk)}, et sur un cercle à ${rimM(rims[3].rim)}, à ${cmLabel(rims[3].dunk)}.` },
+  { q: `Est-ce plus dur de dunker à ${L} avec des bras courts ?`, a: `Oui. Avec une envergure inférieure de 5 cm à ta taille, l'estimation monte à ${cmLabel(arms[0].dunk)} de détente. Avec une envergure supérieure de 10 cm à ta taille, elle descend à ${cmLabel(arms[3].dunk)}.` },
+];
+const side = [
+  { h: 'Autres tailles', links: near.map((x) => { const d = needIn(reachIn(x), RIM_IN, CLEAR_IN); return { title: `Peut-on dunker à ${mLabel(x)} ?`, url: frDunkUrl(x), meta: `${cmLabel(d)} de détente pour dunker` }; }) },
+  { h: `Tout sur ${L}`, links: [
+    { title: `Allonge debout à ${L}`, url: frReachUrl(h), meta: `Environ ${cmLabel(reach)}` },
+    { title: `Envergure à ${L}`, url: frSpanUrl(h), meta: `Environ ${cmLabel(span)}` },
+    ...(fem ? [{ title: `Une fille de ${L} peut-elle dunker ?`, url: frDunkUrlF(h), meta: 'Mesures des femmes' }] : []),
+  ] },
+];
+---
+<Article kind="tool" path={frDunkUrl(h)} title={`Peut-on dunker à ${L} ? Détente nécessaire`} h1="Peut-on dunker à" h1Accent={`${L} ?`}
+  description={`À ${L}, il faut environ ${cmLabel(dunk)} de détente pour dunker et ${cmLabel(touch)} pour toucher le cercle (3,05 m).${b ? ` D'après ${b.n} hommes mesurés.` : ''} Selon l'envergure aussi.`}
+  basis={b ? `D'après ${b.n} hommes mesurés à ${L} (ANSUR II)` : `Mesuré sur ${nf(COEF.male.n)} hommes`}
+  published={new Date(published)} updated={new Date(UPDATED)} crumbs={[{ name: 'Puis-je dunker ?', url: '/fr/dunk/' }]} sources={[SRC.nba, SRC.ansur, SRC.markovic]} faq={faq} side={side}
+  promoTitle={`Objectif : ${cmLabel(dunk)} de détente`} promoText="How2Jump construit un plan de 60 jours à partir de ta taille, de ton allonge et de ta détente."
+  related={[{ title: 'Combien de temps faut-il pour dunker ?', url: guideUrlFr('how-long-does-it-take-to-dunk') }, { title: 'Quelle taille faut-il pour dunker ?', url: guideUrlFr('how-tall-do-you-have-to-be-to-dunk') }, { title: "C'est quoi, une bonne détente verticale ?", url: guideUrlFr('what-is-a-good-vertical-jump') }]}>
+  <Verdict slot="top" kicker={`Détente verticale nécessaire pour dunker à ${L}`} big={`${cm(dunk)}`} unit=" cm"
+    text={`Pour un homme d'allonge moyenne à ${L}, sur un cercle réglementaire à 3,05 m. Des bras plus longs font baisser ce chiffre, voir la fourchette plus bas.`}
+    stats={[{ v: cmLabel(touch), l: 'Pour toucher le cercle' }, { v: cmLabel(reach), l: 'Allonge debout moyenne' }, { v: cmLabel(span), l: 'Envergure moyenne' }]} />
+
+  <h2 id="chiffres">Les chiffres à {L}</h2>
+  <div class="tbl"><table>
+    <tbody>
+      <tr><th>Taille</th><td>{L} ({heightLabel(h)} en pieds et pouces)</td></tr>
+      <tr><th>Allonge debout estimée</th><td>{cmLabel(reach)}, à {cmLabel(err)} près</td></tr>
+      <tr><th>Détente pour toucher le cercle</th><td>{cmLabel(touch)}</td></tr>
+      <tr><th>Détente pour dunker</th><td><strong>{cmLabel(dunk)}</strong></td></tr>
+      {b && <tr><th>Fourchette pour 8 hommes sur 10 à {L}</th><td>de {cm(lo)} à {cmLabel(hi)} pour dunker</td></tr>}
+    </tbody>
+  </table></div>
+  {b ? <p>ANSUR II a mesuré {b.n} hommes de {L}, taille arrondie au pouce le plus proche. Leur allonge estimée médiane est de {cmLabel(b.reach[1])}. Les 10 % aux bras les plus longs atteignent {cmLabel(b.reach[2])} ou plus et ont besoin d'environ {cmLabel(lo)} de détente pour dunker. Les 10 % aux bras les plus courts atteignent {cmLabel(b.reach[0])} ou moins et ont besoin de {cmLabel(hi)} ou plus. À taille égale, ça fait {cm(b.reach[2]) - cm(b.reach[0])} cm d'écart.</p>
+     : <p>Peu d'hommes d'ANSUR II mesurent {L} : cette page utilise donc la formule ajustée sur l'ensemble des {nf(COEF.male.n)} hommes. Prends ces chiffres comme une estimation grossière et mesure ta propre allonge.</p>}
+  <p>Le cercle est à 3,05 m du sol (10 pieds) dans le règlement de la NBA. On compte {cmLabel(CLEAR_IN)} de marge entre le bout des doigts et le cercle pour faire passer le ballon : c'est notre hypothèse de travail, pas une mesure. ANSUR II porte sur des adultes de l'armée américaine.</p>
+
+  <h2 id="detente">Jusqu'où ta détente t'emmène à {L}</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Ta détente</th><th>Point le plus haut touché</th><th>Résultat sur un cercle à 3,05 m</th></tr></thead>
+    <tbody>{verts.map((x) => <tr><td>{x.v} cm</td><td>{cmLabel(x.top)}</td><td>{x.gap === 0 ? <strong>Dunk</strong> : x.top >= RIM_IN ? `Tu touches le cercle, il te manque ${gapCm(x.gap)} pour dunker` : `${gapCm(RIM_IN - x.top)} sous le cercle`}</td></tr>)}</tbody>
+  </table></div>
+
+  <h2 id="bras">Ce que change la longueur des bras</h2>
+  <p>Dans ANSUR II, l'homme moyen de {L} a une envergure d'environ {cmLabel(span)}. Voici l'estimation quand ton envergure s'écarte de ta taille.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Envergure</th><th>Allonge estimée</th><th>Pour toucher le cercle</th><th>Pour dunker</th></tr></thead>
+    <tbody>{arms.map((a) => <tr><td>{a.span} cm ({sign(a.d)})</td><td>{cmLabel(a.r)}</td><td>{cmLabel(a.touch)}</td><td><strong>{cmLabel(a.dunk)}</strong></td></tr>)}</tbody>
+  </table></div>
+
+  <h2 id="cercle">Sur un cercle plus bas</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Hauteur du cercle</th><th>Pour toucher le cercle</th><th>Pour dunker</th></tr></thead>
+    <tbody>{rims.map((x) => <tr><td>{rimM(x.rim)}</td><td>{cmLabel(x.touch)}</td><td><strong>{cmLabel(x.dunk)}</strong></td></tr>)}</tbody>
+  </table></div>
+  <p>Un cercle plus bas fait un bon premier objectif : tu peux travailler ta course d'élan et ta prise de balle avant d'avoir toute la détente qu'il faut.</p>
+
+  <h2 id="calculateur">Vérifie avec tes propres mesures</h2>
+  <p>Ton allonge est la plus grande inconnue. Entre-la ci-dessous, ou ton envergure, pour remplacer les moyennes.</p>
+  <DunkCalc height={h} lang="fr" />
+
+  <h2 id="entrainement">{cmLabel(dunk)} de détente, c'est loin ?</h2>
+  <p>Mesure d'abord ta détente, puis compare. Si tu touches déjà le cercle, il te reste environ {cmLabel(CLEAR_IN)} à gagner pour dunker. Une revue de 26 études a montré que l'entraînement pliométrique augmentait la hauteur de saut de 4,7 % à 8,7 % en moyenne, selon le type de saut testé. Sur une détente de 60 cm, 8,7 %, ça fait environ 5 cm. Un écart plus grand demande plus d'un cycle d'entraînement.</p>
+  <p>Lis <a href={guideUrlFr('how-long-does-it-take-to-dunk')}>combien de temps il faut pour dunker</a> et consulte le <a href="/fr/dunk/">tableau complet de la détente nécessaire selon la taille</a>.</p>
+</Article>

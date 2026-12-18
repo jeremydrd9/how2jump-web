@@ -2,6 +2,7 @@
 import { nf, tx } from '../../lib/i18n';
 import { toolUrl, type Lang } from '../../lib/lang';
 import Article from '../../layouts/Article.astro';
+import { frReachUrl, mLabel } from '../../lib/fr';
 import BodyCalc from '../BodyCalc.astro';
 import { needIn, reachIn } from '../../lib/dunk';
 import { SRC } from '../../lib/sources';
@@ -31,4 +32,8 @@ const faq = [
   <p>{t('p_reach_la_derniere_colonne_utilise_l')}</p>
   <h2 id="methode">{t('p_reach_d_ou_viennent_ces_chiffres')}</h2>
   <p>{t('p_reach_nous_utilisons_ansur_ii_une')}</p>
+{lang === 'fr' && <>
+    <h2 id="tailles">Allonge debout selon ta taille</h2>
+    <div class="chips">{[65, 67, 69, 70, 71, 72, 73, 75, 77].map((h) => <a href={frReachUrl(h)}>{mLabel(h)}</a>)}</div>
+  </>}
 </Article>

@@ -4,7 +4,7 @@ import { rating, storeUrl, toolCards, tx } from '../lib/i18n';
 import { LANGS, LANG_NAMES, OG_LOCALE, RTL, alternates, homeUrl, langOf, type Lang } from '../lib/lang';
 import { getCollection } from 'astro:content';
 import { heightLabel, heightUrl } from '../lib/dunk';
-import { TOPICS, TOPIC_ORDER, TOOLS } from '../lib/topics';
+import { TOPICS, TOPICS_FR, TOPIC_ORDER, TOOLS } from '../lib/topics';
 interface Props { title: string; description: string; path: string; ogType?: string; noindex?: boolean; jsonLd?: object[] }
 const { title, description, path, ogType = 'website', noindex = false, jsonLd = [] } = Astro.props;
 const url = SITE + path;
@@ -14,16 +14,18 @@ const alt = alternates(path), store = storeUrl(lang), home = homeUrl(lang), { v:
 const inLang = (l: Lang) => alt?.[l] ?? homeUrl(l);
 const sec = path.startsWith('/dunk/') ? 'dunk' : path.startsWith('/standing-reach/') || path.startsWith('/wingspan/') ? 'body' : path.startsWith('/tools/') ? 'calc' : path.startsWith('/guides/') ? 'guides' : '';
 const cur = (k: string) => (sec === k ? 'page' : undefined);
-const allGuides = (await getCollection('guides')).filter((g) => !g.data.draft);
+const fr = lang === 'fr';
+const allGuides = (await getCollection(fr ? 'guidesFr' : 'guides')).filter((g) => !g.data.draft);
+const TP = fr ? TOPICS_FR : TOPICS, GU = fr ? '/fr/guides/' : '/guides/';
 const byTopic = (t: string) => allGuides.filter((g) => g.data.topic === t).sort((a, b) => +b.data.updated - +a.data.updated);
 /* Menu : deux rubriques claires. Outils = ce qu'on utilise sur soi ; Guides = ce qu'on lit, en trois pôles. */
-const guideItems = [...TOPIC_ORDER.filter((t) => byTopic(t).length).map((t) => ({ t: TOPICS[t].name, d: `${byTopic(t).length} guide${byTopic(t).length > 1 ? 's' : ''} · ${TOPICS[t].blurb}`, u: `/guides/#${t}` })), { t: 'All guides', d: 'Every guide, with its sources', u: '/guides/' }];
+const guideItems = [...TOPIC_ORDER.filter((t) => byTopic(t).length).map((t) => ({ t: TP[t].name, d: `${byTopic(t).length} guide${byTopic(t).length > 1 ? 's' : ''} · ${TP[t].blurb}`, u: `${GU}#${t}` })), { t: fr ? 'Tous les guides' : 'All guides', d: fr ? 'Chaque guide, avec ses sources' : 'Every guide, with its sources', u: GU }];
 /* Les guides n'existent qu'en anglais : dans les autres langues, le menu y mène en le disant. */
-const MENU = !en ? [{ key: 'tools', label: t('tools'), items: toolCards(lang) }, { key: 'guides', label: `${t('guides')} (${t('in_english')})`, items: guideItems }] : [
+const MENU = !en ? [{ key: 'tools', label: t('tools'), items: toolCards(lang) }, { key: 'guides', label: fr ? t('guides') : `${t('guides')} (${t('in_english')})`, items: guideItems }] : [
   { key: 'tools', label: 'Tools', items: [...TOOLS.map((x) => ({ t: x.t, d: x.d, u: x.u })), { t: 'All tools', d: 'Calculators and measured data', u: '/tools/' }] },
   { key: 'guides', label: 'Guides', items: guideItems },
 ];
-const menuOn = (key: string) => (!en && key === 'tools' && path !== home) || (key === 'tools' && ['dunk', 'body', 'calc'].includes(sec)) || (key === 'guides' && sec === 'guides');
+const menuOn = (key: string) => (!en && key === 'tools' && path !== home && !path.startsWith('/fr/guides/')) || (key === 'guides' && path.startsWith('/fr/guides/')) || (key === 'tools' && ['dunk', 'body', 'calc'].includes(sec)) || (key === 'guides' && sec === 'guides');
 ---
 <!DOCTYPE html>
 <html lang={lang} dir={RTL.includes(lang) ? 'rtl' : undefined}>
@@ -33,7 +35,7 @@ const menuOn = (key: string) => (!en && key === 'tools' && path !== home) || (ke
   <title>{title}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={url}>
-  {alt && <>{LANGS.map((l) => <link rel="alternate" hreflang={l} href={SITE + alt[l]}>)}<link rel="alternate" hreflang="x-default" href={SITE + alt.en}></>}
+  {alt && <>{LANGS.filter((l) => alt[l]).map((l) => <link rel="alternate" hreflang={l} href={SITE + alt[l]}>)}<link rel="alternate" hreflang="x-default" href={SITE + alt.en}></>}
   <meta property="og:locale" content={OG_LOCALE[lang]}>
   <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}>
   <meta name="author" content="Bsr Labs">
@@ -55,8 +57,8 @@ const menuOn = (key: string) => (!en && key === 'tools' && path !== home) || (ke
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Montserrat:wght@500;600&display=swap">
-  <script is:inline>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__ui)document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')})},2500)</script>
-  <link rel="stylesheet" href="/site.css?v=16">
+  <script is:inline>document.documentElement.classList.add('js');requestAnimationFrame(function(){document.documentElement.classList.add('anim')});setTimeout(function(){if(!window.__ui)document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')})},2500)</script>
+  <link rel="stylesheet" href="/site.css?v=17">
 </head>
 <body>
 <header class="nav">
@@ -93,7 +95,7 @@ const menuOn = (key: string) => (!en && key === 'tools' && path !== home) || (ke
       </div>
       {!en ? <nav aria-label={t('tools')}><p>{t('tools')}</p>{toolCards(lang).map((x) => <a href={x.u}>{x.t}</a>)}</nav> : <><nav aria-label="Can you dunk"><p>Can you dunk at</p>{[66, 67, 68, 69, 70, 71, 72].map((h) => <a href={heightUrl(h)}>{heightLabel(h)}</a>)}<a href="/dunk/">All heights</a></nav>
       <nav aria-label="Body measurements"><p>Measurements</p><a href="/standing-reach/">Standing reach by height</a><a href="/wingspan/">Wingspan by height</a><a href="/dunk/women/5-6/">Can a girl dunk?</a><a href="/tools/dunk-calculator/">Dunk calculator</a></nav></>}
-      <nav aria-label="Site"><p>How2Jump</p>{en && <><a href="/guides/">Guides</a><a href="/methodology/">How we calculate</a><a href="/about/">About</a></>}<a href="/privacy/">{t('privacy')}</a><a href="/terms/">{t('terms')}</a><a href={'mailto:' + CONTACT}>{t('contact')}</a></nav>
+      <nav aria-label="Site"><p>How2Jump</p>{fr && <a href="/fr/guides/">Guides</a>}{en && <><a href="/guides/">Guides</a><a href="/methodology/">How we calculate</a><a href="/about/">About</a></>}<a href="/privacy/">{t('privacy')}</a><a href="/terms/">{t('terms')}</a><a href={'mailto:' + CONTACT}>{t('contact')}</a></nav>
     </div>
     <nav class="foot-l" aria-label={t('language')}>{LANGS.map((l) => <a href={inLang(l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}><img class="flag" src={`/assets/flags/${l}.svg`} width="18" height="14" alt="" loading="lazy">{LANG_NAMES[l]}</a>)}</nav>
     <p class="foot-c">© {new Date().getFullYear()} Bsr Labs. {t('general_information_not_medical_advice')}</p>

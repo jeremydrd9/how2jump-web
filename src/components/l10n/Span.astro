@@ -2,6 +2,7 @@
 import { nf, tx } from '../../lib/i18n';
 import { toolUrl, type Lang } from '../../lib/lang';
 import Article from '../../layouts/Article.astro';
+import { frSpanUrl, mLabel } from '../../lib/fr';
 import BodyCalc from '../BodyCalc.astro';
 import { spanErrIn, spanIn } from '../../lib/dunk';
 import { SRC } from '../../lib/sources';
@@ -31,4 +32,8 @@ const faq = [
   <p>{t('p_span_environ_deux_personnes_sur_trois', { a: c(spanErrIn()) })}</p>
   <h2 id="methode">{t('p_span_d_ou_viennent_ces_chiffres')}</h2>
   <p>{t('p_span_de_l_enquete_publique_ansur')}</p>
+{lang === 'fr' && <>
+    <h2 id="tailles">Envergure selon ta taille</h2>
+    <div class="chips">{[65, 67, 69, 70, 71, 72, 73, 75, 77].map((h) => <a href={frSpanUrl(h)}>{mLabel(h)}</a>)}</div>
+  </>}
 </Article>
