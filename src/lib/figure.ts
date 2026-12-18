@@ -35,9 +35,3 @@ export function spanFigure(h: number, span: number, s: number): string {
 export function hoop(ry: number, floor: number): string {
   return `<path class="post" d="M292 ${floor}V${ry - 26}H266"/><path class="net" d="M210 ${ry}l7 34M254 ${ry}l-7 34M221 ${ry}l15 34M243 ${ry}l-15 34M214 ${ry + 18}h36"/><path class="board" d="M264 ${ry + 13}V${ry - 62}"/><path class="rim" d="M207 ${ry}H262"/>`;
 }
-/** Squat de profil, bras tendus devant : partie « Training ». Hauteur debout h. */
-export function squatFigure(h: number, s: number): string {
-  const w = h * LIMB, q = (pts: [number, number][], k = w) => p(pts.map(([x, y]) => [x * h, y * h] as [number, number]), k, s);
-  return q([[0.1, 0.041], [-0.02, 0.041], [0.1, 0.27], [-0.17, 0.3]]) + q([[-0.12, 0.35], [-0.02, 0.53]], h * TORSO)
-    + q([[0.02, 0.58], [0.27, 0.57]]) + `<circle cx="${(0.07 * h * s).toFixed(1)}" cy="${(-0.75 * h * s).toFixed(1)}" r="${(h * 0.085 * s).toFixed(1)}"/>`;
-}

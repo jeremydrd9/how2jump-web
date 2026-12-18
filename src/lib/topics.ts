@@ -1,4 +1,4 @@
-/* Parties des guides : menu du haut, accueil, page /guides/ et fil d'Ariane. Dessin de chaque partie : src/components/Art.astro. */
+/* Parties des guides : menu du haut, accueil, page /guides/ et fil d'Ariane. Illustration de chaque partie : public/assets/guides/<partie>.webp. */
 export type Topic = 'dunk' | 'training' | 'technique' | 'measure';
 export const TOPICS: Record<Topic, { name: string; blurb: string }> = {
   dunk: { name: 'Can you dunk?', blurb: 'Height, time and the last inches.' },

@@ -671,3 +671,13 @@ div.th-c:hover{background:var(--card)}
 @media(max-width:900px){.tc i{display:none}}
 .tl{margin-top:56px}
 @media(max-width:760px){.tl{margin-top:8px}}
+/* v21 : guides, une grande illustration par partie */
+.gp{grid-template-columns:300px minmax(0,1fr);gap:40px;padding:48px 0;align-items:start}
+.gp-h{position:sticky;top:92px}
+.gp-h img{display:block;width:100%;height:auto;border-radius:26px;background:#171717;margin-bottom:20px}
+.gp-h h2{font-size:30px;letter-spacing:-.02em;line-height:1.1}
+@media(max-width:760px){
+  .gp{grid-template-columns:minmax(0,1fr);gap:18px;padding:30px 0}
+  .gp-h{position:static;gap:16px}.gp-h img{width:112px;flex:none;margin:0;border-radius:22px}
+  .gp-h h2{font-size:24px;margin-bottom:4px}
+}

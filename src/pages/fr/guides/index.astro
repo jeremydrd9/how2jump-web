@@ -3,7 +3,6 @@
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import AppCard from '../../../components/AppCard.astro';
-import Art from '../../../components/Art.astro';
 import { TOPICS_FR, TOPIC_ORDER, firstSentence } from '../../../lib/topics';
 const guides = (await getCollection('guidesFr')).filter((g) => !g.data.draft).sort((a, b) => +b.data.updated - +a.data.updated || a.id.localeCompare(b.id));
 const parts = TOPIC_ORDER.map((t) => ({ t, ...TOPICS_FR[t], list: guides.filter((g) => g.data.topic === t) })).filter((p) => p.list.length);
@@ -16,7 +15,7 @@ const parts = TOPIC_ORDER.map((t) => ({ t, ...TOPICS_FR[t], list: guides.filter(
       <p class="lead">Des réponses claires, tirées d'études publiées. Les sources sont sur chaque page.</p>
     </header>
     {parts.map((p) => <section class="gp" id={p.t}>
-      <div class="gp-h"><Art k={p.t} /><div><h2>{p.name}</h2><p>{p.blurb}</p></div></div>
+      <div class="gp-h"><img src={`/assets/guides/${p.t}.webp`} width="600" height="600" alt="" fetchpriority="low"><div><h2>{p.name}</h2><p>{p.blurb}</p></div></div>
       <ul class="gp-l">{p.list.map((g) => <li><a href={`/fr/guides/${g.id}/`}><b>{g.data.h1 ?? g.data.title}</b><span>{firstSentence(g.data.description)}</span><i aria-hidden="true">→</i></a></li>)}</ul>
     </section>)}
     <AppCard />
