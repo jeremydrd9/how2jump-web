@@ -681,8 +681,13 @@ div.th-c:hover{background:var(--card)}
   .gp-h{position:static;gap:16px}.gp-h img{width:112px;flex:none;margin:0;border-radius:22px}
   .gp-h h2{font-size:24px;margin-bottom:4px}
 }
-/* v22 : auteur des guides */
-.by-a{gap:16px;font-size:16.5px;margin:16px 0 16px}.by-a small{font-size:14px;margin-top:2px}
-.by-a img,.by-i{width:84px;height:84px;border-radius:20px;flex:none;object-fit:cover}
-.by-i{display:grid;place-items:center;background:linear-gradient(160deg,#FF8A34,#FF6A00);color:#170A00;font-size:24px;font-weight:700}
-@media(max-width:760px){.by-a{gap:14px;font-size:16px}.by-a small{font-size:13px}.by-a img,.by-i{width:72px;height:72px;border-radius:18px}}
+/* v23 : auteur, tout en bas des guides */
+.auth{border-top:1px solid var(--line);margin-top:40px;padding:44px 0 52px}
+.auth h2{margin:0 0 22px;font-size:30px;letter-spacing:-.02em}
+.auth>div{display:flex;align-items:center;gap:32px}
+.auth img{width:230px;height:230px;border-radius:26px;object-fit:cover;flex:none}
+.auth p{margin:0;max-width:440px}
+.auth a{display:block;font-size:24px;font-weight:700;letter-spacing:-.01em;color:#fff;text-decoration:none}.auth a:hover{color:var(--or2)}
+.auth em{display:block;font-style:normal;font-family:var(--ui);font-size:15px;font-weight:600;color:var(--or2);margin:4px 0 12px}
+.auth span{display:block;color:var(--mut)}
+@media(max-width:600px){.auth{padding:32px 0 36px}.auth h2{font-size:24px;margin-bottom:18px}.auth>div{flex-direction:column;align-items:flex-start;gap:18px}.auth img{width:200px;height:200px}}

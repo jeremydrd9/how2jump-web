@@ -8,6 +8,7 @@ import Sidebar from '../components/Sidebar.astro';
 import AppFeatures from '../components/AppFeatures.astro';
 import { ORG, SITE } from '../consts';
 import { AUTHOR } from '../data/author';
+import Author from '../components/Author.astro';
 import { rating, storeUrl, tx } from '../lib/i18n';
 import { homeUrl, langOf } from '../lib/lang';
 interface Crumb { name: string; url: string }
@@ -33,7 +34,6 @@ const { path, title, description, h1, h1Accent, lead, published, updated, crumbs
 const lang = langOf(path), t = tx(lang), { v } = rating(lang);
 /* La marque est un lien au milieu de la phrase, dont l'ordre change selon la langue. */
 const [by0, by1] = t('by_brand_the_jump_training_app').split('{brand}');
-const [au0, au1] = kind === 'guide' ? t('by_author').split('{name}') : ['', ''];
 const PERSON = { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.url, sameAs: AUTHOR.sameAs, ...(AUTHOR.photo ? { image: SITE + AUTHOR.photo } : {}) };
 /* Sous le titre : qui parle, et sur quoi repose la page. Date et méthode sont avec les sources, en bas. */
 const claim = basis ?? (kind === 'guide' ? t('based_on_published_studies') : kind === 'tool' ? t('built_on_real_measurements_from_6_068') : undefined);
@@ -60,8 +60,7 @@ if (faq.length) jsonLd.push({ '@context': 'https://schema.org', '@type': 'FAQPag
     <header class="phead">
       <ol class="crumbs">{trail.map((c) => <li><a href={c.url}>{c.name}</a></li>)}<li aria-current="page">{name}</li></ol>
       <h1>{h1}{h1Accent && <> <span class="accent">{h1Accent}</span></>}</h1>
-      {kind === 'guide' && <p class="byline by-a">{AUTHOR.photo ? <img src={AUTHOR.photo} width="84" height="84" alt="">: <b class="by-i" aria-hidden="true">{AUTHOR.initials}</b>}<span>{au0}<a href={AUTHOR.url} target="_blank" rel="noopener author">{AUTHOR.name}</a>{au1}<small>{t('author_role')} · {claim}</small></span></p>}
-      {kind === 'tool' && <p class="byline"><img src="/assets/favicon-192.png" width="38" height="38" alt=""><span>{by0}<a href={lang === 'en' ? '/about/' : homeUrl(lang)}>How2Jump</a>{by1}{claim && <small>{claim}</small>}</span></p>}
+      {kind !== 'page' && <p class="byline"><img src="/assets/favicon-192.png" width="38" height="38" alt=""><span>{by0}<a href={lang === 'en' ? '/about/' : homeUrl(lang)}>How2Jump</a>{by1}{claim && <small>{claim}</small>}</span></p>}
     </header>
     {cover && <figure class="cover"><img src={cover.src} alt={cover.alt} width={cover.w} height={cover.h} fetchpriority="high" decoding="async"></figure>}
     <div class="cols">
@@ -96,6 +95,7 @@ if (faq.length) jsonLd.push({ '@context': 'https://schema.org', '@type': 'FAQPag
       </article>
       <Sidebar groups={side} promoTitle={promoTitle} promoText={promoText} />
     </div>
+    {kind === 'guide' && <Author lang={lang} />}
     {kind !== 'page' && <AppCard shot={shot} />}
   </div>
 </Base>

@@ -1,0 +1,15 @@
+---
+/* Auteur des guides, tout en bas de la page, comme les portraits d'acne-track.com. Données : src/data/author.ts. */
+import { AUTHOR } from '../data/author';
+import { tx } from '../lib/i18n';
+import type { Lang } from '../lib/lang';
+interface Props { lang: Lang }
+const t = tx(Astro.props.lang);
+---
+<section class="auth" aria-labelledby="auth-h">
+  <h2 id="auth-h">{t('author_h')}</h2>
+  <div>
+    {AUTHOR.photo && <img src={AUTHOR.photo} width="755" height="755" alt={AUTHOR.name} loading="lazy" decoding="async">}
+    <p><a href={AUTHOR.url} target="_blank" rel="noopener author">{AUTHOR.name}</a><em>{t('author_role')}</em><span>{t('author_line')}</span></p>
+  </div>
+</section>
