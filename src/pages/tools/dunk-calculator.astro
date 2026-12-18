@@ -1,7 +1,7 @@
 ---
 import Article from '../../layouts/Article.astro';
 import DunkCalc from '../../components/DunkCalc.astro';
-import { CLEAR_IN, COEF, HEIGHTS, PUBLISHED, RIM_IN, cm, ftIn, heightLabel, heightUrl, needIn, r1, reachErrIn, reachIn } from '../../lib/dunk';
+import { CLEAR_IN, COEF, GRAB_IN, HEIGHTS, PUBLISHED, RIM_IN, cm, ftIn, heightLabel, heightUrl, needIn, r1, reachErrIn, reachIn } from '../../lib/dunk';
 
 const rows = HEIGHTS.map((h) => { const r = reachIn(h); return { h, r, touch: needIn(r), dunk: needIn(r, RIM_IN, CLEAR_IN) }; });
 const sources = [
@@ -20,9 +20,9 @@ const faq = [
 ---
 <Article kind="tool" path="/tools/dunk-calculator/" title="Dunk Calculator: Can I Dunk? Height, Reach, Vertical" h1="Dunk calculator: can you dunk?"
   description="Free dunk calculator. Enter your height, standing reach or wingspan and your vertical jump. See how many inches you need to touch the rim and to dunk."
-  lead="Enter your height. Add your standing reach or wingspan if you know them. The calculator tells you how much vertical you need to touch the rim and to dunk, in inches or centimeters."
-  published={new Date(PUBLISHED)} updated={new Date(PUBLISHED)} crumbs={[{ name: 'Tools', url: '/tools/dunk-calculator/' }]} sources={sources} faq={faq}
-  related={[{ title: 'How tall do you have to be to dunk?', url: '/guides/how-tall-do-you-have-to-be-to-dunk/' }, { title: 'How to measure your vertical jump at home', url: '/guides/how-to-measure-vertical-jump-at-home/' }, { title: 'How long does it take to dunk?', url: '/guides/how-long-does-it-take-to-dunk/' }]}>
+  lead="Set your height and your vertical jump, and see how far you are from the rim."
+  published={new Date(PUBLISHED)} updated={new Date('2026-12-18')} crumbs={[{ name: 'Tools', url: '/tools/' }]} sources={sources} faq={faq}
+  related={[{ title: 'How tall do you have to be to dunk?', url: '/guides/how-tall-do-you-have-to-be-to-dunk/' }, { title: 'Vertical jump calculator', url: '/tools/vertical-jump-calculator/' }, { title: 'How long does it take to dunk?', url: '/guides/how-long-does-it-take-to-dunk/' }]}>
   <DunkCalc slot="top" />
 
   <h2 id="how">How the dunk calculator works</h2>
@@ -31,7 +31,7 @@ const faq = [
     <li><strong>Vertical to touch the rim</strong> = rim height minus standing reach.</li>
     <li><strong>Vertical to dunk</strong> = rim height plus {CLEAR_IN} inches minus standing reach.</li>
   </ul>
-  <p>The {CLEAR_IN} inches ({cm(CLEAR_IN)} cm) are our working assumption for getting the ball over the rim. It is not a measured value, and it varies with hand size and grip.</p>
+  <p>The {CLEAR_IN} inches ({cm(CLEAR_IN)} cm) are our working assumption for getting the ball over the rim. It is not a measured value, and it varies with hand size and grip, so you can change it under "Make it more precise". To grab the rim, we count {GRAB_IN} inches, which is our assumption too.</p>
 
   <h2 id="reach">Where the standing reach estimate comes from</h2>
   <p>If you leave standing reach empty, the calculator estimates it from your height. The formula comes from our own calculation on ANSUR II, a public survey that measured {COEF.male.n.toLocaleString('en')} men and {COEF.female.n.toLocaleString('en')} women in the US Army.</p>

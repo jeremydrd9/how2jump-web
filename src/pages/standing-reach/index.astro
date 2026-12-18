@@ -1,6 +1,7 @@
 ---
 import Article from '../../layouts/Article.astro';
 import { COEF, HEIGHTS_BODY, UPDATED, bin, cm, ftIn, heightLabel, reachIn, reachUrl } from '../../lib/dunk';
+import BodyCalc from '../../components/BodyCalc.astro';
 import { SRC } from '../../lib/sources';
 const rows = HEIGHTS_BODY.map((h) => { const m = bin(h), f = bin(h, 'female'); return { h, m: m ? m.reach[1] : reachIn(h), mn: m?.n, f: f ? f.reach[1] : undefined }; });
 const faq = [
@@ -11,8 +12,10 @@ const faq = [
 <Article kind="tool" path="/standing-reach/" title="Standing Reach by Height: Chart for Men and Women (Measured)" h1="Standing reach" h1Accent="by height"
   description={`Average standing reach at every height from 5'0 to 6'8, for men and women, from ANSUR II measurements of ${(COEF.male.n + COEF.female.n).toLocaleString('en')} people.`}
   basis={`Data: ANSUR II, ${(COEF.male.n + COEF.female.n).toLocaleString('en')} people`}
-  published={new Date(UPDATED)} updated={new Date(UPDATED)} sources={[SRC.ansur, SRC.ferreira]} faq={faq}
+  published={new Date(UPDATED)} updated={new Date('2026-12-18')} crumbs={[{ name: 'Tools', url: '/tools/' }]} sources={[SRC.ansur, SRC.ferreira]} faq={faq}
   side={[{ h: 'Popular heights', links: [68, 69, 70, 71, 72, 74].map((h) => ({ title: `Standing reach for ${heightLabel(h)}`, url: reachUrl(h) })) }]}>
+  <BodyCalc slot="top" mode="reach" />
+
   <h2 id="chart">Standing reach by height</h2>
   <div class="tbl"><table>
     <thead><tr><th>Height</th><th>Men, median</th><th>Women, median</th></tr></thead>

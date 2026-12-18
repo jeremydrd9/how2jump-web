@@ -86,7 +86,7 @@ If you have a phone that films in slow motion, you can measure the time you spen
 
 The physics is simple. If you take off and land in the same body position, the height your center of mass rises is:
 
-**height = g × t² / 8**, where t is the flight time in seconds and g is 9.81 m/s². In practice: height in meters = 1.226 × t².
+**height = g × t² / 8**, where t is the flight time in seconds and g is 9.81 m/s². In practice: height in meters = 1.226 × t². Our [vertical jump calculator](/tools/vertical-jump-calculator/) does it from your frame count.
 
 | Flight time | Jump height |
 |---|---|

@@ -99,7 +99,7 @@ The Ecuadorian survey is the most detailed for the ages that people search most 
 | 75th (excellent) | 32 cm (12.6 in) | 33 cm (13.0 in) | 37 cm (14.6 in) | 47 cm (18.5 in) |
 | 95th (talented) | 40 cm (15.7 in) | 42 cm (16.5 in) | 47 cm (18.5 in) | 57 cm (22.4 in) |
 
-Each group had between 854 and 983 teenagers. The inch values are our conversions. The study found higher jumps in urban boys than in rural boys, and differences by socioeconomic level and ethnic group, so a different country can give different cutoffs.
+Enter your own wall test in the [vertical jump calculator](/tools/vertical-jump-calculator/) to see where you fall on this scale. Each group had between 854 and 983 teenagers. The inch values are our conversions. The study found higher jumps in urban boys than in rural boys, and differences by socioeconomic level and ethnic group, so a different country can give different cutoffs.
 
 ## Average vertical jump for men and women
 

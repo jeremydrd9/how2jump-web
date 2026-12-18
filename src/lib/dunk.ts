@@ -19,6 +19,8 @@ export const COEF: Record<Sex, { a: number; h: number; sd: number; a2: number; h
 export const RIM_IN = 120;
 /** Marge des doigts au-dessus du cercle retenue pour un dunk. Hypothèse de travail, pas une mesure. */
 export const CLEAR_IN = 6;
+/** Marge pour accrocher le cercle. Hypothèse de travail aussi (même valeur que le guide « can grab rim but can't dunk »). */
+export const GRAB_IN = 2;
 
 export function reachIn(heightIn: number, sex: Sex = 'male', spanIn?: number): number {
   const c = COEF[sex];
@@ -53,6 +55,12 @@ export function spanIn(heightIn: number, sex: Sex = 'male'): number {
   return (c.a + c.h * heightIn * MM) / MM;
 }
 export const spanErrIn = (sex: Sex = 'male') => SPAN[sex].sd / MM;
+/** Part (en %) des personnes de même taille à l'envergure plus courte, en supposant des écarts de loi normale. */
+export function spanPct(span: number, heightIn: number, sex: Sex = 'male'): number {
+  const z = (span - spanIn(heightIn, sex)) / spanErrIn(sex), t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const tail = Math.exp((-z * z) / 2) / Math.sqrt(2 * Math.PI) * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  return 100 * (z >= 0 ? 1 - tail : tail);
+}
 
 /* Mesures réelles par taille (pouce le plus proche), ANSUR II : effectif, puis 10e percentile, médiane, 90e percentile.
    Seules les tailles avec au moins 15 personnes sont gardées (src/data/ansur-bins.json). */

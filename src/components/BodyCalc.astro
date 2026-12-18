@@ -1,0 +1,70 @@
+---
+/* Calculateurs d'allonge et d'envergure, en tête de /standing-reach/ et /wingspan/. Mêmes formules que les tableaux. */
+import MeasureField from './MeasureField.astro';
+import Seg from './Seg.astro';
+import ToolBar from './ToolBar.astro';
+interface Props { mode: 'reach' | 'span' }
+const { mode } = Astro.props;
+---
+<section class="tool" id="body" data-mode={mode} aria-label={mode === 'reach' ? 'Standing reach calculator' : 'Wingspan calculator'}>
+  <ToolBar />
+  <div class="ans" aria-live="polite"><p class="verdict" id="b-verdict"></p><p class="res-sub" id="b-sub"></p></div>
+  <div class="tool-g">
+    <div class="tool-in">
+      <Seg name="sex" label="Compare with" value="male" options={[['male', 'Men'], ['female', 'Women']]} />
+      <MeasureField name="h" label="Height" min={54} max={90} def={70} slider />
+      <MeasureField name="s" label="Wingspan" min={50} max={100} slider optional hint={mode === 'reach' ? 'Fingertip to fingertip, arms out. It makes the estimate more precise.' : 'Back to a wall, arms straight out, middle fingertip to middle fingertip.'} />
+    </div>
+    <div class="scene" aria-hidden="true"><svg viewBox="0 0 260 270"><line x1="8" x2="252" y1="250" y2="250" class="floor" /><g id="b-dim" class="dim"></g><g transform="translate(130 250)"><g id="b-fig" class="fig"></g></g></svg></div>
+  </div>
+  <div class="res">
+    <div class="stats">{[1, 2, 3].map((i) => <div class="stat"><b id={'b-v' + i}></b><span id={'b-l' + i}></span></div>)}</div>
+    <a class="btn" id="b-next" href="/tools/dunk-calculator/">See what I need to dunk</a>
+  </div>
+</section>
+<script>
+  import { CLEAR_IN, RIM_IN, needIn, reachErrIn, reachIn, spanErrIn, spanIn, spanPct, type Sex } from '../lib/dunk';
+  import { reachFigure, spanFigure } from '../lib/figure';
+  import { fmtFeet, fmtLen, initTool } from '../lib/tool';
+  const root = document.getElementById('body')!, reachMode = root.dataset.mode === 'reach';
+  const $ = (id: string) => document.getElementById(id)!;
+  const stat = (i: number, v: string, l: string) => { $('b-v' + i).textContent = v; $('b-l' + i).textContent = l; };
+  const t = initTool(root, reachMode ? 'standing_reach' : 'wingspan', (val, c, unit) => {
+    const { h, s } = val, sex = c.sex as Sex;
+    root.classList.toggle('empty', h === null);
+    if (h === null) { $('b-verdict').textContent = 'Enter your height to start.'; $('b-sub').textContent = ''; return; }
+    const len = (x: number) => fmtLen(x, unit), feet = (x: number) => fmtFeet(x, unit);
+    const who = sex === 'male' ? 'men' : 'women', avg = spanIn(h, sex), r = reachIn(h, sex, s ?? undefined);
+    const odd = s !== null && Math.abs(s - avg) > 4 * spanErrIn(sex);
+    const diff = s === null ? 0 : s - h;
+    const ape = (diff > 0.05 ? '+' : diff < -0.05 ? '-' : '') + len(Math.abs(diff));
+    if (reachMode) {
+      $('b-verdict').textContent = `Your standing reach is about ${feet(r)}.`;
+      $('b-sub').textContent = s === null ? `Typical error: ${len(reachErrIn(sex))} either way. Add your wingspan to bring it down to ${len(reachErrIn(sex, true))}.` : `Typical error: ${len(reachErrIn(sex, true))} either way, with your wingspan included.`;
+      stat(1, len(r - h), 'Reach above your head');
+      stat(2, len(needIn(r)), 'Vertical to touch a 10 ft rim');
+      stat(3, len(needIn(r, RIM_IN, CLEAR_IN)), 'Vertical to dunk');
+    } else if (s === null) {
+      $('b-verdict').textContent = `At your height, ${who} average a ${feet(avg)} wingspan.`;
+      $('b-sub').textContent = `About two in three are within ${len(spanErrIn(sex))} of that. Add yours to see your ape index.`;
+      stat(1, feet(avg), `Average wingspan, ${who}`); stat(2, len(avg - h), 'Average wingspan minus height'); stat(3, feet(r), 'Estimated standing reach');
+    } else {
+      const p = Math.min(99, Math.max(1, Math.round(spanPct(s, h, sex))));
+      $('b-verdict').textContent = `Your ape index is ${ape}.`;
+      $('b-sub').textContent = Math.abs(s - avg) < 0.5 ? `That is average for ${who} your height.` : `Your arms are ${len(Math.abs(s - avg))} ${s > avg ? 'longer' : 'shorter'} than average for ${who} your height.`;
+      $('b-sub').textContent += ` Longer than about ${p}% of them.`;
+      stat(1, (s / h).toFixed(2), 'Wingspan to height ratio'); stat(2, feet(avg), `Average wingspan, ${who}`); stat(3, feet(r), 'Estimated standing reach');
+    }
+    if (odd) $('b-sub').textContent += ' Check your wingspan: it is far from what we expect at this height.';
+
+    const S = 2.0, w = s ?? avg, fig = $('b-fig');
+    const sc = reachMode ? Math.min(S, 225 / r) : Math.min(S, 225 / w, 205 / h);
+    fig.innerHTML = reachMode ? reachFigure(h, r, sc) : spanFigure(h, w, sc);
+    fig.classList.toggle('ghost', !reachMode && s === null);
+    const Y = (a: number) => 250 - a * sc;
+    $('b-dim').innerHTML = reachMode
+      ? `<path d="M196 250V${Y(r)}M190 ${Y(r)}h12M60 250V${Y(h)}M54 ${Y(h)}h12"/><text x="206" y="${Y(r / 2)}">${feet(r)}</text><text x="52" y="${Y(h / 2)}" text-anchor="end">${feet(h)}</text>`
+      : `<path d="M${130 - (w / 2) * sc} 24v12M${130 + (w / 2) * sc} 24v12M${130 - (w / 2) * sc} 30H${130 + (w / 2) * sc}"/><text x="130" y="18" text-anchor="middle">${feet(w)}</text>`;
+    queueMicrotask(() => $('b-next').setAttribute('href', t.link('/tools/dunk-calculator/')));
+  });
+</script>

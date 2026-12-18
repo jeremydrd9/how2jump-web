@@ -7,9 +7,10 @@ interface Props { groups?: Group[]; promoTitle?: string; promoText?: string }
 const { groups = [], promoTitle, promoText } = Astro.props;
 const TOOLS: Group = { h: 'Free tools', links: [
   { title: 'Dunk calculator', url: '/tools/dunk-calculator/', meta: 'Height, reach, vertical' },
+  { title: 'Vertical jump calculator', url: '/tools/vertical-jump-calculator/', meta: 'Wall test or video' },
   { title: 'Vertical needed by height', url: '/dunk/', meta: 'Chart, men and women' },
-  { title: 'Standing reach by height', url: '/standing-reach/', meta: 'Measured averages' },
-  { title: 'Wingspan by height', url: '/wingspan/', meta: 'Measured averages' },
+  { title: 'Standing reach calculator', url: '/standing-reach/', meta: 'From height and wingspan' },
+  { title: 'Wingspan and ape index', url: '/wingspan/', meta: 'Compare your arms' },
 ] };
 const all = [...groups, TOOLS];
 ---

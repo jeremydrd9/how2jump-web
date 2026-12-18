@@ -29,3 +29,11 @@
 - Guide publié : « How to jump higher at home without equipment » (/guides/how-to-jump-higher-at-home/), 14 sources (toutes PubMed, résumés lus). Tableau maison : gain moyen de 7,5 % (Markovic 2007, IC 4,2 à 10,8 %) converti en pouces pour 20 à 32 pouces de détente. Programme Air Alert évalué (1 essai, groupes de 6).
 - Sans source : comparaison maison contre salle, effet de la corde à sauter seule sur la détente chez l'adulte, effet des surfaces domestiques (moquette, pelouse), résultats au-delà de 12 semaines chez les joueurs amateurs. Écrit tel quel dans la page.
 - Exécution du 15 déc lancée en retard (17 déc), en même temps que la revue hebdo : la file a été relue sur disque avant écriture, les ajouts de la revue sont conservés (13 sujets todo). Le sujet « Does jumping rope make you jump higher? » ajouté par la revue est déjà traité en partie dans ce guide (section dédiée, aucune étude adulte trouvée) : à fusionner ou à garder pour un angle plus précis.
+
+## 2026-12-18
+- Outils refaits : calculateur de dunk avec dessin animé (silhouette, cercle, écart), objectifs toucher / accrocher / dunker, marge réglable, curseurs + saisie, pieds/pouces ou cm, lien à partager. Présent aussi sur les 33 pages par taille.
+- Nouveau : /tools/vertical-jump-calculator/ (test au mur ou images d'une vidéo au ralenti, repères ados Équateur 2024 et draft NBA). Calculateurs d'allonge et d'envergure ajoutés EN TÊTE de /standing-reach/ et /wingspan/ : pas de page en double.
+- Les mesures passent d'un outil à l'autre par le lien (#h=70&s=74). Elles sont retirées de l'adresse à l'ouverture.
+- Mesure : événement PostHog tool_used (tool, path), une fois par visite de page, projet how2jump 258412.
+- Point de départ, 14 jours au 18 déc, nos visites comprises : 131 pages vues, 3 depuis www.google.com, 6 clics App Store.
+- Hypothèses maison : 6 pouces pour dunker, 2 pour accrocher. Pas de repère adulte : aucune table publiée lisible en entier.

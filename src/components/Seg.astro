@@ -1,0 +1,6 @@
+---
+/* Choix segmenté (boutons radio natifs). */
+interface Props { name: string; label: string; options: [string, string][]; value: string }
+const { name, label, options, value } = Astro.props;
+---
+<fieldset class="seg" data-c={name}><legend>{label}</legend><div>{options.map(([v, t]) => <label><input type="radio" name={'t-' + name} value={v} checked={v === value}><span>{t}</span></label>)}</div></fieldset>

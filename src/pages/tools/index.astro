@@ -3,14 +3,14 @@ import Base from '../../layouts/Base.astro';
 import AppCard from '../../components/AppCard.astro';
 import { TOOLS } from '../../lib/topics';
 ---
-<Base title="Free Jump and Dunk Tools: Calculator, Reach and Wingspan by Height | How2Jump" description="Free tools to use on yourself: dunk calculator, vertical needed to dunk at your height, standing reach and wingspan by height. Built on measured data from 6,068 adults." path="/tools/">
+<Base title="Free Jump Tools: Dunk, Vertical, Reach and Wingspan Calculators | How2Jump" description="Free tools to use on yourself: dunk calculator, vertical jump calculator, standing reach and wingspan. Built on measured data from 6,068 adults." path="/tools/">
   <div class="page wide">
     <section class="split">
       <div>
         <ol class="crumbs"><li><a href="/">Home</a></li><li aria-current="page">Tools</li></ol>
         <h1>Tools to <span class="accent">measure yourself</span></h1>
         <p class="lead">Enter your own numbers and see where you stand: your gap to the rim, your reach, your wingspan. Every figure comes from measured data, not guesses. <a href="/methodology/">How we calculate</a></p>
-        <div class="tools-g">{TOOLS.map((x, i) => <a class={'tool-c reveal' + (i === 0 ? ' main' : '')} href={x.u}><i>{i === 0 ? 'Calculator' : 'Data by height'}</i><b>{x.t}</b><span>{x.d}</span><em>Open →</em></a>)}</div>
+        <div class="tools-g">{TOOLS.map((x, i) => <a class={'tool-c reveal' + (i === 0 ? ' main' : '')} href={x.u}><i>{x.u === '/dunk/' ? 'Chart' : 'Calculator'}</i><b>{x.t}</b><span>{x.d}</span><em>Open →</em></a>)}</div>
       </div>
       <img class="pic" src="/assets/topics/tools.webp" width="1000" height="1000" alt="Gap between an average standing reach of 7'6 and a 10 ft rim: about 30 inches to touch the rim">
     </section>

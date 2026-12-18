@@ -1,6 +1,6 @@
 ---
 import Article from '../layouts/Article.astro';
-import { CLEAR_IN, COEF, PUBLISHED, SPAN, UPDATED, r1, reachErrIn, spanErrIn } from '../lib/dunk';
+import { CLEAR_IN, COEF, GRAB_IN, PUBLISHED, SPAN, UPDATED, r1, reachErrIn, spanErrIn } from '../lib/dunk';
 import { SRC } from '../lib/sources';
 ---
 <Article kind="page" path="/methodology/" title="How We Calculate: Reach, Wingspan and Vertical Needed to Dunk" h1="How we" h1Accent="calculate"
@@ -25,9 +25,13 @@ import { SRC } from '../lib/sources';
   <ul>
     <li>Rim height: 10 feet (120 in) to the upper edge, NBA Rule No. 1.</li>
     <li>To touch the rim: 120 in minus standing reach.</li>
+    <li>To grab the rim: {GRAB_IN} in above it. This is our assumption too.</li>
     <li>To dunk: 120 in plus {CLEAR_IN} in, minus standing reach. The {CLEAR_IN} inches of clearance are our working assumption for getting the ball over the rim, not a measured value.</li>
   </ul>
   <p>Vertical jump numbers depend on the method used to measure them. A 2010 study found that the way standing reach is taken changes the jump measured with a jump-and-reach test, so we recommend measuring the same way each time.</p>
+
+  <h2 id="jump">Vertical jump and ape index</h2>
+  <p>The <a href="/tools/vertical-jump-calculator/">vertical jump calculator</a> subtracts standing reach from your highest touch, or turns time in the air into height with h = g × t² / 8. The <a href="/wingspan/">wingspan calculator</a> compares you with people of the same height by assuming that differences around the fitted line follow a normal distribution, so its percentage is an approximation.</p>
 
   <h2 id="editorial">Editorial rules</h2>
   <ul>

@@ -9,8 +9,9 @@ export const TOPIC_ORDER: Topic[] = ['technique', 'physical', 'mental'];
 
 /* Outils interactifs et pages de données. */
 export const TOOLS = [
-  { t: 'Dunk calculator', d: 'Enter your height, reach and vertical: see your gap to the rim.', u: '/tools/dunk-calculator/' },
+  { t: 'Dunk calculator', d: 'Set your height and vertical, watch your gap to the rim.', u: '/tools/dunk-calculator/' },
+  { t: 'Vertical jump calculator', d: 'Wall test or slow motion video: get your number and compare it.', u: '/tools/vertical-jump-calculator/' },
+  { t: 'Standing reach calculator', d: 'Estimate your reach from your height and wingspan, with the chart by height.', u: '/standing-reach/' },
+  { t: 'Wingspan and ape index', d: 'Compare your arms with people your height.', u: '/wingspan/' },
   { t: 'Can I dunk at my height?', d: 'Vertical needed to dunk, from 4\'11 to 6\'6, men and women.', u: '/dunk/' },
-  { t: 'Standing reach by height', d: 'How high people reach flat-footed, measured on 6,068 adults.', u: '/standing-reach/' },
-  { t: 'Wingspan by height', d: 'Average wingspan and ape index at your height.', u: '/wingspan/' },
 ];

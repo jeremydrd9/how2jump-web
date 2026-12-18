@@ -1,0 +1,52 @@
+---
+import Article from '../../layouts/Article.astro';
+import JumpCalc from '../../components/JumpCalc.astro';
+import { PCT, TEENS, flightToM, frameErrM } from '../../lib/jump';
+import { r1 } from '../../lib/dunk';
+import { SRC } from '../../lib/sources';
+const D = new Date('2026-12-18');
+const times = [0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8];
+const inch = (m: number) => r1(m / 0.0254);
+const teens = Object.values(TEENS);
+const sources = [
+  { publisher: 'Bosco C, Luhtanen P, Komi PV, European Journal of Applied Physiology (1983)', title: 'A simple method for measurement of mechanical power in jumping', url: 'https://pubmed.ncbi.nlm.nih.gov/6681758/' },
+  { publisher: 'Balsalobre-Fernández C et al., Journal of Sports Sciences (2015)', title: 'The validity and reliability of an iPhone app for measuring vertical jump performance', url: 'https://pubmed.ncbi.nlm.nih.gov/25555023/' },
+  SRC.ferreira,
+  { publisher: 'Calero-Morales S et al., PeerJ (2024)', title: 'Pedagogical control scales of vertical jumping performance in untrained adolescents (13-16 years)', url: 'https://pubmed.ncbi.nlm.nih.gov/38903885/' },
+  { publisher: 'Cui Y et al., Frontiers in Psychology (2019)', title: 'Key Anthropometric and Physical Determinants for Different Playing Positions During NBA Draft Combine Test', url: 'https://pubmed.ncbi.nlm.nih.gov/31708831/' },
+];
+const faq = [
+  { q: 'How do I calculate my vertical jump?', a: 'Subtract your standing reach from the highest point you touch when you jump. If you reach 7 feet 6 and touch 9 feet 6, your vertical is 24 inches.' },
+  { q: 'How is jump height calculated from hang time?', a: 'Height in meters equals 1.226 times the time in the air squared, in seconds. A jump that lasts 0.60 seconds is about 44 cm, or 17.4 inches.' },
+  { q: 'What hang time do you need for a 30 inch vertical?', a: 'About 0.79 seconds in the air, if you take off and land in the same position. A 40 inch vertical takes about 0.91 seconds.' },
+  { q: 'Why is my wall test higher than my video result?', a: 'They measure different things. The wall test includes how far you stretch at the top. The video measures how high your body rises. In a 2010 study of 15 men, the reach method gave a higher value every time.' },
+  { q: 'Which frame rate should I use?', a: 'The highest your phone offers. Around a 0.60 second jump, one frame of error is about 0.6 cm at 240 frames per second, and about 5 cm at 30.' },
+];
+---
+<Article kind="tool" path="/tools/vertical-jump-calculator/" title="Vertical Jump Calculator: Wall Test or Hang Time" h1="Vertical jump" h1Accent="calculator"
+  description="Free vertical jump calculator. Enter your standing reach and highest touch, or count the frames of a slow motion video, and compare your jump with published data."
+  lead="Two ways to get your number: the two marks of a wall test, or the time you spend in the air on a slow motion video."
+  published={D} updated={D} crumbs={[{ name: 'Tools', url: '/tools/' }]} sources={sources} faq={faq}
+  related={[{ title: 'How to measure your vertical jump at home', url: '/guides/how-to-measure-vertical-jump-at-home/' }, { title: 'What is a good vertical jump?', url: '/guides/what-is-a-good-vertical-jump/' }, { title: 'Dunk calculator', url: '/tools/dunk-calculator/' }]}>
+  <JumpCalc slot="top" />
+
+  <h2 id="wall">The wall test</h2>
+  <p>Stand next to a wall, raise one arm and mark where your fingertips reach. Jump, touch the wall as high as you can and mark it again. The distance between the two marks is your vertical jump. This is the number to use for dunking, because it tells you where your hand ends up.</p>
+  <p>Keep the same hand, the same shoes and flat feet for the first mark. In a 2010 study of 15 men, the way standing reach was taken changed the result. The full protocol is in our guide on <a href="/guides/how-to-measure-vertical-jump-at-home/">measuring your vertical at home</a>.</p>
+
+  <h2 id="video">Hang time and slow motion video</h2>
+  <p>The longer you are in the air, the higher you went: <strong>height = g × t² / 8</strong>, with g at 9.81 m/s². Film your feet in slow motion and count the frames between takeoff and landing. The calculator divides by the frame rate and does the rest.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Time in the air</th><th>Frames at 240 fps</th><th>Jump height</th></tr></thead>
+    <tbody>{times.map((t) => <tr><td>{t.toFixed(2)} s</td><td>{Math.round(t * 240)}</td><td><strong>{inch(flightToM(t))} in</strong> ({r1(flightToM(t) * 100)} cm)</td></tr>)}</tbody>
+  </table></div>
+  <p>Land the way you took off, with legs nearly straight. If you tuck your knees, you stay in the air longer and the number is too high. One frame of error on a 0.60 second jump is worth {r1(frameErrM(0.6, 240) * 100)} cm at 240 frames per second and {r1(frameErrM(0.6, 30) * 100)} cm at 30.</p>
+
+  <h2 id="compare">What the comparison is based on</h2>
+  <p>The teen scale comes from a 2024 survey of 3,705 untrained teenagers in Ecuador, measured with a wall test. Other countries can give different values.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Group</th>{PCT.map((p) => <th>{p}th</th>)}</tr></thead>
+    <tbody>{teens.map((g) => <tr><td>{g.label}</td>{g.cm.map((x) => <td>{r1(x / 2.54)} in</td>)}</tr>)}</tbody>
+  </table></div>
+  <p>The NBA range is the average standing jump of drafted players at the combine, by position, from a study of 3,610 players. We found no published table for all adults that we could read in full, so the calculator does not offer one. More context in <a href="/guides/what-is-a-good-vertical-jump/">what is a good vertical jump</a>.</p>
+</Article>

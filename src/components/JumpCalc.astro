@@ -1,0 +1,70 @@
+---
+/* Calculateur de détente : test au mur, ou images d'une vidéo au ralenti. Calculs : src/lib/jump.ts. */
+import MeasureField from './MeasureField.astro';
+import Seg from './Seg.astro';
+import ToolBar from './ToolBar.astro';
+---
+<section class="tool" id="jump" aria-label="Vertical jump calculator">
+  <ToolBar />
+  <Seg name="m" label="How did you measure?" value="wall" options={[['wall', 'Wall test'], ['video', 'Slow-mo video']]} />
+  <div class="tool-in stack">
+    <div class="two" data-mode="wall">
+      <MeasureField name="r" label="Standing reach" min={60} max={120} hint="Flat feet, one arm up: the mark your fingertips leave." />
+      <MeasureField name="j" label="Highest touch" min={60} max={170} hint="The highest mark when you jump, same hand." />
+    </div>
+    <div class="two" data-mode="video" hidden>
+      <label class="sl">Frames in the air<input id="j-fr" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="144"><small>From the first frame with both feet off the floor to the first frame of landing.</small></label>
+      <label class="sl">Video speed<select data-c="fps" id="j-fps"><option value="240" selected>240 frames per second</option><option value="120">120 frames per second</option><option value="60">60 frames per second</option><option value="30">30 frames per second</option></select><small>iPhone: Settings, Camera, Record Slo-mo.</small></label>
+    </div>
+    <label class="sl" data-mode="wall">Compare with<select data-c="who"><option value="b15">Boys 15 to 16</option><option value="b13">Boys 13 to 14</option><option value="g15">Girls 15 to 16</option><option value="g13">Girls 13 to 14</option><option value="nba">Drafted NBA players</option></select></label>
+  </div>
+  <div class="res">
+    <div aria-live="polite"><p class="verdict" id="j-verdict"></p><p class="res-sub" id="j-sub"></p></div>
+    <div class="scale" id="j-scale" hidden><div class="scale-b"><i id="j-dot"></i></div><div class="scale-t" id="j-marks"></div></div>
+    <a class="btn" id="j-next" href="/tools/dunk-calculator/">See my gap to the rim</a>
+  </div>
+</section>
+<script>
+  import { NBA_CM, PCT, TEENS, flightToM, frameErrM } from '../lib/jump';
+  import { fmtLen, initTool } from '../lib/tool';
+  const root = document.getElementById('jump')!;
+  const $ = (id: string) => document.getElementById(id)!;
+  const fr = $('j-fr') as HTMLInputElement;
+  initTool(root, 'vertical_jump', (val, c, unit) => {
+    const len = (x: number) => fmtLen(x, unit), wall = c.m === 'wall';
+    const verdict = $('j-verdict'), sub = $('j-sub'), scale = $('j-scale');
+    root.querySelectorAll<HTMLElement>('[data-mode]').forEach((el) => (el.hidden = el.dataset.mode !== c.m));
+    root.querySelector<HTMLElement>('[data-copy]')!.hidden = !wall; // le lien ne porte que les mesures du test au mur
+    verdict.className = 'verdict'; scale.hidden = true; $('j-next').hidden = true;
+    if (!wall) {
+      const n = parseInt(fr.value, 10), fps = +c.fps;
+      if (!n) { verdict.textContent = 'Count the frames you spend in the air.'; sub.textContent = 'Film your feet in slow motion, from the floor, a few steps away.'; return; }
+      const s = n / fps, m = flightToM(s);
+      if (s < 0.1 || s > 1.2) { verdict.textContent = `${s.toFixed(2)} seconds in the air does not look right.`; sub.textContent = 'Check the frame count and the video speed. Most jumps last between 0.3 and 0.9 seconds.'; return; }
+      verdict.textContent = `Your vertical jump is about ${len(m / 0.0254)}.`;
+      sub.textContent = `${s.toFixed(2)} seconds in the air. One frame of error changes the result by ${unit === 'cm' ? (frameErrM(s, fps) * 100).toFixed(1) + ' cm' : len(frameErrM(s, fps) / 0.0254)}. A wall test usually reads higher, so do not mix the two.`;
+      return;
+    }
+    if (val.r === null || val.j === null) { verdict.textContent = 'Enter your two marks.'; sub.textContent = 'Your vertical is the distance between them.'; return; }
+    const v = val.j - val.r;
+    if (v <= 0) { verdict.textContent = 'Your highest touch should be above your standing reach.'; sub.textContent = 'Check the two values.'; return; }
+    if (v > 50) { verdict.textContent = `${len(v)} would beat almost everyone we have data on.`; sub.textContent = 'Check the two values.'; return; }
+    verdict.textContent = `Your vertical jump is ${len(v)}.`;
+    $('j-next').hidden = false;
+    $('j-next').setAttribute('href', `/tools/dunk-calculator/#r=${val.r}&v=${Math.round(v * 100) / 100}&u=${unit}`);
+    const cm = v * 2.54, span = (a: number, max: number) => Math.min(100, (a / max) * 100);
+    scale.hidden = false;
+    if (c.who === 'nba') {
+      sub.textContent = cm < NBA_CM.low ? `Drafted NBA players average ${len(NBA_CM.low / 2.54)} to ${len(NBA_CM.high / 2.54)} standing, depending on position.` : 'That is in the range of drafted NBA players for a standing jump.';
+      $('j-dot').style.left = span(cm, 100) + '%';
+      $('j-marks').innerHTML = `<span style="left:${NBA_CM.low}%">${len(NBA_CM.low / 2.54)}<small>centers</small></span><span style="left:${NBA_CM.high + 9}%">${len(NBA_CM.high / 2.54)}<small>guards</small></span>`;
+      return;
+    }
+    const g = TEENS[c.who], i = g.cm.filter((x) => cm >= x).length, max = g.cm[4] * 1.15;
+    sub.textContent = `${g.label}: ` + (i === 0 ? `below the 5th percentile in the survey.` : i === 5 ? 'in the top 5% of the survey.' : `between the ${PCT[i - 1]}th and ${PCT[i]}th percentile of the survey.`);
+    $('j-dot').style.left = span(cm, max) + '%';
+    $('j-marks').innerHTML = g.cm.map((x, k) => `<span class="${k % 2 ? 'q' : ''}" style="left:${span(x, max)}%">${len(x / 2.54)}<small>${PCT[k]}th</small></span>`).join('');
+  });
+  // Le nombre d'images n'est pas une longueur : il relance simplement le calcul.
+  fr.addEventListener('input', () => $('j-fps').dispatchEvent(new Event('change', { bubbles: true })));
+</script>

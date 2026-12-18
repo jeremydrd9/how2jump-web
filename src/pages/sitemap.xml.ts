@@ -3,12 +3,15 @@ import { getCollection } from 'astro:content';
 import { SITE } from '../consts';
 import { FIRST_BATCH, HEIGHTS, HEIGHTS_BODY, HEIGHTS_F, PUBLISHED, UPDATED, heightUrl, heightUrlF, reachUrl, spanUrl } from '../lib/dunk';
 
+/** Dernière refonte des outils. */
+const TOOLS_DATE = '2026-12-18';
+
 export const GET: APIRoute = async () => {
   const guides = (await getCollection('guides')).filter((g) => !g.data.draft);
   const iso = (d: Date) => d.toISOString().slice(0, 10);
   const last = guides.map((g) => iso(g.data.updated)).sort().pop() ?? PUBLISHED;
   const urls: [string, string, number][] = [
-    ['/', UPDATED, 1.0], ['/tools/dunk-calculator/', UPDATED, 0.9], ['/dunk/', UPDATED, 0.9], ['/standing-reach/', UPDATED, 0.8], ['/wingspan/', UPDATED, 0.8],
+    ['/', UPDATED, 1.0], ['/tools/dunk-calculator/', TOOLS_DATE, 0.9], ['/tools/vertical-jump-calculator/', TOOLS_DATE, 0.9], ['/dunk/', UPDATED, 0.9], ['/standing-reach/', TOOLS_DATE, 0.8], ['/wingspan/', TOOLS_DATE, 0.8],
     ['/guides/', last, 0.8], ['/tools/', last, 0.8], ['/methodology/', UPDATED, 0.4], ['/about/', UPDATED, 0.3], ['/privacy/', PUBLISHED, 0.2], ['/terms/', PUBLISHED, 0.2],
     ...HEIGHTS.map((h) => [heightUrl(h), UPDATED, FIRST_BATCH.includes(h) ? 0.7 : 0.6] as [string, string, number]),
     ...HEIGHTS_F.map((h) => [heightUrlF(h), UPDATED, 0.6] as [string, string, number]),
