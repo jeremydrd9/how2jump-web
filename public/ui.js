@@ -56,7 +56,7 @@ window.__ui = 1;
 (function () {
   // Les blocs sous l'écran au chargement apparaissent en douceur quand on y arrive ; ce qui est déjà visible ne bouge pas.
   var vh = window.innerHeight;
-  document.querySelectorAll('main h2, main .th-c, main .th-main, main .gp-l li, main .steps li, main .hub-c, main .feat, main .tile, main details, main table, main .appcard, main .mcta').forEach(function (e) {
+  document.querySelectorAll('main h2, main .th-c, main .tc a, main .tl li, main .bt, main .big li, main .th-main, main .gp-l li, main .steps li, main .hub-c, main .feat, main .tile, main details, main table, main .appcard, main .mcta').forEach(function (e) {
     if (!e.closest('.tool') && !e.closest('.reveal') && e.getBoundingClientRect().top > vh) e.classList.add('reveal');
   });
   var els = document.querySelectorAll('.reveal');

@@ -1,20 +1,22 @@
 ---
-/* Cartes des outils : le calculateur de dunk en grand avec l'athlète du logo, les autres en dessous. */
-import Art from './Art.astro';
-import { hoop, jumper } from '../lib/figure';
+/* Les outils, tous au même format : carte orange, grand dessin, titre. En anglais, /tools/ ajoute le tableau par taille (`all`). */
+import { hoop, jumper, reachFigure, spanFigure } from '../lib/figure';
 import type { Lang } from '../lib/lang';
-import { toolCards, tx } from '../lib/i18n';
+import { toolCards } from '../lib/i18n';
 import { TOOLS } from '../lib/topics';
-interface Props { lang?: Lang }
-const { lang = 'en' } = Astro.props;
-const t = tx(lang);
+interface Props { lang?: Lang; all?: boolean }
+const { lang = 'en', all = false } = Astro.props;
 const KEYS = ['dunk', 'jump', 'reach', 'span', 'chart'];
-const [main, ...rest] = lang === 'en' ? TOOLS.map((x, i) => ({ ...x, key: KEYS[i] })) : toolCards(lang);
+const list = lang === 'en' ? TOOLS.map((x, i) => ({ ...x, key: KEYS[i] })) : toolCards(lang);
+const cards = list.filter((x) => x.key !== 'chart'), chart = list.find((x) => x.key === 'chart');
+const fig = (x: number, y: number, body: string) => `<g class="fig" transform="translate(${x} ${y})">${body}</g>`;
+/* Cadre commun 220 x 200, sol à y = 192. */
+const ART: Record<string, string> = {
+  dunk: `<g class="hoop" transform="translate(-78 0)">${hoop(62, 200)}</g>` + fig(66, 180, jumper(90, 1.48)),
+  jump: '<path class="dash" d="M18 30H204M18 84H204"/><path class="dim" d="M30 30V84M24 30h12M24 84h12"/>' + fig(126, 160, jumper(88, 1.48, false)),
+  reach: '<path class="dim" d="M176 192V18M168 18h16M168 192h16"/>' + fig(100, 192, reachFigure(106, 136.8, 1.272)),
+  span: '<path class="dim" d="M26 34H194M26 26v16M194 26v16"/>' + fig(110, 192, spanFigure(108, 130, 1.292)),
+};
 ---
-<div class="th">
-  <a class="th-main" href={main.u}>
-    <span class="th-t"><b>{main.t}</b><span>{main.d}</span><em>{t('check_my_jump')}</em></span>
-    <svg viewBox="0 0 250 190" aria-hidden="true"><g class="hoop" transform="translate(-30 0)" set:html={hoop(66, 190)} /><g class="fig" transform="translate(112 178)" set:html={jumper(90, 1.42)} /></svg>
-  </a>
-  <div class="th-g">{rest.map((x) => <a class="th-c" href={x.u}><Art k={x.key} /><span><b>{x.t}</b><small>{x.d}</small></span></a>)}</div>
-</div>
+<div class="tc">{cards.map((x) => <a href={x.u}><span><b>{x.t}</b><small>{x.d}</small></span><svg viewBox="0 0 220 200" aria-hidden="true" set:html={ART[x.key]} /><i aria-hidden="true">→</i></a>)}</div>
+{all && chart && <p class="center"><a class="btn ghost" href={chart.u}>{chart.t}</a></p>}

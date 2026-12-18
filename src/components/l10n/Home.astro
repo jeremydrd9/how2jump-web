@@ -6,7 +6,6 @@ import { rating, storeUrl, tx } from '../../lib/i18n';
 import { APP_LANGS, homeUrl, toolUrl, type Lang } from '../../lib/lang';
 import Base from '../../layouts/Base.astro';
 import AppCard from '../AppCard.astro';
-import Art from '../Art.astro';
 import ToolsHub from '../ToolsHub.astro';
 import { TOPICS, TOPICS_FR, TOPIC_ORDER } from '../../lib/topics';
 import { heightLabel, heightUrl, reachUrl, spanUrl } from '../../lib/dunk';
@@ -23,7 +22,7 @@ const FAQ = [
   { q: t('p_home_faq_dunk'), a: t('p_home_faq_dunk_a') },
   ...(APP_LANGS.includes(lang) ? [] : [{ q: t('p_home_l_app_est_elle_dans'), a: t('the_app_is_available_in_english_and') }]),
 ];
-const SPORTS = [['dunk', 'basket'], ['volley', 'volley'], ['jump', 'other']];
+const SPORTS = ['basket', 'volley', 'other'];
 const STEPS = [1, 2, 3, 4];
 /* Guides et tailles : anglais et français seulement. */
 const X = en ? {
@@ -55,30 +54,37 @@ if (en) jsonLd.push({ '@context': 'https://schema.org', '@type': 'WebSite', name
     <img class="hero-img" src="/assets/hero.webp" width="900" height="880" alt={t('p_home_l_app_how2jump_seance_du')} fetchpriority="high">
   </div></section>
 
-  <div class="strip"><div class="wide"><span>{t('sources')}</span><b>ANSUR II</b><b>PubMed</b><b>NBA</b><b>FIVB</b></div></div>
+  <div class="strip"><div class="wide"><span>{t('sources')}</span>
+    <img src="/assets/logos/nba.svg" width="46" height="46" alt="NBA"><img src="/assets/logos/fivb.webp" width="84" height="33" alt="FIVB"><img src="/assets/logos/pubmed.webp" width="106" height="38" alt="PubMed"><b>ANSUR II</b>
+  </div></div>
 
   <div class="wide">
-    <section class="sec">
-      <header><h2>{t('p_home_sports_h')}</h2></header>
-      <ul class="rows">{SPORTS.map(([art, k]) => <li><Art k={art} /><div><b>{t(`p_home_sport_${k}`)}</b><small>{t(`p_home_sport_${k}_d`)}</small></div></li>)}</ul>
+    <section class="sp">
+      <h2>{t('p_home_sports_h')}</h2>
+      {SPORTS.map((k, i) => <article style={`--i:${i}`}>
+        <div><i aria-hidden="true">{i + 1}/{SPORTS.length}</i><h3>{t(`p_home_sport_${k}`)}</h3><p>{t(`p_home_sport_${k}_d`)}</p></div>
+        <img src={`/assets/sports/${k}.webp`} width="900" height="900" alt="" fetchpriority="low">
+      </article>)}
     </section>
 
-    <section class="sec" id="app">
-      <header><h2>{t('how2jump_app')}</h2><p>{t('jump_training_on_iphone')}</p><a class="link" href={storeUrl(lang)} target="_blank" rel="noopener" data-store="ios">{t('download_on_the_app_store')}</a></header>
+    <section class="sx" id="app">
+      <header><h2>{t('how2jump_app')}</h2><a class="link" href={storeUrl(lang)} target="_blank" rel="noopener" data-store="ios">{t('download_on_the_app_store')}</a></header>
       <div class="bento">
-        <div class="bt bt-a"><h3>{t('a_personalized_program_made_for_you')}</h3><p>{t('a_60_day_plan_tailored_to_your')}</p><img src="/assets/program.webp" width="574" height="830" alt={t('your_program_screen_in_the_how2jump_app')} loading="lazy" decoding="async"></div>
-        <div class="bt bt-b"><h3>{t('daily_workouts_that_make_you_jump_higher')}</h3><img src="/assets/workouts.webp" width="574" height="842" alt="" loading="lazy" decoding="async"></div>
-        <div class="bt bt-c"><i aria-hidden="true">01</i><div><h3>{t('real_time_jump_analysis_with_ai_body')}</h3><p>{t('p_home_analysis_d')}</p></div></div>
-        <div class="bt bt-c"><i aria-hidden="true">02</i><div><h3>{t('your_personal_ai_coach_24_7')}</h3><p>{t('p_home_coach_d')}</p></div></div>
+        <div class="bt bt-a"><h3>{t('a_personalized_program_made_for_you')}</h3><p>{t('a_60_day_plan_tailored_to_your')}</p><img src="/assets/program.webp" width="574" height="830" alt={t('your_program_screen_in_the_how2jump_app')} fetchpriority="low"></div>
+        <div class="bt bt-b"><h3>{t('daily_workouts_that_make_you_jump_higher')}</h3><img src="/assets/workouts.webp" width="574" height="842" alt="" fetchpriority="low"></div>
+        <div class="bt-s">
+          <div class="bt"><h3>{t('real_time_jump_analysis_with_ai_body')}</h3><p>{t('p_home_analysis_d')}</p></div>
+          <div class="bt bt-o"><h3>{t('your_personal_ai_coach_24_7')}</h3><p>{t('p_home_coach_d')}</p></div>
+        </div>
       </div>
     </section>
 
-    <section class="sec">
+    <section class="sx">
       <header><h2>{t('p_home_how_h')}</h2></header>
-      <ol class="rows num">{STEPS.map((i) => <li><i aria-hidden="true">0{i}</i><div><b>{t(`p_home_step${i}`)}</b><small>{t(`p_home_step${i}_d`)}</small></div></li>)}</ol>
+      <ol class="tl">{STEPS.map((i) => <li><b>{t(`p_home_step${i}`)}</b><small>{t(`p_home_step${i}_d`)}</small></li>)}</ol>
     </section>
 
-    <section class="sec">
+    <section class="sx">
       <header><h2>{t('p_home_mesure_toi')}</h2><p>{t('p_home_quatre_outils_gratuits_calcules_sur')}</p></header>
       <ToolsHub lang={lang} />
     </section>
@@ -88,9 +94,10 @@ if (en) jsonLd.push({ '@context': 'https://schema.org', '@type': 'WebSite', name
       <ul class="rows fam">{X.fam.map((f) => <li><div><b><a href={f.all}>{f.h}</a></b><small>{f.p}</small><div class="chips">{[66, 67, 68, 69, 70, 71, 72, 73, 74].map((h) => <a href={f.u(h)}>{X.label(h)}</a>)}</div></div></li>)}</ul>
     </section>}
 
-    {X && <section class="sec">
-      <header><h2>{X.gh}</h2><p>{X.gp}</p><a class="link" href={X.guides}>{X.all} ({nGuides.length})</a></header>
-      <ul class="rows links">{TOPIC_ORDER.map((k) => <li><a href={`${X.guides}#${k}`}><Art k={k} /><div><b>{X.topics[k].name}</b><small>{X.topics[k].blurb}</small></div><i aria-hidden="true">→</i></a></li>)}</ul>
+    {X && <section class="sx">
+      <header><h2>{X.gh}</h2><p>{X.gp}</p></header>
+      <ul class="big">{TOPIC_ORDER.map((k) => <li><a href={`${X.guides}#${k}`}><b>{X.topics[k].name}</b><small>{X.topics[k].blurb}</small><em>{nGuides.filter((g) => g.data.topic === k).length}</em></a></li>)}</ul>
+      <a class="link" href={X.guides}>{X.all} ({nGuides.length})</a>
     </section>}
 
     <section class="sec">
