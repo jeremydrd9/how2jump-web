@@ -215,5 +215,7 @@
  "p_home_analysis_d": "Film your jump. Get concrete feedback and targeted drills to improve your technique.",
  "p_home_coach_d": "Advice tailored to your body and your goals, whenever you need it.",
  "p_home_faq_dunk": "How do I know if I can dunk?",
- "p_home_faq_dunk_a": "Use the free dunk calculator on this site. Enter your height, your standing reach or wingspan and your vertical jump: it shows what you are missing."
+ "p_home_faq_dunk_a": "Use the free dunk calculator on this site. Enter your height, your standing reach or wingspan and your vertical jump: it shows what you are missing.",
+ "by_author": "By {name}",
+ "author_role": "College basketball player"
 }

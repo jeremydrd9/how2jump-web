@@ -5,8 +5,8 @@ import { LANGS, LANG_NAMES, OG_LOCALE, RTL, alternates, homeUrl, langOf, type La
 import { getCollection } from 'astro:content';
 import { heightLabel, heightUrl } from '../lib/dunk';
 import { TOPICS, TOPICS_FR, TOPIC_ORDER, TOOLS } from '../lib/topics';
-interface Props { title: string; description: string; path: string; ogType?: string; noindex?: boolean; jsonLd?: object[] }
-const { title, description, path, ogType = 'website', noindex = false, jsonLd = [] } = Astro.props;
+interface Props { title: string; description: string; path: string; ogType?: string; noindex?: boolean; jsonLd?: object[]; author?: string }
+const { title, description, path, ogType = 'website', noindex = false, jsonLd = [], author = 'Bsr Labs' } = Astro.props;
 const url = SITE + path;
 const lang = langOf(path), en = lang === 'en', t = tx(lang);
 const alt = alternates(path), store = storeUrl(lang), home = homeUrl(lang), { v: note } = rating(lang);
@@ -38,7 +38,7 @@ const menuOn = (key: string) => (!en && key === 'tools' && path !== home && !pat
   {alt && <>{LANGS.filter((l) => alt[l]).map((l) => <link rel="alternate" hreflang={l} href={SITE + alt[l]}>)}<link rel="alternate" hreflang="x-default" href={SITE + alt.en}></>}
   <meta property="og:locale" content={OG_LOCALE[lang]}>
   <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}>
-  <meta name="author" content="Bsr Labs">
+  <meta name="author" content={author}>
   <meta name="theme-color" content="#0C0C0C">
   <meta property="og:type" content={ogType}>
   <meta property="og:url" content={url}>
@@ -58,7 +58,7 @@ const menuOn = (key: string) => (!en && key === 'tools' && path !== home && !pat
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Montserrat:wght@500;600&display=swap">
   <script is:inline>document.documentElement.classList.add('js');requestAnimationFrame(function(){document.documentElement.classList.add('anim')});setTimeout(function(){if(!window.__ui)document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')})},2500)</script>
-  <link rel="stylesheet" href="/site.css?v=21">
+  <link rel="stylesheet" href="/site.css?v=22">
 </head>
 <body>
 <header class="nav">
