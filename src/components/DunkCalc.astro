@@ -96,7 +96,7 @@ const clear = (v: number) => (lang === 'en' ? `${v} in (${Math.round(v * 2.54)} 
     const lift = v ?? 0, fig = $('c-fig'), standing = lift < 1;
     fig.innerHTML = standing ? reachFigure(h ?? r / 1.29, r, S) : jumper(r, S, goal === 'dunk');
     fig.style.transform = `translateY(${-lift * S}px)`;
-    for (const g of ['touch', 'grab', 'dunk']) root.querySelector(`[data-o="${g}"]`)!.textContent = len(needIn(r, rim, g === 'dunk' ? +c.clear : g === 'grab' ? GRAB_IN : 0));
+    for (const g of ['touch', 'grab', 'dunk']) { const o = root.querySelector(`[data-o="${g}"]`); if (o) o.textContent = len(needIn(r, rim, g === 'dunk' ? +c.clear : g === 'grab' ? GRAB_IN : 0)); }
     $('c-hoop').innerHTML = hoop(y(rim), FLOOR);
     const from = y(r + lift), target = y(rim + clear), gap = v === null ? need : need - v;
     $('c-goal').style.transform = `translateY(${target}px)`;
