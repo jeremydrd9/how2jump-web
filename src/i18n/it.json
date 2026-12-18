@@ -292,5 +292,14 @@
  "p_home_sport_other": "Altri sport",
  "p_home_sport_other_d": "Pallamano, calcio, atletica: un piano per la tua elevazione e la tua esplosività.",
  "guides": "Guide",
- "in_english": "in inglese"
+ "in_english": "in inglese",
+ "p_home_how_h": "Come funziona",
+ "p_home_step1": "Rispondi a qualche domanda",
+ "p_home_step1_d": "Il tuo salto, i tuoi allenamenti passati e i tuoi obiettivi.",
+ "p_home_step2": "Ricevi l'analisi del tuo salto",
+ "p_home_step2_d": "Scopri un percorso realistico verso il tuo obiettivo.",
+ "p_home_step3": "Ottieni il tuo piano di 60 giorni",
+ "p_home_step3_d": "Creato in base al tuo profilo.",
+ "p_home_step4": "Segui i tuoi progressi ogni giorno",
+ "p_home_step4_d": "Aggiornamenti e nuovi consigli, allenamento dopo allenamento."
 }

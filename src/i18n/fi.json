@@ -292,5 +292,14 @@
  "p_home_sport_other": "Muut lajit",
  "p_home_sport_other_d": "Käsipallo, jalkapallo, yleisurheilu: suunnitelma hyppykorkeuteen ja räjähtävyyteen.",
  "guides": "Oppaat",
- "in_english": "englanniksi"
+ "in_english": "englanniksi",
+ "p_home_how_h": "Näin se toimii",
+ "p_home_step1": "Vastaa muutamaan kysymykseen",
+ "p_home_step1_d": "Hyppysi, treenitaustasi ja tavoitteesi.",
+ "p_home_step2": "Saat hyppyanalyysisi",
+ "p_home_step2_d": "Näet realistisen reitin kohti tavoitettasi.",
+ "p_home_step3": "Saat 60 päivän ohjelmasi",
+ "p_home_step3_d": "Tehty profiilisi pohjalta.",
+ "p_home_step4": "Seuraa edistymistäsi joka päivä",
+ "p_home_step4_d": "Päivityksiä ja uusia suosituksia sitä mukaa kun treenaat."
 }

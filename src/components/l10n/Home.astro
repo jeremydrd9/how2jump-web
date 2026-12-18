@@ -1,15 +1,20 @@
 ---
+/* Accueil, un seul modèle pour les 17 langues. Textes : src/i18n/<langue>.json (clés p_home_*).
+   Les guides et les pages par taille n'existent qu'en anglais et en français : ces deux blocs ne sortent que là. */
+import { getCollection } from 'astro:content';
 import { rating, storeUrl, tx } from '../../lib/i18n';
 import { APP_LANGS, homeUrl, toolUrl, type Lang } from '../../lib/lang';
 import Base from '../../layouts/Base.astro';
 import AppCard from '../AppCard.astro';
 import Art from '../Art.astro';
-import { TOPICS_FR, TOPIC_ORDER } from '../../lib/topics';
 import ToolsHub from '../ToolsHub.astro';
-import { ORG } from '../../consts';
+import { TOPICS, TOPICS_FR, TOPIC_ORDER } from '../../lib/topics';
+import { heightLabel, heightUrl, reachUrl, spanUrl } from '../../lib/dunk';
+import { frDunkUrl, frReachUrl, frSpanUrl, mLabel } from '../../lib/fr';
+import { ORG, SITE } from '../../consts';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = tx(lang), { v, n } = rating(lang);
+const t = tx(lang), { v, n } = rating(lang), en = lang === 'en', fr = lang === 'fr';
 const FAQ = [
   { q: t('p_home_how2jump_c_est_quoi'), a: t('p_home_une_app_iphone_pour_augmenter') },
   { q: t('p_home_l_app_est_elle_gratuite'), a: t('p_home_le_telechargement_est_gratuit_le') },
@@ -17,7 +22,22 @@ const FAQ = [
   { q: t('p_home_l_app_existe_sur_android'), a: t('p_home_pas_encore_how2jump_est_disponible') },
   ...(APP_LANGS.includes(lang) ? [] : [{ q: t('p_home_l_app_est_elle_dans'), a: t('the_app_is_available_in_english_and') }]),
 ];
-const jsonLd = [{ '@context': 'https://schema.org', ...ORG }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+const SPORTS = [['dunk', 'basket'], ['volley', 'volley'], ['jump', 'other']];
+const STEPS = [1, 2, 3, 4];
+/* Guides et tailles : anglais et français seulement. */
+const X = en ? {
+  topics: TOPICS, guides: '/guides/', gh: 'Learn to jump higher', gp: 'Guides written from published studies. Sources on every page.', all: 'All guides',
+  hh: 'Your height, in numbers', hp: 'Averages measured on 6,068 adults. Pick your height.', label: heightLabel,
+  fam: [{ h: 'Can you dunk?', p: 'Vertical needed to touch the rim and to dunk.', u: heightUrl, all: '/dunk/' }, { h: 'Standing reach', p: 'How high you reach, flat-footed.', u: reachUrl, all: '/standing-reach/' }, { h: 'Wingspan', p: 'Average wingspan and ape index at your height.', u: spanUrl, all: '/wingspan/' }],
+} : fr ? {
+  topics: TOPICS_FR, guides: '/fr/guides/', gh: 'Apprends à sauter plus haut', gp: "Des guides écrits à partir d'études publiées. Les sources sont sur chaque page.", all: 'Tous les guides',
+  hh: 'Ta taille, en chiffres', hp: 'Moyennes mesurées sur 6 068 adultes. Choisis ta taille.', label: mLabel,
+  fam: [{ h: 'Peux-tu dunker ?', p: 'La détente pour toucher le cercle et pour dunker.', u: frDunkUrl, all: '/fr/dunk/' }, { h: 'Allonge debout', p: 'La hauteur que tu atteins, pieds à plat.', u: frReachUrl, all: '/fr/allonge-debout/' }, { h: 'Envergure', p: 'Envergure moyenne et ape index à ta taille.', u: frSpanUrl, all: '/fr/envergure/' }],
+} : null;
+const nGuides = X ? (await getCollection(fr ? 'guidesFr' : 'guides')).filter((g) => !g.data.draft) : [];
+const jsonLd: object[] = [{ '@context': 'https://schema.org', ...ORG }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+if (en) jsonLd.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'How2Jump', url: SITE + '/' },
+  { '@context': 'https://schema.org', '@type': 'MobileApplication', name: 'How2Jump: Jump Higher, Faster', operatingSystem: 'iOS', applicationCategory: 'SportsApplication', installUrl: storeUrl(lang), url: SITE + '/', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } });
 ---
 <Base title={t('p_home_how2jump_l_app_pour_sauter')} description={t('p_home_augmente_ta_detente_verticale_avec')} path={homeUrl(lang)} jsonLd={jsonLd}>
   <section class="hero"><div class="hero-in">
@@ -33,22 +53,50 @@ const jsonLd = [{ '@context': 'https://schema.org', ...ORG }, { '@context': 'htt
     </div>
     <img class="hero-img" src="/assets/hero.webp" width="900" height="880" alt={t('p_home_l_app_how2jump_seance_du')} fetchpriority="high">
   </div></section>
-  <section class="wide sports">
-    <h2 class="center">{t('p_home_sports_h')}</h2>
-    <div class="th-g th-3"><div class="th-c"><Art k="dunk" /><span><b>{t('p_home_sport_basket')}</b><small>{t('p_home_sport_basket_d')}</small></span></div><div class="th-c"><Art k="volley" /><span><b>{t('p_home_sport_volley')}</b><small>{t('p_home_sport_volley_d')}</small></span></div><div class="th-c"><Art k="jump" /><span><b>{t('p_home_sport_other')}</b><small>{t('p_home_sport_other_d')}</small></span></div></div>
-  </section>
 
-  <section class="wide">
-    <h2 class="center">{t('p_home_mesure_toi')}</h2>
-    <p class="center sub">{t('p_home_quatre_outils_gratuits_calcules_sur')}</p>
-    <ToolsHub lang={lang} />
-  </section>
-  {lang === 'fr' && <section class="wide">
-    <h2 class="center">Apprends à sauter plus haut</h2>
-    <p class="center sub">Des guides écrits à partir d'études publiées. Les sources sont sur chaque page.</p>
-    <div class="th-g gp-home">{TOPIC_ORDER.map((k) => <a class="th-c" href={`/fr/guides/#${k}`}><Art k={k} /><span><b>{TOPICS_FR[k].name}</b><small>{TOPICS_FR[k].blurb}</small></span></a>)}</div>
-    <p class="center"><a class="btn ghost" href="/fr/guides/">Tous les guides</a></p>
-  </section>}
-  <section class="wrap faq"><h2 class="center">{t('p_home_questions_sur_l_app')}</h2>{FAQ.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>
-  <div class="wide" id="app"><AppCard id="download" /></div>
+  <div class="strip"><div class="wide"><span>{t('sources')}</span><b>ANSUR II</b><b>PubMed</b><b>NBA</b><b>FIVB</b></div></div>
+
+  <div class="wide">
+    <section class="sec">
+      <header><h2>{t('p_home_sports_h')}</h2></header>
+      <ul class="rows">{SPORTS.map(([art, k]) => <li><Art k={art} /><div><b>{t(`p_home_sport_${k}`)}</b><small>{t(`p_home_sport_${k}_d`)}</small></div></li>)}</ul>
+    </section>
+
+    <section class="sec" id="app">
+      <header><h2>{t('how2jump_app')}</h2><p>{t('jump_training_on_iphone')}</p><a class="link" href={storeUrl(lang)} target="_blank" rel="noopener" data-store="ios">{t('download_on_the_app_store')}</a></header>
+      <div class="bento">
+        <div class="bt bt-a"><h3>{t('a_personalized_program_made_for_you')}</h3><p>{t('a_60_day_plan_tailored_to_your')}</p><img src="/assets/program.webp" width="574" height="830" alt={t('your_program_screen_in_the_how2jump_app')} loading="lazy" decoding="async"></div>
+        <div class="bt bt-b"><h3>{t('daily_workouts_that_make_you_jump_higher')}</h3><img src="/assets/workouts.webp" width="574" height="842" alt="" loading="lazy" decoding="async"></div>
+        <div class="bt bt-c"><i aria-hidden="true">01</i><h3>{t('real_time_jump_analysis_with_ai_body')}</h3></div>
+        <div class="bt bt-c"><i aria-hidden="true">02</i><h3>{t('your_personal_ai_coach_24_7')}</h3></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <header><h2>{t('p_home_how_h')}</h2></header>
+      <ol class="rows num">{STEPS.map((i) => <li><i aria-hidden="true">0{i}</i><div><b>{t(`p_home_step${i}`)}</b><small>{t(`p_home_step${i}_d`)}</small></div></li>)}</ol>
+    </section>
+
+    <section class="sec">
+      <header><h2>{t('p_home_mesure_toi')}</h2><p>{t('p_home_quatre_outils_gratuits_calcules_sur')}</p></header>
+      <ToolsHub lang={lang} />
+    </section>
+
+    {X && <section class="sec">
+      <header><h2>{X.hh}</h2><p>{X.hp}</p></header>
+      <ul class="rows fam">{X.fam.map((f) => <li><div><b><a href={f.all}>{f.h}</a></b><small>{f.p}</small><div class="chips">{[66, 67, 68, 69, 70, 71, 72, 73, 74].map((h) => <a href={f.u(h)}>{X.label(h)}</a>)}</div></div></li>)}</ul>
+    </section>}
+
+    {X && <section class="sec">
+      <header><h2>{X.gh}</h2><p>{X.gp}</p><a class="link" href={X.guides}>{X.all} ({nGuides.length})</a></header>
+      <ul class="rows links">{TOPIC_ORDER.map((k) => <li><a href={`${X.guides}#${k}`}><Art k={k} /><div><b>{X.topics[k].name}</b><small>{X.topics[k].blurb}</small></div><i aria-hidden="true">→</i></a></li>)}</ul>
+    </section>}
+
+    <section class="sec">
+      <header><h2>{t('p_home_questions_sur_l_app')}</h2></header>
+      <div class="faq">{FAQ.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </section>
+
+    <AppCard id="download" />
+  </div>
 </Base>

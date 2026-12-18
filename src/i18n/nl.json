@@ -292,5 +292,14 @@
  "p_home_sport_other": "Andere sporten",
  "p_home_sport_other_d": "Handbal, voetbal, atletiek: een plan voor je verticale sprong en je explosiviteit.",
  "guides": "Gidsen",
- "in_english": "in het Engels"
+ "in_english": "in het Engels",
+ "p_home_how_h": "Zo werkt het",
+ "p_home_step1": "Beantwoord een paar vragen",
+ "p_home_step1_d": "Je sprong, je trainingsverleden en je doelen.",
+ "p_home_step2": "Krijg je spronganalyse",
+ "p_home_step2_d": "Bekijk een realistische route naar je doel.",
+ "p_home_step3": "Ontvang je plan van 60 dagen",
+ "p_home_step3_d": "Gemaakt op basis van je profiel.",
+ "p_home_step4": "Volg elke dag je vooruitgang",
+ "p_home_step4_d": "Updates en nieuwe aanbevelingen terwijl je traint."
 }

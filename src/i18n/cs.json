@@ -292,5 +292,14 @@
  "p_home_sport_other": "Další sporty",
  "p_home_sport_other_d": "Házená, fotbal, atletika: plán pro tvůj výskok a výbušnost.",
  "guides": "Průvodci",
- "in_english": "anglicky"
+ "in_english": "anglicky",
+ "p_home_how_h": "Jak to funguje",
+ "p_home_step1": "Odpověz na pár otázek",
+ "p_home_step1_d": "Tvůj skok, dosavadní trénink a cíle.",
+ "p_home_step2": "Získej analýzu svého skoku",
+ "p_home_step2_d": "Uvidíš reálnou cestu ke svému cíli.",
+ "p_home_step3": "Dostaneš svůj plán na 60 dní",
+ "p_home_step3_d": "Sestavený podle tvého profilu.",
+ "p_home_step4": "Sleduj svůj pokrok každý den",
+ "p_home_step4_d": "Aktualizace a nová doporučení s každým tréninkem."
 }

@@ -292,5 +292,14 @@
  "p_home_sport_other": "Andere Sportarten",
  "p_home_sport_other_d": "Handball, Fußball, Leichtathletik: ein Plan für deine Sprungkraft und Explosivität.",
  "guides": "Guides",
- "in_english": "auf Englisch"
+ "in_english": "auf Englisch",
+ "p_home_how_h": "So funktioniert's",
+ "p_home_step1": "Beantworte ein paar Fragen",
+ "p_home_step1_d": "Dein Sprung, dein bisheriges Training und deine Ziele.",
+ "p_home_step2": "Erhalte deine Sprunganalyse",
+ "p_home_step2_d": "Sieh dir einen realistischen Weg zu deinem Ziel an.",
+ "p_home_step3": "Hol dir deinen 60-Tage-Plan",
+ "p_home_step3_d": "Erstellt aus deinem Profil.",
+ "p_home_step4": "Verfolge deinen Fortschritt jeden Tag",
+ "p_home_step4_d": "Updates und neue Empfehlungen, während du trainierst."
 }

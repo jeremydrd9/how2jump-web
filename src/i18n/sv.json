@@ -292,5 +292,14 @@
  "p_home_sport_other": "Andra sporter",
  "p_home_sport_other_d": "Handboll, fotboll, friidrott: en plan för din hopphöjd och explosivitet.",
  "guides": "Guider",
- "in_english": "på engelska"
+ "in_english": "på engelska",
+ "p_home_how_h": "Så funkar det",
+ "p_home_step1": "Svara på några frågor",
+ "p_home_step1_d": "Ditt hopp, din träningsbakgrund och dina mål.",
+ "p_home_step2": "Få din hoppanalys",
+ "p_home_step2_d": "Se en realistisk väg mot ditt mål.",
+ "p_home_step3": "Få din 60-dagarsplan",
+ "p_home_step3_d": "Byggd utifrån din profil.",
+ "p_home_step4": "Följ dina framsteg varje dag",
+ "p_home_step4_d": "Uppdateringar och nya rekommendationer allt eftersom du tränar."
 }

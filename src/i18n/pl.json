@@ -292,5 +292,14 @@
  "p_home_sport_other": "Inne sporty",
  "p_home_sport_other_d": "Piłka ręczna, piłka nożna, lekkoatletyka: plan na wyskok i dynamikę.",
  "guides": "Poradniki",
- "in_english": "po angielsku"
+ "in_english": "po angielsku",
+ "p_home_how_h": "Jak to działa",
+ "p_home_step1": "Odpowiedz na kilka pytań",
+ "p_home_step1_d": "Twój skok, dotychczasowe treningi i cele.",
+ "p_home_step2": "Zobacz analizę swojego skoku",
+ "p_home_step2_d": "Poznaj realną drogę do swojego celu.",
+ "p_home_step3": "Odbierz swój 60-dniowy plan",
+ "p_home_step3_d": "Ułożony na podstawie twojego profilu.",
+ "p_home_step4": "Śledź swoje postępy każdego dnia",
+ "p_home_step4_d": "Aktualizacje i nowe zalecenia z każdym treningiem."
 }

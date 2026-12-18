@@ -295,5 +295,14 @@
  "in_english": "en anglais",
  "based_on_published_studies": "Basé sur des études publiées",
  "in_short": "En bref",
- "on_this_page": "Sur cette page"
+ "on_this_page": "Sur cette page",
+ "p_home_how_h": "Comment ça marche",
+ "p_home_step1": "Réponds à quelques questions",
+ "p_home_step1_d": "Ton saut, ton historique d'entraînement et tes objectifs.",
+ "p_home_step2": "Reçois ton analyse de saut",
+ "p_home_step2_d": "Découvre un chemin réaliste vers ton objectif.",
+ "p_home_step3": "Obtiens ton plan de 60 jours",
+ "p_home_step3_d": "Construit à partir de ton profil.",
+ "p_home_step4": "Suis tes progrès au quotidien",
+ "p_home_step4_d": "Des mises à jour et de nouvelles recommandations au fil des séances."
 }

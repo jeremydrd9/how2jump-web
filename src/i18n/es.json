@@ -292,5 +292,14 @@
  "p_home_sport_other": "Otros deportes",
  "p_home_sport_other_d": "Balonmano, fútbol, atletismo: un plan para tu salto vertical y tu explosividad.",
  "guides": "Guías",
- "in_english": "en inglés"
+ "in_english": "en inglés",
+ "p_home_how_h": "Cómo funciona",
+ "p_home_step1": "Responde unas preguntas",
+ "p_home_step1_d": "Tu salto, tu historial de entrenamiento y tus objetivos.",
+ "p_home_step2": "Recibe el análisis de tu salto",
+ "p_home_step2_d": "Descubre un camino realista hacia tu objetivo.",
+ "p_home_step3": "Consigue tu plan de 60 días",
+ "p_home_step3_d": "Creado a partir de tu perfil.",
+ "p_home_step4": "Sigue tu progreso cada día",
+ "p_home_step4_d": "Novedades y nuevas recomendaciones a medida que entrenas."
 }

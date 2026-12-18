@@ -292,5 +292,14 @@
  "p_home_sport_other": "Outros esportes",
  "p_home_sport_other_d": "Handebol, futebol, atletismo: um plano para a sua impulsão e a sua explosão.",
  "guides": "Guias",
- "in_english": "em inglês"
+ "in_english": "em inglês",
+ "p_home_how_h": "Como funciona",
+ "p_home_step1": "Responda a algumas perguntas",
+ "p_home_step1_d": "Seu salto, seu histórico de treino e seus objetivos.",
+ "p_home_step2": "Receba a análise do seu salto",
+ "p_home_step2_d": "Veja um caminho realista até o seu objetivo.",
+ "p_home_step3": "Receba seu plano de 60 dias",
+ "p_home_step3_d": "Montado a partir do seu perfil.",
+ "p_home_step4": "Acompanhe seu progresso todos os dias",
+ "p_home_step4_d": "Atualizações e novas recomendações a cada treino."
 }

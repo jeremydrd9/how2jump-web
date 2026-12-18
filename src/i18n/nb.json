@@ -292,5 +292,14 @@
  "p_home_sport_other": "Andre idretter",
  "p_home_sport_other_d": "Håndball, fotball, friidrett: en plan for spensten og eksplosiviteten din.",
  "guides": "Guider",
- "in_english": "på engelsk"
+ "in_english": "på engelsk",
+ "p_home_how_h": "Slik fungerer det",
+ "p_home_step1": "Svar på noen spørsmål",
+ "p_home_step1_d": "Hoppet ditt, treningsbakgrunnen din og målene dine.",
+ "p_home_step2": "Få hoppanalysen din",
+ "p_home_step2_d": "Se en realistisk vei mot målet ditt.",
+ "p_home_step3": "Få din 60-dagers plan",
+ "p_home_step3_d": "Laget ut fra profilen din.",
+ "p_home_step4": "Følg fremgangen din hver dag",
+ "p_home_step4_d": "Oppdateringer og nye anbefalinger etter hvert som du trener."
 }

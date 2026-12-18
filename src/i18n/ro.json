@@ -292,5 +292,14 @@
  "p_home_sport_other": "Alte sporturi",
  "p_home_sport_other_d": "Handbal, fotbal, atletism: un plan pentru detenta și explozia ta.",
  "guides": "Ghiduri",
- "in_english": "în engleză"
+ "in_english": "în engleză",
+ "p_home_how_h": "Cum funcționează",
+ "p_home_step1": "Răspunde la câteva întrebări",
+ "p_home_step1_d": "Săritura ta, antrenamentele de până acum și obiectivele tale.",
+ "p_home_step2": "Primește analiza săriturii tale",
+ "p_home_step2_d": "Vezi un drum realist spre obiectivul tău.",
+ "p_home_step3": "Primește planul tău de 60 de zile",
+ "p_home_step3_d": "Construit pornind de la profilul tău.",
+ "p_home_step4": "Urmărește-ți progresul în fiecare zi",
+ "p_home_step4_d": "Actualizări și recomandări noi, de la un antrenament la altul."
 }

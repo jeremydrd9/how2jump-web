@@ -292,5 +292,14 @@
  "p_home_sport_other": "기타 종목",
  "p_home_sport_other_d": "핸드볼, 축구, 육상: 점프력과 순발력을 위한 플랜.",
  "guides": "가이드",
- "in_english": "영어"
+ "in_english": "영어",
+ "p_home_how_h": "이용 방법",
+ "p_home_step1": "몇 가지 질문에 답해요",
+ "p_home_step1_d": "내 점프, 운동 경력, 목표를 알려 주세요.",
+ "p_home_step2": "점프 분석을 받아요",
+ "p_home_step2_d": "목표까지 가는 현실적인 길을 확인해요.",
+ "p_home_step3": "60일 플랜을 받아요",
+ "p_home_step3_d": "내 프로필에 맞춰 만들어져요.",
+ "p_home_step4": "매일 성장 과정을 확인해요",
+ "p_home_step4_d": "운동할수록 업데이트와 새로운 추천을 받아요."
 }
