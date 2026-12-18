@@ -10,7 +10,7 @@ summary:
   - "In a study of 20 men, an iPhone app using flight time agreed with a force platform within about 1 cm."
   - "A jump-and-reach test gives higher numbers than a flight time test, so the two should not be compared."
   - "In 18 elite volleyball players, using an arm swing increased jump height by 38%."
-topic: physical
+topic: measure
 published: 2026-12-09
 updated: 2026-12-14
 sources:

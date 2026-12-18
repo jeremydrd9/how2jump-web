@@ -1,0 +1,17 @@
+---
+/* Petits dessins carrés, tous faits avec la silhouette du logo sur le fond orange de l'app : outils et parties des guides. */
+import { hoop, jumper, reachFigure, spanFigure, squatFigure } from '../lib/figure';
+interface Props { k: string }
+const fig = (x: number, y: number, body: string) => `<g class="fig" transform="translate(${x} ${y})">${body}</g>`;
+const ART: Record<string, string> = {
+  jump: '<path class="dash" d="M6 22H74"/>' + fig(42, 62, jumper(58, 0.69, false)),
+  reach: fig(38, 74, reachFigure(70, 90, 0.7)),
+  span: fig(40, 70, spanFigure(70, 74, 0.82)),
+  chart: '<path class="bars" d="M18 64V44M33 64V34M48 64V24M63 64V14"/>',
+  dunk: `<g class="hoop" transform="translate(-36 13) scale(.4)">${hoop(48, 200)}</g>` + fig(30, 73, jumper(62, 0.76)),
+  training: fig(39, 70, squatFigure(70, 0.92)),
+  technique: '<path class="dash" d="M6 70C20 68 24 40 44 12"/>' + fig(50, 68, jumper(62, 0.86, false)),
+  measure: fig(33, 72, reachFigure(66, 85, 0.72)) + '<path class="rule" d="M62 72V11M62 11h-9M62 26h-5M62 41h-9M62 56h-5M62 72h-9"/>',
+};
+---
+<svg class="art" viewBox="0 0 80 80" aria-hidden="true" set:html={ART[Astro.props.k]} />

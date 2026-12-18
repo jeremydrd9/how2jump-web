@@ -6,8 +6,9 @@ import Base from './Base.astro';
 import AppCard from '../components/AppCard.astro';
 import Sidebar from '../components/Sidebar.astro';
 import AppFeatures from '../components/AppFeatures.astro';
-import { IOS, IOS_FR, ORG, RATING, RATING_FR, SITE } from '../consts';
-import { langOf } from '../lib/lang';
+import { ORG, SITE } from '../consts';
+import { rating, storeUrl, tx } from '../lib/i18n';
+import { homeUrl, langOf } from '../lib/lang';
 interface Crumb { name: string; url: string }
 interface Link { title: string; url: string; meta?: string }
 interface Props {
@@ -28,13 +29,15 @@ interface Props {
   shot?: { src: string; w: number; h: number; alt: string };
 }
 const { path, title, description, h1, h1Accent, lead, published, updated, crumbs = [], sources = [], faq = [], related = [], summary = [], toc = [], basis, side = [], promoTitle, promoText, kind = 'guide', cover, shot } = Astro.props;
-const lang = langOf(path), t = (en: string, fr: string) => (lang === 'fr' ? fr : en);
+const lang = langOf(path), t = tx(lang), { v } = rating(lang);
+/* La marque est un lien au milieu de la phrase, dont l'ordre change selon la langue. */
+const [by0, by1] = t('by_brand_the_jump_training_app').split('{brand}');
 /* Sous le titre : qui parle, et sur quoi repose la page. Date et méthode sont avec les sources, en bas. */
-const claim = basis ?? (kind === 'guide' ? 'Based on published studies' : kind === 'tool' ? t('Built on real measurements from 6,068 adults', 'Basé sur les mesures de 6 068 adultes') : undefined);
+const claim = basis ?? (kind === 'guide' ? 'Based on published studies' : kind === 'tool' ? t('built_on_real_measurements_from_6_068') : undefined);
 const url = SITE + path;
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 const date = new Intl.DateTimeFormat(lang, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(updated);
-const trail = [{ name: t('Home', 'Accueil'), url: t('/', '/fr/') }, ...crumbs];
+const trail = [{ name: t('home'), url: homeUrl(lang) }, ...crumbs];
 const name = h1Accent ? `${h1} ${h1Accent}` : h1;
 const jsonLd: object[] = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -54,14 +57,14 @@ if (faq.length) jsonLd.push({ '@context': 'https://schema.org', '@type': 'FAQPag
     <header class="phead">
       <ol class="crumbs">{trail.map((c) => <li><a href={c.url}>{c.name}</a></li>)}<li aria-current="page">{name}</li></ol>
       <h1>{h1}{h1Accent && <> <span class="accent">{h1Accent}</span></>}</h1>
-      {kind !== 'page' && <p class="byline"><img src="/assets/favicon-192.png" width="38" height="38" alt=""><span>{t('By', 'Par')} <a href={t('/about/', '/fr/')}>How2Jump</a>{t(', the jump training app', ', l\'app pour mieux sauter')}{claim && <small>{claim}</small>}</span></p>}
+      {kind !== 'page' && <p class="byline"><img src="/assets/favicon-192.png" width="38" height="38" alt=""><span>{by0}<a href={lang === 'en' ? '/about/' : homeUrl(lang)}>How2Jump</a>{by1}{claim && <small>{claim}</small>}</span></p>}
     </header>
     {cover && <figure class="cover"><img src={cover.src} alt={cover.alt} width={cover.w} height={cover.h} fetchpriority="high" decoding="async"></figure>}
     <div class="cols">
       <article class="article">
         {lead && <p class="lead">{lead}</p>}
         <slot name="top" />
-        {kind !== 'page' && <a class="mcta" href={t(IOS, IOS_FR)} target="_blank" rel="noopener" data-store="ios"><img src="/assets/favicon-64.png" width="36" height="36" alt=""><span><b>{t('How2Jump app', 'L\'app How2Jump')}</b><small>{t(`Jump training on iPhone · ${RATING.value}★`, `Sauter plus haut, sur iPhone · ${String(RATING_FR.value).replace('.', ',')}★`)}</small></span><i>{t('Get the app', 'Télécharger')}</i></a>}
+        {kind !== 'page' && <a class="mcta" href={storeUrl(lang)} target="_blank" rel="noopener" data-store="ios"><img src="/assets/favicon-64.png" width="36" height="36" alt=""><span><b>{t('how2jump_app')}</b><small>{t('jump_training_on_iphone')} · {v}★</small></span><i>{t('get_the_app')}</i></a>}
         {summary.length > 0 && <aside class="tldr">
           <p class="tldr-h">In short</p>
           <ul>{summary.map((x) => <li>{x}</li>)}</ul>
@@ -73,19 +76,19 @@ if (faq.length) jsonLd.push({ '@context': 'https://schema.org', '@type': 'FAQPag
         <slot />
         {kind === 'guide' && <AppFeatures />}
         {faq.length > 0 && <>
-          <h2 id="faq">{t('Questions and answers', 'Questions fréquentes')}</h2>
+          <h2 id="faq">{t('questions_and_answers')}</h2>
           {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
         </>}
         {sources.length > 0 && <>
-          <h2 id="sources">Sources</h2>
+          <h2 id="sources">{t('sources')}</h2>
           <ol class="sources">{sources.map((s) => <li>{s.publisher}. <a href={s.url} rel="noopener" target="_blank">{s.title}</a></li>)}</ol>
-          <p class="upd">{t('Updated', 'Mis à jour le')} <time datetime={iso(updated)}>{date}</time> · <a href="/methodology/">{t('How we calculate', 'Notre méthode (en anglais)')}</a></p>
+          <p class="upd">{t('updated')} <time datetime={iso(updated)}>{date}</time> · <a href="/methodology/">{t('how_we_calculate')}</a></p>
         </>}
         {related.length > 0 && <>
-          <h2>{t('Keep reading', 'À lire ensuite')}</h2>
+          <h2>{t('keep_reading')}</h2>
           <ul class="related">{related.map((r) => <li><a href={r.url}>{r.title}</a></li>)}</ul>
         </>}
-        {kind !== 'page' && <p class="note">{t('General information about training and measurement, not medical advice. Jump training loads the knees, ankles and back. If you have pain or an injury, see a health professional first.', 'Informations générales sur l\'entraînement et la mesure, pas un avis médical. Le travail de détente sollicite les genoux, les chevilles et le dos. En cas de douleur ou de blessure, vois d\'abord un professionnel de santé.')}</p>}
+        {kind !== 'page' && <p class="note">{t('general_information_about_training_and_measurement_not')}</p>}
       </article>
       <Sidebar groups={side} promoTitle={promoTitle} promoText={promoText} />
     </div>

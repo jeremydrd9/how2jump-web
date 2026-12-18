@@ -10,7 +10,7 @@ summary:
   - "Twelve elite women raised their spike jump by 11.9% during 6 weeks of varied technique drills, in a small study with no separate control group."
   - "In 13 NCAA Division I women, the swing block gave more jump height and more hand reach over the net than the traditional block."
   - "By our estimate, a 5'6 woman with a typical reach needs about 12 inches of jump to get her fingertips one ball above the 2.24 m net."
-topic: physical
+topic: training
 published: 2026-12-15
 updated: 2026-12-15
 sources:

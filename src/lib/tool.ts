@@ -9,18 +9,22 @@ const round = (x: number, step: number) => Math.round(x / step) * step;
 const str = (x: number) => String(Math.round(x * 10) / 10);
 const parse = (el?: HTMLInputElement) => { const v = parseFloat((el?.value ?? '').replace(',', '.')); return Number.isFinite(v) ? v : null; };
 
-export const isFr = () => document.documentElement.lang === 'fr';
-export const num = (x: number, d = 1) => x.toLocaleString(isFr() ? 'fr' : 'en', { maximumFractionDigits: d, useGrouping: false });
-export function fmtLen(inches: number, unit: Unit): string { return unit === 'cm' ? Math.round(inches * 2.54) + ' cm' : num(inches) + (isFr() ? ' po' : ' in'); }
+const DICT: Record<string, string> = JSON.parse(document.getElementById('i18n')?.textContent || '{}');
+/** Texte traduit : mêmes clés que côté build (src/lib/i18n.ts). */
+export const t = (key: string, v: Record<string, string | number> = {}) => (DICT[key] ?? key).replace(/\{(\w+)\}/g, (m, k) => (k in v ? String(v[k]) : m));
+const LANG = document.documentElement.lang || 'en';
+export const isFr = () => LANG === 'fr';
+export const num = (x: number, d = 1) => x.toLocaleString(LANG, { maximumFractionDigits: d, useGrouping: false });
+export function fmtLen(inches: number, unit: Unit): string { return unit === 'cm' ? Math.round(inches * 2.54) + ' ' + t('cm') : num(inches) + ' ' + t('in'); }
 export function fmtFeet(inches: number, unit: Unit): string {
-  if (unit === 'cm') return Math.round(inches * 2.54) + ' cm';
+  if (unit === 'cm') return Math.round(inches * 2.54) + ' ' + t('cm');
   const v = round(inches, 0.5), f = Math.floor(v / 12);
   return `${f}'${num(v - f * 12)}"`;
 }
 
 export function initTool(root: HTMLElement, name: string, render: (v: Values, c: Record<string, string>, unit: Unit) => void) {
   const values: Values = {};
-  let unit: Unit = isFr() || !/^en/i.test(navigator.language || 'en') ? 'cm' : 'in';
+  let unit: Unit = LANG !== 'en' || !/^en/i.test(navigator.language || 'en') ? 'cm' : 'in';
   let used = false;
 
   const fields: Field[] = [...root.querySelectorAll<HTMLElement>('[data-m]')].map((el) => {
@@ -67,7 +71,7 @@ export function initTool(root: HTMLElement, name: string, render: (v: Values, c:
       if (f.range !== except) f.range.value = String(v ?? f.min);
       const x = v ?? f.min;
       f.range.style.setProperty('--p', ((x - f.min) / (f.max - f.min)) * 100 + '%');
-      f.range.setAttribute('aria-valuetext', v === null ? isFr() ? 'non renseigné' : 'not set' : fmt(f, v));
+      f.range.setAttribute('aria-valuetext', v === null ? t('not_set') : fmt(f, v));
     }
   }
   function read(f: Field, src: EventTarget | null) {
@@ -78,7 +82,8 @@ export function initTool(root: HTMLElement, name: string, render: (v: Values, c:
     else v = parse(f.inch);
     const bad = v !== null && !ok(f, v);
     f.el.classList.toggle('bad', bad);
-    f.err.textContent = bad ? (isFr() ? `Entre une valeur de ${fmt(f, f.min)} à ${fmt(f, f.max)}.` : `Enter a value from ${fmt(f, f.min)} to ${fmt(f, f.max)}.`) : '';
+    const lo = fmt(f, f.min), hi = fmt(f, f.max);
+    f.err.textContent = bad ? t('enter_a_value_from_lo_to_hi', { lo, hi }) : '';
     values[f.name] = bad ? null : v;
   }
   const draw = () => render(values, choices(), unit);
@@ -107,9 +112,9 @@ export function initTool(root: HTMLElement, name: string, render: (v: Values, c:
     return path + '#' + p.toString();
   };
   root.querySelector<HTMLButtonElement>('[data-copy]')?.addEventListener('click', async (e) => {
-    const b = e.currentTarget as HTMLButtonElement, t = b.textContent;
-    try { await navigator.clipboard.writeText(location.origin + link()); b.textContent = isFr() ? 'Lien copié' : 'Link copied'; } catch { b.textContent = isFr() ? 'Copie impossible' : 'Copy failed'; }
-    setTimeout(() => (b.textContent = t), 1800);
+    const b = e.currentTarget as HTMLButtonElement, old = b.textContent;
+    try { await navigator.clipboard.writeText(location.origin + link()); b.textContent = t('link_copied'); } catch { b.textContent = t('copy_failed'); }
+    setTimeout(() => (b.textContent = old), 1800);
   });
 
   // Lien partagé ouvert alors que la page est déjà affichée

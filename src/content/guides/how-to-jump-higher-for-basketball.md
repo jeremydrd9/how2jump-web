@@ -10,7 +10,7 @@ summary:
   - "Later work did not confirm a clear edge: a 2021 trial on 40 team sport athletes found no group differences, and a 2025 review called the question unclear."
   - "A review of 26 studies found an average gain of 7.5% for the jump with arm swing, which is about 2.1 inches on a 28 inch vertical by our arithmetic."
   - "In 9 trials with 14,394 participants, injury prevention programs that included plyometric exercises cut the rate of ACL injuries by 60%."
-topic: physical
+topic: training
 published: 2026-12-14
 updated: 2026-12-14
 sources:

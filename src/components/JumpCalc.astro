@@ -4,14 +4,15 @@ import Answer from './Answer.astro';
 import MeasureField from './MeasureField.astro';
 import Scene from './Scene.astro';
 import Seg from './Seg.astro';
-import type { Lang } from '../lib/lang';
+import { tx } from '../lib/i18n';
+import { toolUrl, type Lang } from '../lib/lang';
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
-const t = (en: string, fr: string) => (lang === 'fr' ? fr : en);
-const next = t('/tools/dunk-calculator/', '/fr/calculateur-dunk/');
-const who: [string, string, string][] = [['b15', 'Boys 15 to 16', 'Garçons, 15 à 16 ans'], ['b13', 'Boys 13 to 14', 'Garçons, 13 à 14 ans'], ['g15', 'Girls 15 to 16', 'Filles, 15 à 16 ans'], ['g13', 'Girls 13 to 14', 'Filles, 13 à 14 ans'], ['nba', 'Drafted NBA players', 'Joueurs draftés en NBA']];
+const t = tx(lang);
+const next = toolUrl(lang, 'dunk');
+const who: [string, string][] = [['b15', t('boys_15_to_16')], ['b13', t('boys_13_to_14')], ['g15', t('girls_15_to_16')], ['g13', t('girls_13_to_14')], ['nba', t('drafted_nba_players')]];
 ---
-<section class="tool" id="jump" data-next={next} aria-label={t('Vertical jump calculator', 'Calculateur de détente')}>
+<section class="tool" id="jump" data-next={next} aria-label={t('vertical_jump_calculator')}>
   <div class="tool-g">
     <Scene vb="0 0 320 320">
       <path class="ground" d="M-600 300H920V390H-600z" />
@@ -21,34 +22,33 @@ const who: [string, string, string][] = [['b15', 'Boys 15 to 16', 'Garçons, 15 
     <div class="tool-in">
       <Answer id="j" lang={lang} />
       <div class="scale" id="j-scale" hidden><div class="scale-b"><i id="j-dot"></i></div><div class="scale-t" id="j-marks"></div></div>
-      <Seg name="m" label={t('How did you measure?', 'Comment as-tu mesuré ?')} value="wall" options={[['wall', t('Wall test', 'Test au mur')], ['video', t('Slow-mo video', 'Vidéo ralentie')]]} />
+      <Seg name="m" label={t('how_did_you_measure')} value="wall" options={[['wall', t('wall_test')], ['video', t('slow_mo_video')]]} />
       <div class="stack" data-mode="wall">
-        <MeasureField lang={lang} name="r" label={t('Standing reach', 'Allonge debout')} min={60} max={120} hint={t('Flat feet, one arm up: the mark your fingertips leave.', 'Pieds à plat, un bras levé : la marque laissée par tes doigts.')} />
-        <MeasureField lang={lang} name="j" label={t('Highest touch', 'Point touché en sautant')} min={60} max={170} hint={t('The highest mark when you jump, same hand.', 'La marque la plus haute quand tu sautes, avec la même main.')} />
-        <label class="sl">{t('Compare with', 'Comparer avec')}<select data-c="who">{who.map(([v, a, b]) => <option value={v}>{t(a, b)}</option>)}</select></label>
+        <MeasureField lang={lang} name="r" label={t('standing_reach')} min={60} max={120} hint={t('flat_feet_one_arm_up_the_mark')} />
+        <MeasureField lang={lang} name="j" label={t('highest_touch')} min={60} max={170} hint={t('the_highest_mark_when_you_jump_same')} />
+        <label class="sl">{t('compare_with_2')}<select data-c="who">{who.map(([v, a]) => <option value={v}>{a}</option>)}</select></label>
       </div>
       <div class="stack" data-mode="video" hidden>
-        <label class="sl">{t('Frames in the air', 'Images en l\'air')}<input id="j-fr" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="144"><small>{t('From the first frame with both feet off the floor to the first frame of landing.', 'De la première image où les deux pieds ont quitté le sol à la première image de la réception.')}</small></label>
-        <label class="sl">{t('Video speed', 'Vitesse de la vidéo')}<select data-c="fps" id="j-fps">{['240', '120', '60', '30'].map((v) => <option value={v}>{v} {t('frames per second', 'images par seconde')}</option>)}</select><small>{t('iPhone: Settings, Camera, Record Slo-mo.', 'iPhone : Réglages, Appareil photo, Enregistrer un ralenti.')}</small></label>
+        <label class="sl">{t('frames_in_the_air')}<input id="j-fr" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="144"><small>{t('from_the_first_frame_with_both_feet')}</small></label>
+        <label class="sl">{t('video_speed')}<select data-c="fps" id="j-fps">{['240', '120', '60', '30'].map((v) => <option value={v}>{v} {t('frames_per_second')}</option>)}</select><small>{t('iphone_settings_camera_record_slo_mo')}</small></label>
       </div>
     </div>
   </div>
   <div class="res">
-    <a class="btn" id="j-next" href={next}>{t('See my gap to the rim', 'Voir ce qu\'il me manque pour dunker')}</a>
-    <button type="button" class="copy" data-copy>{t('Copy a link to my result', 'Copier le lien de mon résultat')}</button>
+    <a class="btn" id="j-next" href={next}>{t('see_my_gap_to_the_rim')}</a>
+    <button type="button" class="copy" data-copy>{t('copy_a_link_to_my_result')}</button>
   </div>
 </section>
 <script>
   import { reachIn } from '../lib/dunk';
   import { jumper } from '../lib/figure';
   import { NBA_CM, PCT, TEENS, flightToM, frameErrM } from '../lib/jump';
-  import { fmtLen, initTool, isFr, num } from '../lib/tool';
+  import { fmtLen, initTool, isFr, num, t } from '../lib/tool';
   const root = document.getElementById('jump')!;
   const $ = (id: string) => document.getElementById(id)!;
-  const t = (en: string, fr: string) => (isFr() ? fr : en);
   const fr = $('j-fr') as HTMLInputElement;
   const say = (big: string, text: string, sub: string) => { $('j-big').textContent = big; $('j-verdict').textContent = text; $('j-sub').textContent = sub; };
-  const th = (p: number) => (isFr() ? p + 'e' : p + 'th');
+  const th = (p: number) => t('pth', { p });
   initTool(root, 'vertical_jump', (val, c, unit) => {
     const len = (x: number) => fmtLen(x, unit), wall = c.m === 'wall', scale = $('j-scale');
     root.querySelectorAll<HTMLElement>('[data-mode]').forEach((el) => (el.hidden = el.dataset.mode !== c.m));
@@ -66,32 +66,32 @@ const who: [string, string, string][] = [['b15', 'Boys 15 to 16', 'Garçons, 15 
 
     if (!wall) {
       const n = parseInt(fr.value, 10), fps = +c.fps;
-      if (!n) { draw(null); return say('', t('Count the frames you spend in the air', 'Compte les images passées en l\'air'), t('Film your feet in slow motion, from the floor, a few steps away.', 'Filme tes pieds au ralenti, téléphone au sol, à quelques pas.')); }
+      if (!n) { draw(null); return say('', t('count_the_frames_you_spend_in_the'), t('film_your_feet_in_slow_motion_from')); }
       const s = n / fps, m = flightToM(s);
-      if (s < 0.1 || s > 1.2) { draw(null); return say('', t(`${num(s, 2)} seconds in the air does not look right`, `${num(s, 2)} seconde en l'air, ça ne colle pas`), t('Check the frame count and the video speed. Most jumps last between 0.3 and 0.9 seconds.', 'Vérifie le nombre d\'images et la vitesse. La plupart des sauts durent entre 0,3 et 0,9 seconde.')); }
+      if (s < 0.1 || s > 1.2) { draw(null); return say('', t('a_seconds_in_the_air_does_not', { a: num(s, 2) }), t('check_the_frame_count_and_the_video')); }
       draw(m / 0.0254);
-      const e = frameErrM(s, fps), err = unit === 'cm' ? num(e * 100) + ' cm' : len(e / 0.0254);
-      return say(len(m / 0.0254), t('is your vertical jump', 'de détente'), t(`${num(s, 2)} seconds in the air. One frame of error moves it by ${err}. A wall test usually reads higher.`, `${num(s, 2)} seconde en l'air. Une image d'erreur change le résultat de ${err}. Un test au mur donne en général un chiffre plus haut.`));
+      const e = frameErrM(s, fps), err = unit === 'cm' ? num(e * 100) + ' ' + t('cm') : len(e / 0.0254);
+      return say(len(m / 0.0254), t('is_your_vertical_jump'), t('a_seconds_in_the_air_one_frame', { a: num(s, 2), err }));
     }
-    if (val.r === null || val.j === null) { draw(null); return say('', t('Enter your two marks', 'Entre tes deux marques'), t('Your vertical is the distance between them.', 'Ta détente, c\'est l\'écart entre les deux.')); }
+    if (val.r === null || val.j === null) { draw(null); return say('', t('enter_your_two_marks'), t('your_vertical_is_the_distance_between_them')); }
     const v = val.j - val.r;
-    if (v <= 0) { draw(null); return say('', t('Check your two marks', 'Vérifie tes deux marques'), t('Your highest touch should be above your standing reach.', 'Le point touché en sautant doit être plus haut que ton allonge.')); }
-    if (v > 50) { draw(null); return say(len(v), t('looks too high', 'ça paraît trop haut'), t('Check the two values.', 'Vérifie les deux valeurs.')); }
+    if (v <= 0) { draw(null); return say('', t('check_your_two_marks'), t('your_highest_touch_should_be_above_your')); }
+    if (v > 50) { draw(null); return say(len(v), t('looks_too_high'), t('check_the_two_values')); }
     draw(v);
     $('j-next').setAttribute('href', `${root.dataset.next}#r=${Math.round(val.r * 100) / 100}&v=${Math.round(v * 100) / 100}&u=${unit}`);
     const x = v * 2.54, pos = (a: number, max: number) => Math.min(100, (a / max) * 100);
-    const big = len(v), text = t('is your vertical jump', 'de détente');
+    const big = len(v), text = t('is_your_vertical_jump');
     scale.hidden = false;
     if (c.who === 'nba') {
       const lo = len(NBA_CM.low / 2.54), hi = len(NBA_CM.high / 2.54);
-      say(big, text, x < NBA_CM.low ? t(`Drafted NBA players average ${lo} to ${hi} standing, depending on position.`, `Les joueurs draftés en NBA font ${lo} à ${hi} sans élan en moyenne, selon le poste.`) : t('In the range of drafted NBA players for a standing jump.', 'Au niveau des joueurs draftés en NBA, sans élan.'));
+      say(big, text, x < NBA_CM.low ? t('drafted_nba_players_average_lo_to_hi', { lo, hi }) : t('in_the_range_of_drafted_nba_players'));
       $('j-dot').style.left = pos(x, 100) + '%';
-      $('j-marks').innerHTML = `<span style="left:${NBA_CM.low - 8}%">${lo}<small>${t('centers', 'pivots')}</small></span><span style="left:${NBA_CM.high + 9}%">${hi}<small>${t('guards', 'meneurs')}</small></span>`;
+      $('j-marks').innerHTML = `<span style="left:${NBA_CM.low - 8}%">${lo}<small>${t('centers')}</small></span><span style="left:${NBA_CM.high + 9}%">${hi}<small>${t('guards')}</small></span>`;
       return;
     }
-    const g = TEENS[c.who], i = g.cm.filter((a) => x >= a).length, max = g.cm[4] * 1.15;
+    const g = TEENS[c.who], i = g.cm.filter((a) => x >= a).length, lo = th(PCT[i - 1]), hi = th(PCT[i]), max = g.cm[4] * 1.15;
     const name = (root.querySelector<HTMLSelectElement>('[data-c=who]')!).selectedOptions[0].textContent;
-    say(big, text, t(`${name}: `, `${name} : `) + (i === 0 ? t('below the 5th percentile of the survey.', 'sous le 5e percentile de l\'enquête.') : i === 5 ? t('in the top 5% of the survey.', 'dans les 5 % les plus hauts de l\'enquête.') : t(`between the ${th(PCT[i - 1])} and ${th(PCT[i])} percentile of the survey.`, `entre le ${th(PCT[i - 1])} et le ${th(PCT[i])} percentile de l'enquête.`)));
+    say(big, text, (name + ': ').replace(': ', isFr() ? ' : ' : ': ') + (i === 0 ? t('below_the_5th_percentile_of_the_survey') : i === 5 ? t('in_the_top_5_of_the_survey') : t('between_the_lo_and_hi_percentile_of', { lo, hi })));
     $('j-dot').style.left = pos(x, max) + '%';
     $('j-marks').innerHTML = g.cm.map((a, n) => `<span class="${n % 2 ? 'q' : ''}" style="left:${pos(a, max)}%">${len(a / 2.54)}<small>${th(PCT[n])}</small></span>`).join('');
   });

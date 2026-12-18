@@ -1,0 +1,34 @@
+---
+import { nf, tx } from '../../lib/i18n';
+import { toolUrl, type Lang } from '../../lib/lang';
+import Article from '../../layouts/Article.astro';
+import BodyCalc from '../BodyCalc.astro';
+import { spanErrIn, spanIn } from '../../lib/dunk';
+import { SRC } from '../../lib/sources';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = tx(lang), D = new Date('2026-12-18');
+const m = (cm: number) => nf(lang, cm / 100, 2) + ' ' + t('m'), u = t('cm');
+const c = (x: number) => Math.round(x * 2.54);
+const rows = [155, 160, 165, 170, 175, 180, 185, 190, 195, 200].map((h) => ({ h, m: c(spanIn(h / 2.54)), f: c(spanIn(h / 2.54, 'female')) }));
+const faq = [
+  { q: t('p_span_c_est_quoi_l_ape'), a: t('p_span_la_difference_entre_ton_envergure') },
+  { q: t('p_span_comment_mesurer_son_envergure'), a: t('p_span_dos_au_mur_bras_tendus') },
+  { q: t('p_span_une_grande_envergure_aide_t'), a: t('p_span_oui_en_general_a_taille') },
+];
+---
+<Article kind="tool" path={toolUrl(lang, 'span')} title={t('p_span_envergure_et_ape_index_calculateur')} h1={t('p_span_envergure')} h1Accent={t('p_span_et_ape_index')}
+  description={t('p_span_calcule_ton_ape_index_et')}
+  lead={t('p_span_entre_ta_taille_et_ton')}
+  published={D} updated={D} sources={[SRC.ansur]} faq={faq}
+  related={[{ title: t('tool_reach'), url: toolUrl(lang, 'reach') }, { title: t('tool_dunk'), url: toolUrl(lang, 'dunk') }]}>
+  <BodyCalc slot="top" mode="span" lang={lang} />
+  <h2 id="tableau">{t('p_span_envergure_moyenne_selon_la_taille')}</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>{t('p_span_taille')}</th><th>{t('p_span_hommes')}</th><th>{t('p_span_femmes')}</th></tr></thead>
+    <tbody>{rows.map((x) => <tr><td>{m(x.h)}</td><td><strong>{x.m} {u}</strong></td><td>{x.f} {u}</td></tr>)}</tbody>
+  </table></div>
+  <p>{t('p_span_environ_deux_personnes_sur_trois', { a: c(spanErrIn()) })}</p>
+  <h2 id="methode">{t('p_span_d_ou_viennent_ces_chiffres')}</h2>
+  <p>{t('p_span_de_l_enquete_publique_ansur')}</p>
+</Article>

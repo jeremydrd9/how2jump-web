@@ -1,16 +1,9 @@
 ---
+/* Encart dans le fil d'un guide : l'app, sans capture ni promesse. Même style que la carte du calculateur de dunk. */
 import { IOS } from '../consts';
-/* Trois vraies captures de l'app, placées dans le fil d'un guide : ce que l'app fait, sans promesse. */
-const F = [
-  { img: '/assets/app/program.webp', w: 900, h: 882, h3: 'A plan from your numbers', p: 'Your jump, your goal and your training history set the 60-day program and its daily workouts.' },
-  { img: '/assets/app/film-your-jump.webp', w: 720, h: 904, h3: 'Film your jump', p: 'Body tracking follows your takeoff and landing on video, so you see your own technique. Subscription.' },
-  { img: '/assets/app/progress.webp', w: 900, h: 878, h3: 'Track every test', p: 'Each retest goes in one place, with new recommendations as your jump changes.' },
-];
+import { hoop, jumper } from '../lib/figure';
 ---
-<section class="appfeats" aria-label="The How2Jump app">
-  <p class="appfeats-k">Inside the How2Jump app</p>
-  <div class="appfeats-g">
-    {F.map((f) => <figure><img src={f.img} width={f.w} height={f.h} alt="" loading="lazy" decoding="async"><figcaption><b>{f.h3}</b><span>{f.p}</span></figcaption></figure>)}
-  </div>
-  <a class="btn small" href={IOS} target="_blank" rel="noopener" data-store="ios">Get the app</a>
-</section>
+<aside class="th-main gcta" aria-label="The How2Jump app">
+  <div class="th-t"><b>Train for your jump</b><span>A 60-day program, daily workouts and video jump analysis, on iPhone.</span><a class="th-b" href={IOS} target="_blank" rel="noopener" data-store="ios">Get the app</a></div>
+  <svg viewBox="0 0 250 190" aria-hidden="true"><g class="hoop" transform="translate(-30 0)" set:html={hoop(66, 190)} /><g class="fig" transform="translate(112 178)" set:html={jumper(90, 1.42)} /></svg>
+</aside>

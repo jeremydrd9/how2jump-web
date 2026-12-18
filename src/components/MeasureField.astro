@@ -1,18 +1,20 @@
 ---
+import { tx } from '../lib/i18n';
+import type { Lang } from '../lib/lang';
 /* Champ de mesure des outils : saisie pieds/pouces ou cm, curseur en option. Valeurs en pouces. Logique : src/lib/tool.ts. */
-interface Props { name: string; label: string; kind?: 'ft' | 'in'; min: number; max: number; def?: number; slider?: boolean; hint?: string; optional?: boolean; lang?: 'en' | 'fr' }
+interface Props { name: string; label: string; kind?: 'ft' | 'in'; min: number; max: number; def?: number; slider?: boolean; hint?: string; optional?: boolean; lang?: Lang }
 const { name, label, kind = 'ft', min, max, def, slider = false, hint, optional = false, lang = 'en' } = Astro.props;
-const fr = lang === 'fr', FT = fr ? 'pi' : 'ft', IN = fr ? 'po' : 'in';
+const t = tx(lang);
 const id = 't-' + name;
 ---
 <div class="mf" data-m={name} data-kind={kind} data-min={min} data-max={max} data-def={def}>
   <div class="mf-top">
-    <span class="mf-l" id={id + '-l'}>{label}{optional && <small>{fr ? 'facultatif' : 'optional'}</small>}</span>
+    <span class="mf-l" id={id + '-l'}>{label}{optional && <small>{t('optional')}</small>}</span>
     <span class="mf-v" data-show="in">
-      {kind === 'ft' && <label><input data-i="ft" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label={label + (fr ? ', pieds' : ', feet')}><i>{FT}</i></label>}
-      <label><input data-i="in" type="text" inputmode="decimal" maxlength="5" autocomplete="off" aria-label={label + (fr ? ', pouces' : ', inches')}><i>{IN}</i></label>
+      {kind === 'ft' && <label><input data-i="ft" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label={label + ', ' + t('feet')}><i>{t('ft')}</i></label>}
+      <label><input data-i="in" type="text" inputmode="decimal" maxlength="5" autocomplete="off" aria-label={label + ', ' + t('inches')}><i>{t('in')}</i></label>
     </span>
-    <span class="mf-v" data-show="cm" hidden><label><input data-i="cm" type="text" inputmode="decimal" maxlength="5" autocomplete="off" aria-label={label + (fr ? ', centimètres' : ', centimeters')}><i>cm</i></label></span>
+    <span class="mf-v" data-show="cm" hidden><label><input data-i="cm" type="text" inputmode="decimal" maxlength="5" autocomplete="off" aria-label={label + ', ' + t('centimeters')}><i>{t('cm')}</i></label></span>
   </div>
   {slider && <input class="rg" data-i="range" type="range" min={min} max={max} step="any" aria-labelledby={id + '-l'}>}
   <p class="f-err" role="alert"></p>

@@ -1,0 +1,45 @@
+---
+import { nf, tx } from '../../lib/i18n';
+import { toolUrl, type Lang } from '../../lib/lang';
+import Article from '../../layouts/Article.astro';
+import DunkCalc from '../DunkCalc.astro';
+import { CLEAR_IN, GRAB_IN, RIM_IN, needIn, reachIn } from '../../lib/dunk';
+import { SRC } from '../../lib/sources';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = tx(lang), D = new Date('2026-12-18');
+const m = (cm: number) => nf(lang, cm / 100, 2) + ' ' + t('m'), u = t('cm');
+const c = (x: number) => Math.round(x * 2.54);
+const rows = [160, 165, 170, 175, 180, 185, 190, 195, 200].map((h) => { const r = reachIn(h / 2.54); return { h, r: c(r), touch: c(needIn(r)), dunk: c(needIn(r, RIM_IN, CLEAR_IN)) }; });
+const at = (h: number) => rows.find((x) => x.h === h)!;
+const faq = [
+  { q: t('p_dunk_quelle_detente_faut_il_pour'), a: t('p_dunk_tout_depend_de_ton_allonge', { a: c(CLEAR_IN) }) },
+  { q: t('p_dunk_quelle_taille_faut_il_pour'), a: t('p_dunk_il_n_y_a_pas', { a: at(175).dunk, b: at(185).dunk, c: at(195).dunk }) },
+  { q: t('p_dunk_quelle_detente_dois_je_entrer'), a: t('p_dunk_celle_du_test_au_mur') },
+  { q: t('p_dunk_les_15_cm_au_dessus'), a: t('p_dunk_non_c_est_notre_hypothese') },
+  { q: t('p_dunk_ca_marche_avec_un_cercle'), a: t('p_dunk_oui_choisis_la_hauteur_du') },
+];
+---
+<Article kind="tool" path={toolUrl(lang, 'dunk')} title={t('p_dunk_calculateur_de_dunk_quelle_detente')} h1={t('p_dunk_calculateur')} h1Accent={t('p_dunk_de_dunk')}
+  description={t('p_dunk_calculateur_de_dunk_gratuit_entre')}
+  lead={t('p_dunk_regle_ta_taille_et_ta')}
+  published={D} updated={D} sources={[SRC.nba, SRC.ansur, SRC.ferreira]} faq={faq}
+  related={[{ title: t('tool_jump'), url: toolUrl(lang, 'jump') }, { title: t('tool_reach'), url: toolUrl(lang, 'reach') }]}>
+  <DunkCalc slot="top" lang={lang} />
+  <h2 id="calcul">{t('p_dunk_comment_ca_marche')}</h2>
+  <p>{t('p_dunk_un_dunk_c_est_une')}</p>
+  <ul>
+    <li set:html={t('p_dunk_pour_toucher_le_cercle_3')} />
+    <li set:html={t('p_dunk_pour_l_accrocher_compte_cm', { a: c(GRAB_IN) })} />
+    <li set:html={t('p_dunk_pour_dunker_compte_cm_de', { a: c(CLEAR_IN) })} />
+  </ul>
+  <p>{t('p_dunk_les_marges_de_et_cm', { a: c(GRAB_IN), b: c(CLEAR_IN) })}</p>
+  <h2 id="tableau">{t('p_dunk_detente_pour_dunker_selon_la')}</h2>
+  <p>{t('p_dunk_avec_une_allonge_moyenne_d')}</p>
+  <div class="tbl"><table>
+    <thead><tr><th>{t('p_dunk_taille')}</th><th>{t('p_dunk_allonge_estimee')}</th><th>{t('p_dunk_toucher_le_cercle')}</th><th>{t('p_dunk_dunker')}</th></tr></thead>
+    <tbody>{rows.map((x) => <tr><td>{m(x.h)}</td><td>{x.r} {u}</td><td>{x.touch} {u}</td><td><strong>{x.dunk} {u}</strong></td></tr>)}</tbody>
+  </table></div>
+  <h2 id="allonge">{t('p_dunk_d_ou_vient_l_allonge')}</h2>
+  <p>{t('p_dunk_si_tu_ne_la_renseignes')}</p>
+</Article>

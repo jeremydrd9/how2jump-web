@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import AppCard from '../components/AppCard.astro';
+import Art from '../components/Art.astro';
 import { IOS, ORG, RATING, SITE } from '../consts';
 import { heightLabel, heightUrl, reachUrl, spanUrl } from '../lib/dunk';
 import { TOPICS, TOPIC_ORDER, TOOLS } from '../lib/topics';
@@ -82,12 +83,9 @@ const APPLE = 'M16.37 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.
 
   <section class="wide">
     <p class="kicker center">Guides</p>
-    <h2 class="center">Technique, physical, mental</h2>
-    <p class="center sub">The three parts of a higher jump, written from published studies. Sources on every page.</p>
-    <div class="poles">{poles.map((p) => <a class="pole-card reveal" href={`/guides/#${p.t}`}>
-      <img src={p.image} alt={p.alt} width="1000" height="1000" loading="lazy" decoding="async">
-      <span><b>{p.name}</b><small>{p.list.length} {p.list.length > 1 ? 'guides' : 'guide'} · {p.blurb}</small></span>
-    </a>)}</div>
+    <h2 class="center">Learn to jump higher</h2>
+    <p class="center sub">Written from published studies. Sources on every page.</p>
+    <div class="th-g gp-home">{poles.map((p) => <a class="th-c" href={`/guides/#${p.t}`}><Art k={p.t} /><span><b>{p.name}</b><small>{p.blurb}</small></span></a>)}</div>
     <p class="center"><a class="btn ghost" href="/guides/">All guides</a></p>
   </section>
 

@@ -8,5 +8,4 @@ export const ORG = { '@type': 'Organization', '@id': SITE + '/#organization', na
 export const RATING = { value: 4.7, count: 154, checked: '2026-12-14' };
 /* App Store France, lu le 18 déc 2026 : 4,84 sur 19 notes. */
 export const RATING_FR = { value: 4.8, count: 19, checked: '2026-12-18' };
-export const IOS_FR = 'https://apps.apple.com/fr/app/id6755148059';
 export const REVIEWS_URL = IOS + '?see-all=reviews';

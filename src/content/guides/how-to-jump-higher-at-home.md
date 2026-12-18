@@ -10,7 +10,7 @@ summary:
   - "In 31 young basketball players, about 49 jumps per session improved vertical jump as much as about 99 jumps per session."
   - "In 24 college volleyball players, a structured plyometric program beat the Air Alert home program after 8 weeks, in groups of only 6."
   - "On a 28 inch vertical, the average gain of 7.5% from the 2007 review is about 2.1 inches, by our own calculation."
-topic: physical
+topic: training
 published: 2026-12-17
 updated: 2026-12-17
 sources:

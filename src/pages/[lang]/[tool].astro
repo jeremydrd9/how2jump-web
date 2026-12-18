@@ -1,0 +1,11 @@
+---
+/* Les 4 outils traduits. Adresses : SLUGS dans src/lib/lang.ts. Textes : src/i18n/<langue>.json. */
+import Dunk from '../../components/l10n/Dunk.astro';
+import Jump from '../../components/l10n/Jump.astro';
+import Reach from '../../components/l10n/Reach.astro';
+import Span from '../../components/l10n/Span.astro';
+import { OTHER_LANGS, SLUGS, TOOL_KEYS, type Lang, type ToolKey } from '../../lib/lang';
+export const getStaticPaths = () => OTHER_LANGS.flatMap((lang) => TOOL_KEYS.map((key) => ({ params: { lang, tool: SLUGS[lang as Exclude<Lang, 'en'>][key] }, props: { key } })));
+const lang = Astro.params.lang as Lang, Page = { dunk: Dunk, jump: Jump, reach: Reach, span: Span }[Astro.props.key as ToolKey];
+---
+<Page lang={lang} />

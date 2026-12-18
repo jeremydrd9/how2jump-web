@@ -1,28 +1,28 @@
 ---
-import { IOS, IOS_FR } from '../consts';
-import { langOf } from '../lib/lang';
+import { storeUrl, tx } from '../lib/i18n';
+import { APP_LANGS, langOf } from '../lib/lang';
 /* Encart de l'app : icône, promesse, ce que fait l'app (fonctions réelles de la fiche App Store), bouton App Store. */
 interface Props { title?: string; text?: string; id?: string; shot?: { src: string; w: number; h: number; alt: string } }
-const t = (en: string, fr: string) => (langOf(Astro.url.pathname) === 'fr' ? fr : en);
-const { title = t('A personalized program made for you', 'Un programme fait pour toi'), text = t('A 60-day plan tailored to your body, your level, and your jump profile.', 'Un plan de 60 jours adapté à ton corps, ton niveau et ton profil de saut.'), id, shot = { src: '/assets/program.webp', w: 574, h: 830, alt: t('Your program screen in the How2Jump app', 'Écran du programme dans l\'app How2Jump') } } = Astro.props;
-const BULLETS = [t('Daily workouts that make you jump higher', 'Des séances quotidiennes pour gagner en détente'), t('Real-time jump analysis with AI body tracking', 'L\'analyse de ton saut avec suivi du corps par IA'), t('Your personal AI coach, 24/7', 'Ton coach IA, 24 h/24')];
+const lang = langOf(Astro.url.pathname), t = tx(lang);
+const { title = t('a_personalized_program_made_for_you'), text = t('a_60_day_plan_tailored_to_your'), id, shot = { src: '/assets/program.webp', w: 574, h: 830, alt: t('your_program_screen_in_the_how2jump_app') } } = Astro.props;
+const BULLETS = [t('daily_workouts_that_make_you_jump_higher'), t('real_time_jump_analysis_with_ai_body'), t('your_personal_ai_coach_24_7')];
 ---
 <aside class="appcard" id={id}>
   <div class="appcard-body">
   <div class="appcard-top">
     <img src="/assets/favicon-192.png" width="56" height="56" alt="" loading="lazy" decoding="async">
-    <span class="tag">{t('#1 vertical jump improvement app', 'L\'appli n°1 pour ta détente verticale')}</span>
+    <span class="tag">{t('1_vertical_jump_improvement_app')}</span>
   </div>
   <p class="appcard-h">{title}</p>
   <p class="appcard-p">{text}</p>
   <ul>
     {BULLETS.map((b) => <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{b}</li>)}
   </ul>
-  <a class="btn" href={t(IOS, IOS_FR)} target="_blank" rel="noopener" data-store="ios">
+  <a class="btn" href={storeUrl(lang)} target="_blank" rel="noopener" data-store="ios">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.8-3.5.8s-1.9-.8-3-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.1 5.8c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>
-    {t('Download on the App Store', 'Télécharger sur l\'App Store')}
+    {t('download_on_the_app_store')}
   </a>
-  <p class="appcard-note">{t('Free to download. The personalized plan and jump analysis require a subscription.', 'Téléchargement gratuit. Le plan personnalisé et l\'analyse de saut demandent un abonnement.')}</p>
+  <p class="appcard-note">{t('free_to_download_the_personalized_plan_and')}{!APP_LANGS.includes(lang) && <> {t('the_app_is_available_in_english_and')}</>}</p>
   </div>
   <img class="appcard-shot" src={shot.src} width={shot.w} height={shot.h} alt={shot.alt} loading="lazy" decoding="async">
 </aside>

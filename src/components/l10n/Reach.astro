@@ -1,0 +1,34 @@
+---
+import { nf, tx } from '../../lib/i18n';
+import { toolUrl, type Lang } from '../../lib/lang';
+import Article from '../../layouts/Article.astro';
+import BodyCalc from '../BodyCalc.astro';
+import { needIn, reachIn } from '../../lib/dunk';
+import { SRC } from '../../lib/sources';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = tx(lang), D = new Date('2026-12-18');
+const m = (cm: number) => nf(lang, cm / 100, 2) + ' ' + t('m'), u = t('cm');
+const c = (x: number) => Math.round(x * 2.54);
+const rows = [155, 160, 165, 170, 175, 180, 185, 190, 195, 200].map((h) => ({ h, m: reachIn(h / 2.54), f: reachIn(h / 2.54, 'female') }));
+const faq = [
+  { q: t('p_reach_comment_mesurer_son_allonge_debout'), a: t('p_reach_pieds_a_plat_contre_un') },
+  { q: t('p_reach_quelle_est_l_allonge_moyenne'), a: t('p_reach_environ_1_29_fois_la', { a: c(reachIn(180 / 2.54)) }) },
+  { q: t('p_reach_pourquoi_l_envergure_change_le'), a: t('p_reach_deux_personnes_de_meme_taille') },
+];
+---
+<Article kind="tool" path={toolUrl(lang, 'reach')} title={t('p_reach_allonge_debout_calculateur_et_tableau')} h1={t('p_reach_allonge')} h1Accent={t('p_reach_debout')}
+  description={t('p_reach_estime_ton_allonge_debout_bras')}
+  lead={t('p_reach_la_hauteur_que_tu_atteins')}
+  published={D} updated={D} sources={[SRC.ansur, SRC.ferreira]} faq={faq}
+  related={[{ title: t('tool_dunk'), url: toolUrl(lang, 'dunk') }, { title: t('tool_span'), url: toolUrl(lang, 'span') }]}>
+  <BodyCalc slot="top" mode="reach" lang={lang} />
+  <h2 id="tableau">{t('p_reach_allonge_moyenne_selon_la_taille')}</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>{t('p_reach_taille')}</th><th>{t('p_reach_hommes')}</th><th>{t('p_reach_femmes')}</th><th>{t('p_reach_detente_pour_toucher_le_cercle')}</th></tr></thead>
+    <tbody>{rows.map((x) => <tr><td>{m(x.h)}</td><td><strong>{c(x.m)} {u}</strong></td><td>{c(x.f)} {u}</td><td>{c(needIn(x.m))} {u}</td></tr>)}</tbody>
+  </table></div>
+  <p>{t('p_reach_la_derniere_colonne_utilise_l')}</p>
+  <h2 id="methode">{t('p_reach_d_ou_viennent_ces_chiffres')}</h2>
+  <p>{t('p_reach_nous_utilisons_ansur_ii_une')}</p>
+</Article>

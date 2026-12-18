@@ -1,0 +1,6 @@
+---
+import Home from '../../components/l10n/Home.astro';
+import { OTHER_LANGS, type Lang } from '../../lib/lang';
+export const getStaticPaths = () => OTHER_LANGS.map((lang) => ({ params: { lang } }));
+---
+<Home lang={Astro.params.lang as Lang} />

@@ -1,12 +1,12 @@
 ---
 /* Encart de l'app dans la colonne de droite : promesse, QR code vers l'App Store (ordinateur), bouton (mobile), note réelle. */
 import QRCode from 'qrcode';
-import { IOS, IOS_FR, RATING, RATING_FR } from '../consts';
+import { rating, storeUrl, tx } from '../lib/i18n';
 import { langOf } from '../lib/lang';
 interface Props { title?: string; text?: string }
-const t = (en: string, fr: string) => (langOf(Astro.url.pathname) === 'fr' ? fr : en);
-const store = t(IOS, IOS_FR), rate = t(`${RATING.value} · ${RATING.count} ratings`, `${String(RATING_FR.value).replace('.', ',')} · ${RATING_FR.count} notes`);
-const { title = t('Train for your dunk', 'Entraîne-toi pour ton dunk'), text = t('Your height, your reach, your jump: How2Jump turns them into a 60-day plan.', 'Ta taille, ton allonge, ta détente : How2Jump en fait un plan de 60 jours.') } = Astro.props;
+const lang = langOf(Astro.url.pathname), t = tx(lang), store = storeUrl(lang), { v, n } = rating(lang);
+const rate = t('v_n_ratings', { v, n });
+const { title = t('train_for_your_dunk'), text = t('your_height_your_reach_your_jump_how2jump') } = Astro.props;
 const qr = await QRCode.toString(store, { type: 'svg', margin: 0, color: { dark: '#0C0C0C', light: '#FFFFFF' } });
 ---
 <div class="promo">
@@ -17,8 +17,8 @@ const qr = await QRCode.toString(store, { type: 'svg', margin: 0, color: { dark:
   <p class="promo-h">{title}</p>
   <p class="promo-p">{text}</p>
   <div class="promo-get">
-    <div class="qr" set:html={qr} aria-label={t('QR code to download How2Jump on the App Store', 'QR code pour télécharger How2Jump sur l\'App Store')} role="img"></div>
-    <p class="qr-txt">{t('Scan with your iPhone camera to get the app', 'Scanne avec ton iPhone pour télécharger l\'app')}</p>
+    <div class="qr" set:html={qr} aria-label={t('qr_code_to_download_how2jump_on_the')} role="img"></div>
+    <p class="qr-txt">{t('scan_with_your_iphone_camera_to_get')}</p>
   </div>
-  <a class="btn promo-btn" href={store} target="_blank" rel="noopener" data-store="ios">{t('Download on the App Store', 'Télécharger sur l\'App Store')}</a>
+  <a class="btn promo-btn" href={store} target="_blank" rel="noopener" data-store="ios">{t('download_on_the_app_store')}</a>
 </div>

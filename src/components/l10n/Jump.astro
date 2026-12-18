@@ -1,0 +1,51 @@
+---
+import { nf, tx } from '../../lib/i18n';
+import { toolUrl, type Lang } from '../../lib/lang';
+import Article from '../../layouts/Article.astro';
+import JumpCalc from '../JumpCalc.astro';
+import { PCT, TEENS, flightToM, frameErrM } from '../../lib/jump';
+import { SRC } from '../../lib/sources';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = tx(lang), D = new Date('2026-12-18');
+const u = t('cm');
+const n = (x: number) => nf(lang, x);
+const times = [0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8];
+const NAMES: Record<string, string> = { b13: t('boys_13_to_14'), b15: t('boys_15_to_16'), g13: t('girls_13_to_14'), g15: t('girls_15_to_16') };
+const sources = [
+  { publisher: 'Bosco C, Luhtanen P, Komi PV, European Journal of Applied Physiology (1983)', title: 'A simple method for measurement of mechanical power in jumping', url: 'https://pubmed.ncbi.nlm.nih.gov/6681758/' },
+  SRC.ferreira,
+  { publisher: 'Calero-Morales S et al., PeerJ (2024)', title: 'Pedagogical control scales of vertical jumping performance in untrained adolescents (13-16 years)', url: 'https://pubmed.ncbi.nlm.nih.gov/38903885/' },
+  { publisher: 'Cui Y et al., Frontiers in Psychology (2019)', title: 'Key Anthropometric and Physical Determinants for Different Playing Positions During NBA Draft Combine Test', url: 'https://pubmed.ncbi.nlm.nih.gov/31708831/' },
+];
+const faq = [
+  { q: t('p_jump_comment_calculer_sa_detente_verticale'), a: t('p_jump_prends_le_point_le_plus') },
+  { q: t('p_jump_comment_calculer_sa_detente_avec'), a: t('p_jump_compte_les_images_passees_en') },
+  { q: t('p_jump_pourquoi_le_test_au_mur'), a: t('p_jump_il_compte_aussi_la_facon') },
+  { q: t('p_jump_quelle_est_une_bonne_detente'), a: t('p_jump_dans_une_enquete_sur_3') },
+];
+---
+<Article kind="tool" path={toolUrl(lang, 'jump')} title={t('p_jump_calculateur_de_detente_verticale_mur')} h1={t('p_jump_calculateur')} h1Accent={t('p_jump_de_detente')}
+  description={t('p_jump_calcule_ta_detente_verticale_avec')}
+  lead={t('p_jump_deux_facons_d_avoir_ton')}
+  basis={t('p_jump_compare_a_des_etudes_publiees')} published={D} updated={D} sources={sources} faq={faq}
+  related={[{ title: t('tool_dunk'), url: toolUrl(lang, 'dunk') }, { title: t('tool_reach'), url: toolUrl(lang, 'reach') }]}>
+  <JumpCalc slot="top" lang={lang} />
+  <h2 id="mur">{t('p_jump_le_test_au_mur')}</h2>
+  <p>{t('p_jump_mets_toi_a_cote_d')}</p>
+  <p>{t('p_jump_garde_la_meme_main_les')}</p>
+  <h2 id="video">{t('p_jump_le_temps_en_l_air')}</h2>
+  <p set:html={t('p_jump_plus_tu_restes_en_l')} />
+  <div class="tbl"><table>
+    <thead><tr><th>{t('p_jump_temps_en_l_air')}</th><th>{t('p_jump_images_a_240_par_seconde')}</th><th>{t('p_jump_detente')}</th></tr></thead>
+    <tbody>{times.map((x) => <tr><td>{nf(lang, x, 2)} s</td><td>{Math.round(x * 240)}</td><td><strong>{n(flightToM(x) * 100)} {u}</strong></td></tr>)}</tbody>
+  </table></div>
+  <p>{t('p_jump_atterris_les_jambes_presque_tendues', { a: n(frameErrM(0.6, 240) * 100), b: n(frameErrM(0.6, 30) * 100) })}</p>
+  <h2 id="comparer">{t('p_jump_a_quoi_tu_es_compare')}</h2>
+  <p>{t('p_jump_les_reperes_ados_viennent_d')}</p>
+  <div class="tbl"><table>
+    <thead><tr><th>{t('p_jump_groupe')}</th>{PCT.map((x) => <th>{t('xth', { x })}</th>)}</tr></thead>
+    <tbody>{Object.entries(TEENS).map(([k, g]) => <tr><td>{NAMES[k]}</td>{g.cm.map((x) => <td>{n(x)} {u}</td>)}</tr>)}</tbody>
+  </table></div>
+  <p>{t('p_jump_les_chiffres_nba_sont_les')}</p>
+</Article>

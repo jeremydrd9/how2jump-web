@@ -10,7 +10,7 @@ summary:
   - "In 43 Division I baseball players, an external cue gave a countermovement jump of 48.0 cm against 46.4 cm with an internal cue, a gap of 1.6 cm (0.6 inch)."
   - "Several studies found no difference at all, including 35 students jumping to a Vertec and a 38-person replication that could not reproduce an earlier positive result."
   - "Only one training study we found ran for weeks: in 36 men over 9 weeks of plyometrics, the external focus group improved its standing long jump and countermovement jump more."
-topic: mental
+topic: technique
 published: 2026-12-14
 updated: 2026-12-14
 sources:

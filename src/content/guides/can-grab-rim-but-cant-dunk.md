@@ -10,7 +10,7 @@ summary:
   - "A model of the vertical jump found that run-up speed and reactive strength matter most in a one-leg jump from a run-up, and leg power in a standing two-leg jump."
   - "A 2025 review of force-velocity profile training found jump gains comparable to standard training, so the evidence for profile-based programs is mixed."
   - "We found no study that measures how much of the gap between grabbing the rim and dunking is jump, approach or ball control."
-topic: technique
+topic: dunk
 published: 2026-12-14
 updated: 2026-12-14
 sources:

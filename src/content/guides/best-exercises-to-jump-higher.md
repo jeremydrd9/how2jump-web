@@ -10,7 +10,7 @@ summary:
   - "In a 10 week trial with 75 adults, deep front and back squats improved jump height while quarter squats did not."
   - "A 2025 review of 4 trials found that training matched to a person's force-velocity profile gave jump gains comparable to standard training."
   - "We found no controlled trial that isolates box jumps, and the trials on calf raises are small or have no control group."
-topic: physical
+topic: training
 published: 2026-12-14
 updated: 2026-12-14
 sources:

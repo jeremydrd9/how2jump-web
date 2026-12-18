@@ -1,13 +1,18 @@
 ---
 /* Réponse de l'outil : le chiffre en grand, la phrase, le choix d'unité. */
+import { dict, tx } from '../lib/i18n';
 import type { Lang } from '../lib/lang';
 interface Props { id: string; lang?: Lang }
 const { id, lang = 'en' } = Astro.props;
+const t = tx(lang);
+/* Textes utilisés par les scripts des outils (src/lib/tool.ts) : tout sauf les pages. */
+const json = JSON.stringify(Object.fromEntries(Object.entries(dict(lang)).filter(([k]) => !k.startsWith('p_')))).replace(/</g, '\\u003c');
 ---
+<script type="application/json" id="i18n" is:inline set:html={json} />
 <div class="ans">
   <div class="ans-t" aria-live="polite"><p class="verdict"><b id={id + '-big'}></b><span id={id + '-verdict'}></span></p><p class="res-sub" id={id + '-sub'}></p></div>
-  <div class="units" role="group" aria-label={lang === 'fr' ? 'Unités' : 'Units'}>
-    <button type="button" data-unit="in" aria-pressed="true">{lang === 'fr' ? 'pi' : 'ft'}</button>
-    <button type="button" data-unit="cm" aria-pressed="false">cm</button>
+  <div class="units" role="group" aria-label={t('units')}>
+    <button type="button" data-unit="in" aria-pressed="true">{t('ft')}</button>
+    <button type="button" data-unit="cm" aria-pressed="false">{t('cm')}</button>
   </div>
 </div>
