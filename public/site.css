@@ -534,3 +534,7 @@ details.is-open summary:after{transform:rotate(45deg)}
 .seg small:empty{display:none}
 @media(max-width:860px){.ans{min-height:188px}}
 @media(max-height:720px) and (max-width:860px){.tool .scene{height:210px}}
+.sports{margin-top:36px;margin-bottom:20px}.sports h2{margin-bottom:20px}
+@media(min-width:861px){.th-3{grid-template-columns:repeat(3,minmax(0,1fr))}.th-3 .th-c{align-items:flex-start}}
+div.th-c:hover{background:var(--card)}
+.hero h1 .grad{display:inline-block}

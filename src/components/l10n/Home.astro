@@ -3,6 +3,7 @@ import { rating, storeUrl, tx } from '../../lib/i18n';
 import { APP_LANGS, homeUrl, toolUrl, type Lang } from '../../lib/lang';
 import Base from '../../layouts/Base.astro';
 import AppCard from '../AppCard.astro';
+import Art from '../Art.astro';
 import ToolsHub from '../ToolsHub.astro';
 import { ORG } from '../../consts';
 interface Props { lang: Lang }
@@ -31,6 +32,11 @@ const jsonLd = [{ '@context': 'https://schema.org', ...ORG }, { '@context': 'htt
     </div>
     <img class="hero-img" src="/assets/hero.webp" width="900" height="880" alt={t('p_home_l_app_how2jump_seance_du')} fetchpriority="high">
   </div></section>
+  <section class="wide sports">
+    <h2 class="center">{t('p_home_sports_h')}</h2>
+    <div class="th-g th-3"><div class="th-c"><Art k="dunk" /><span><b>{t('p_home_sport_basket')}</b><small>{t('p_home_sport_basket_d')}</small></span></div><div class="th-c"><Art k="volley" /><span><b>{t('p_home_sport_volley')}</b><small>{t('p_home_sport_volley_d')}</small></span></div><div class="th-c"><Art k="jump" /><span><b>{t('p_home_sport_other')}</b><small>{t('p_home_sport_other_d')}</small></span></div></div>
+  </section>
+
   <section class="wide">
     <h2 class="center">{t('p_home_mesure_toi')}</h2>
     <p class="center sub">{t('p_home_quatre_outils_gratuits_calcules_sur')}</p>

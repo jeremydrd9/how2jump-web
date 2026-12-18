@@ -179,7 +179,7 @@
  "p_home_how2jump_l_app_pour_sauter": "How2Jump: la app para saltar más alto y hacer mates",
  "p_home_augmente_ta_detente_verticale_avec": "Mejora tu salto vertical con un plan de 60 días y el análisis de tu salto. Calculadoras gratis: mates, salto vertical, alcance de pie y envergadura.",
  "p_home_n1_pour_ta_detente_verticale": "<span>N.º 1</span> para tu salto vertical",
- "p_home_saute_plus_haut": "Salta <span class=\"grad\">más alto</span>",
+ "p_home_saute_plus_haut": "Salta más alto, <span class=\"grad\">en tu deporte</span>",
  "p_home_un_programme_de_60_jours": "Un programa de 60 días hecho para ti, el análisis de tu salto en video y un entrenador con IA, 24/7.",
  "p_home_est_ce_que_je_peux": "¿Puedo hacer un mate?",
  "p_home_sur_l_app_store_notes": "<span class=\"stars\" aria-hidden=\"true\">★★★★★</span> <b>{v}</b> en el App Store de EE. UU. · {n} valoraciones",
@@ -283,5 +283,12 @@
  "tool_reach": "Calculadora de alcance de pie",
  "tool_reach_d": "Estima tu alcance con tu altura y tu envergadura.",
  "tool_span": "Envergadura y ape index",
- "tool_span_d": "Compara tus brazos con los de la gente de tu altura."
+ "tool_span_d": "Compara tus brazos con los de la gente de tu altura.",
+ "p_home_sports_h": "Hecho para tu deporte",
+ "p_home_sport_basket": "Baloncesto",
+ "p_home_sport_basket_d": "Un plan de 60 días hacia tu mate.",
+ "p_home_sport_volley": "Voleibol",
+ "p_home_sport_volley_d": "Remate, bloqueo y saque en salto, en pista o en arena.",
+ "p_home_sport_other": "Otros deportes",
+ "p_home_sport_other_d": "Balonmano, fútbol, atletismo: un plan para tu salto vertical y tu explosividad."
 }

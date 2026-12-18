@@ -179,7 +179,7 @@
  "p_home_how2jump_l_app_pour_sauter": "How2Jump: appen for å øke spensten og dunke",
  "p_home_augmente_ta_detente_verticale_avec": "Øk spensten med en 60-dagers plan og analyse av hoppet ditt. Gratis kalkulatorer: dunk, spenst, rekkehøyde og vingespenn.",
  "p_home_n1_pour_ta_detente_verticale": "<span>Nr. 1</span> for bedre spenst",
- "p_home_saute_plus_haut": "Hopp <span class=\"grad\">høyere</span>",
+ "p_home_saute_plus_haut": "Hopp høyere, <span class=\"grad\">i din idrett</span>",
  "p_home_un_programme_de_60_jours": "Et 60-dagers program laget for deg, analyse av hoppet ditt på video og en AI-coach døgnet rundt.",
  "p_home_est_ce_que_je_peux": "Kan jeg dunke?",
  "p_home_sur_l_app_store_notes": "<span class=\"stars\" aria-hidden=\"true\">★★★★★</span> <b>{v}</b> i App Store · {n} vurderinger (USA)",
@@ -283,5 +283,12 @@
  "tool_reach": "Stående rekkehøyde",
  "tool_reach_d": "Anslå rekkehøyden din ut fra høyde og vingespenn.",
  "tool_span": "Vingespenn og ape index",
- "tool_span_d": "Sammenlign armene dine med andre på din høyde."
+ "tool_span_d": "Sammenlign armene dine med andre på din høyde.",
+ "p_home_sports_h": "Laget for din idrett",
+ "p_home_sport_basket": "Basketball",
+ "p_home_sport_basket_d": "En 60-dagers plan på vei mot dunken din.",
+ "p_home_sport_volley": "Volleyball",
+ "p_home_sport_volley_d": "Angrep, blokk og hoppserve, inne eller på sand.",
+ "p_home_sport_other": "Andre idretter",
+ "p_home_sport_other_d": "Håndball, fotball, friidrett: en plan for spensten og eksplosiviteten din."
 }

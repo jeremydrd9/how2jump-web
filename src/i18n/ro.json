@@ -179,7 +179,7 @@
  "p_home_how2jump_l_app_pour_sauter": "How2Jump: aplicația ca să sari mai sus și să dai slam dunk",
  "p_home_augmente_ta_detente_verticale_avec": "Crește-ți detenta cu un plan de 60 de zile și analiza săriturii. Calculatoare gratuite: slam dunk, detentă, alonjă verticală și anvergură.",
  "p_home_n1_pour_ta_detente_verticale": "<span>Nr. 1</span> pentru detenta ta",
- "p_home_saute_plus_haut": "Sari <span class=\"grad\">mai sus</span>",
+ "p_home_saute_plus_haut": "Sari mai sus, <span class=\"grad\">în sportul tău</span>",
  "p_home_un_programme_de_60_jours": "Un program de 60 de zile făcut pentru tine, analiza săriturii pe video și un antrenor AI, 24/7.",
  "p_home_est_ce_que_je_peux": "Pot să dau slam dunk?",
  "p_home_sur_l_app_store_notes": "<span class=\"stars\" aria-hidden=\"true\">★★★★★</span> <b>{v}</b> în App Store (SUA) · evaluări: {n}",
@@ -283,5 +283,12 @@
  "tool_reach": "Calculator de alonjă verticală",
  "tool_reach_d": "Estimează-ți alonja din înălțime și anvergura brațelor.",
  "tool_span": "Anvergura brațelor și ape index",
- "tool_span_d": "Compară-ți brațele cu cele ale oamenilor de înălțimea ta."
+ "tool_span_d": "Compară-ți brațele cu cele ale oamenilor de înălțimea ta.",
+ "p_home_sports_h": "Făcut pentru sportul tău",
+ "p_home_sport_basket": "Baschet",
+ "p_home_sport_basket_d": "Un plan de 60 de zile spre slam dunk.",
+ "p_home_sport_volley": "Volei",
+ "p_home_sport_volley_d": "Atac, blocaj și serviciu din săritură, în sală sau pe nisip.",
+ "p_home_sport_other": "Alte sporturi",
+ "p_home_sport_other_d": "Handbal, fotbal, atletism: un plan pentru detenta și explozia ta."
 }

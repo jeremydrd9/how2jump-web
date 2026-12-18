@@ -179,7 +179,7 @@
  "p_home_how2jump_l_app_pour_sauter": "How2Jump: die App, um höher zu springen und zu dunken",
  "p_home_augmente_ta_detente_verticale_avec": "Steigere deine Sprungkraft mit 60-Tage-Plan und Sprunganalyse. Kostenlose Rechner: Dunk, Sprungkraft, Reichhöhe und Armspannweite.",
  "p_home_n1_pour_ta_detente_verticale": "<span>Nr. 1</span> für deine Sprungkraft",
- "p_home_saute_plus_haut": "Spring <span class=\"grad\">höher</span>",
+ "p_home_saute_plus_haut": "Spring höher, <span class=\"grad\">in deinem Sport</span>",
  "p_home_un_programme_de_60_jours": "Ein 60-Tage-Programm nur für dich, Sprunganalyse per Video und ein KI-Coach, 24/7.",
  "p_home_est_ce_que_je_peux": "Kann ich dunken?",
  "p_home_sur_l_app_store_notes": "<span class=\"stars\" aria-hidden=\"true\">★★★★★</span> <b>{v}</b> im App Store · {n} Bewertungen (USA)",
@@ -283,5 +283,12 @@
  "tool_reach": "Reichhöhen-Rechner",
  "tool_reach_d": "Schätze deine Reichhöhe aus Größe und Armspannweite.",
  "tool_span": "Armspannweite und Ape Index",
- "tool_span_d": "Vergleich deine Arme mit denen von Leuten deiner Größe."
+ "tool_span_d": "Vergleich deine Arme mit denen von Leuten deiner Größe.",
+ "p_home_sports_h": "Gemacht für deinen Sport",
+ "p_home_sport_basket": "Basketball",
+ "p_home_sport_basket_d": "Ein 60-Tage-Plan auf dem Weg zu deinem Dunk.",
+ "p_home_sport_volley": "Volleyball",
+ "p_home_sport_volley_d": "Angriff, Block und Sprungaufschlag, in der Halle oder im Sand.",
+ "p_home_sport_other": "Andere Sportarten",
+ "p_home_sport_other_d": "Handball, Fußball, Leichtathletik: ein Plan für deine Sprungkraft und Explosivität."
 }

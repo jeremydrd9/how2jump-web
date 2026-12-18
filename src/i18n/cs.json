@@ -179,7 +179,7 @@
  "p_home_how2jump_l_app_pour_sauter": "How2Jump: aplikace, se kterou skočíš výš a zasmečuješ",
  "p_home_augmente_ta_detente_verticale_avec": "Zvyš svůj výskok s plánem na 60 dní a analýzou skoku. Kalkulačky zdarma: smeč, výskok, dosah ve stoje a rozpětí paží.",
  "p_home_n1_pour_ta_detente_verticale": "<span>Č. 1</span> na vyšší výskok",
- "p_home_saute_plus_haut": "Skákej <span class=\"grad\">výš</span>",
+ "p_home_saute_plus_haut": "Skákej výš <span class=\"grad\">ve svém sportu</span>",
  "p_home_un_programme_de_60_jours": "Program na 60 dní přímo pro tebe, analýza skoku na videu a AI trenér, 24/7.",
  "p_home_est_ce_que_je_peux": "Dokážu zasmečovat?",
  "p_home_sur_l_app_store_notes": "<span class=\"stars\" aria-hidden=\"true\">★★★★★</span> <b>{v}</b> v App Storu (USA) · hodnocení: {n}",
@@ -283,5 +283,12 @@
  "tool_reach": "Kalkulačka dosahu ve stoje",
  "tool_reach_d": "Odhadni svůj dosah podle výšky a rozpětí paží.",
  "tool_span": "Rozpětí paží a ape index",
- "tool_span_d": "Porovnej svoje paže s lidmi tvojí výšky."
+ "tool_span_d": "Porovnej svoje paže s lidmi tvojí výšky.",
+ "p_home_sports_h": "Pro tvůj sport",
+ "p_home_sport_basket": "Basketbal",
+ "p_home_sport_basket_d": "Plán na 60 dní na cestě ke smeči.",
+ "p_home_sport_volley": "Volejbal",
+ "p_home_sport_volley_d": "Útok, blok a smečované podání, v hale i na písku.",
+ "p_home_sport_other": "Další sporty",
+ "p_home_sport_other_d": "Házená, fotbal, atletika: plán pro tvůj výskok a výbušnost."
 }

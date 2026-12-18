@@ -179,7 +179,7 @@
  "p_home_how2jump_l_app_pour_sauter": "How2Jump: aplikacja, by skakać wyżej i robić wsady",
  "p_home_augmente_ta_detente_verticale_avec": "Zwiększ wyskok dzięki 60-dniowemu planowi i analizie skoku. Darmowe kalkulatory: wsad, wyskok, zasięg stojąc i rozpiętość ramion.",
  "p_home_n1_pour_ta_detente_verticale": "<span>Nr 1</span> na wyższy wyskok",
- "p_home_saute_plus_haut": "Skacz <span class=\"grad\">wyżej</span>",
+ "p_home_saute_plus_haut": "Skacz wyżej, <span class=\"grad\">w swoim sporcie</span>",
  "p_home_un_programme_de_60_jours": "60-dniowy program ułożony pod ciebie, analiza skoku na wideo i trener AI dostępny 24/7.",
  "p_home_est_ce_que_je_peux": "Czy dam radę zrobić wsad?",
  "p_home_sur_l_app_store_notes": "<span class=\"stars\" aria-hidden=\"true\">★★★★★</span> <b>{v}</b> w App Store (USA) · ocen: {n}",
@@ -283,5 +283,12 @@
  "tool_reach": "Kalkulator zasięgu stojąc",
  "tool_reach_d": "Oszacuj zasięg na podstawie wzrostu i rozpiętości ramion.",
  "tool_span": "Rozpiętość ramion i ape index",
- "tool_span_d": "Porównaj swoje ręce z osobami twojego wzrostu."
+ "tool_span_d": "Porównaj swoje ręce z osobami twojego wzrostu.",
+ "p_home_sports_h": "Stworzone dla twojego sportu",
+ "p_home_sport_basket": "Koszykówka",
+ "p_home_sport_basket_d": "60-dniowy plan w drodze do wsadu.",
+ "p_home_sport_volley": "Siatkówka",
+ "p_home_sport_volley_d": "Atak, blok i zagrywka z wyskoku, w hali lub na piasku.",
+ "p_home_sport_other": "Inne sporty",
+ "p_home_sport_other_d": "Piłka ręczna, piłka nożna, lekkoatletyka: plan na wyskok i dynamikę."
 }

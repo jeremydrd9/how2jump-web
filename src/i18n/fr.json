@@ -179,7 +179,7 @@
  "p_home_how2jump_l_app_pour_sauter": "How2Jump : l'app pour sauter plus haut et dunker",
  "p_home_augmente_ta_detente_verticale_avec": "Augmente ta détente verticale avec un plan de 60 jours et l'analyse de ton saut. Calculateurs gratuits : dunk, détente, allonge debout et envergure.",
  "p_home_n1_pour_ta_detente_verticale": "<span>n°1</span> pour ta détente verticale",
- "p_home_saute_plus_haut": "Saute <span class=\"grad\">plus haut</span>",
+ "p_home_saute_plus_haut": "Saute plus haut, <span class=\"grad\">dans ton sport</span>",
  "p_home_un_programme_de_60_jours": "Un programme de 60 jours fait pour toi, l'analyse de ton saut en vidéo et un coach IA, 24 h/24.",
  "p_home_est_ce_que_je_peux": "Est-ce que je peux dunker ?",
  "p_home_sur_l_app_store_notes": "<span class=\"stars\" aria-hidden=\"true\">★★★★★</span> <b>{v}</b> sur l'App Store · {n} notes",
@@ -283,5 +283,12 @@
  "tool_reach": "Allonge debout",
  "tool_reach_d": "Estime ton allonge avec ta taille et ton envergure.",
  "tool_span": "Envergure et ape index",
- "tool_span_d": "Compare tes bras à ceux des gens de ta taille."
+ "tool_span_d": "Compare tes bras à ceux des gens de ta taille.",
+ "p_home_sports_h": "Fait pour ton sport",
+ "p_home_sport_basket": "Basket",
+ "p_home_sport_basket_d": "Un plan de 60 jours vers ton dunk.",
+ "p_home_sport_volley": "Volley",
+ "p_home_sport_volley_d": "Attaque, contre et service smashé, en salle ou sur le sable.",
+ "p_home_sport_other": "Autres sports",
+ "p_home_sport_other_d": "Handball, foot, athlétisme : un plan pour ta détente et ton explosivité."
 }

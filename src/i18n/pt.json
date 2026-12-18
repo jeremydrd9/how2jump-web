@@ -179,7 +179,7 @@
  "p_home_how2jump_l_app_pour_sauter": "How2Jump: o app para pular mais alto e enterrar",
  "p_home_augmente_ta_detente_verticale_avec": "Aumente sua impulsão com um plano de 60 dias e a análise do seu salto. Calculadoras grátis: enterrada, impulsão, alcance em pé e envergadura.",
  "p_home_n1_pour_ta_detente_verticale": "<span>Nº 1</span> para a sua impulsão vertical",
- "p_home_saute_plus_haut": "Pule <span class=\"grad\">mais alto</span>",
+ "p_home_saute_plus_haut": "Pule mais alto, <span class=\"grad\">no seu esporte</span>",
  "p_home_un_programme_de_60_jours": "Um programa de 60 dias feito para você, a análise do seu salto em vídeo e um treinador com IA, 24 horas por dia.",
  "p_home_est_ce_que_je_peux": "Será que eu consigo enterrar?",
  "p_home_sur_l_app_store_notes": "<span class=\"stars\" aria-hidden=\"true\">★★★★★</span> <b>{v}</b> na App Store dos EUA · {n} avaliações",
@@ -283,5 +283,12 @@
  "tool_reach": "Calculadora de alcance em pé",
  "tool_reach_d": "Estime seu alcance com sua altura e sua envergadura.",
  "tool_span": "Envergadura e ape index",
- "tool_span_d": "Compare seus braços com os de pessoas da sua altura."
+ "tool_span_d": "Compare seus braços com os de pessoas da sua altura.",
+ "p_home_sports_h": "Feito para o seu esporte",
+ "p_home_sport_basket": "Basquete",
+ "p_home_sport_basket_d": "Um plano de 60 dias rumo à sua enterrada.",
+ "p_home_sport_volley": "Vôlei",
+ "p_home_sport_volley_d": "Ataque, bloqueio e saque viagem, na quadra ou na areia.",
+ "p_home_sport_other": "Outros esportes",
+ "p_home_sport_other_d": "Handebol, futebol, atletismo: um plano para a sua impulsão e a sua explosão."
 }

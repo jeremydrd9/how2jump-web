@@ -179,7 +179,7 @@
  "p_home_how2jump_l_app_pour_sauter": "How2Jump: hyppää korkeammalle ja donkkaa",
  "p_home_augmente_ta_detente_verticale_avec": "Kasvata hyppykorkeuttasi 60 päivän ohjelmalla ja hyppyanalyysilla. Ilmaiset laskurit: donkki, hyppykorkeus, ulottuvuus ja siipiväli.",
  "p_home_n1_pour_ta_detente_verticale": "<span>Nro 1</span> hyppykorkeuden kehittämiseen",
- "p_home_saute_plus_haut": "Hyppää <span class=\"grad\">korkeammalle</span>",
+ "p_home_saute_plus_haut": "Hyppää korkeammalle <span class=\"grad\">omassa lajissasi</span>",
  "p_home_un_programme_de_60_jours": "Sinulle tehty 60 päivän ohjelma, hyppysi analyysi videolta ja tekoälyvalmentaja, 24/7.",
  "p_home_est_ce_que_je_peux": "Pystynkö donkkaamaan?",
  "p_home_sur_l_app_store_notes": "<span class=\"stars\" aria-hidden=\"true\">★★★★★</span> <b>{v}</b> App Storessa · {n} arviota (USA)",
@@ -283,5 +283,12 @@
  "tool_reach": "Ulottuvuuslaskuri",
  "tool_reach_d": "Arvioi ulottuvuutesi pituuden ja siipivälin avulla.",
  "tool_span": "Siipiväli ja ape index",
- "tool_span_d": "Vertaa käsiäsi muihin samanpituisiin."
+ "tool_span_d": "Vertaa käsiäsi muihin samanpituisiin.",
+ "p_home_sports_h": "Tehty sinun lajiisi",
+ "p_home_sport_basket": "Koripallo",
+ "p_home_sport_basket_d": "60 päivän suunnitelma kohti donkkia.",
+ "p_home_sport_volley": "Lentopallo",
+ "p_home_sport_volley_d": "Hyökkäys, torjunta ja hyppysyöttö, sisällä tai hiekalla.",
+ "p_home_sport_other": "Muut lajit",
+ "p_home_sport_other_d": "Käsipallo, jalkapallo, yleisurheilu: suunnitelma hyppykorkeuteen ja räjähtävyyteen."
 }

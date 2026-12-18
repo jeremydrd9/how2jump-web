@@ -179,7 +179,7 @@
  "p_home_how2jump_l_app_pour_sauter": "How2Jump: 더 높이 뛰고 덩크하기 위한 점프력 앱",
  "p_home_augmente_ta_detente_verticale_avec": "60일 플랜과 점프 분석으로 점프력을 키우세요. 무료 계산기: 덩크, 점프력, 스탠딩 리치, 윙스팬.",
  "p_home_n1_pour_ta_detente_verticale": "점프력 향상 <span>1위</span>",
- "p_home_saute_plus_haut": "<span class=\"grad\">더 높이</span> 뛰어라",
+ "p_home_saute_plus_haut": "내 종목에서 <span class=\"grad\">더 높이</span>",
  "p_home_un_programme_de_60_jours": "나에게 맞춘 60일 프로그램, 영상 점프 분석, 24시간 AI 코치.",
  "p_home_est_ce_que_je_peux": "나도 덩크할 수 있을까?",
  "p_home_sur_l_app_store_notes": "<span class=\"stars\" aria-hidden=\"true\">★★★★★</span> <b>{v}</b> App Store · 평가 {n}개 (미국)",
@@ -283,5 +283,12 @@
  "tool_reach": "스탠딩 리치 계산기",
  "tool_reach_d": "키와 윙스팬으로 스탠딩 리치를 추정하세요.",
  "tool_span": "윙스팬과 에이프 인덱스",
- "tool_span_d": "내 팔 길이를 키가 같은 사람들과 비교해 보세요."
+ "tool_span_d": "내 팔 길이를 키가 같은 사람들과 비교해 보세요.",
+ "p_home_sports_h": "내 종목에 맞춘 훈련",
+ "p_home_sport_basket": "농구",
+ "p_home_sport_basket_d": "덩크를 향한 60일 플랜.",
+ "p_home_sport_volley": "배구",
+ "p_home_sport_volley_d": "스파이크, 블로킹, 점프 서브. 실내든 모래 위든.",
+ "p_home_sport_other": "기타 종목",
+ "p_home_sport_other_d": "핸드볼, 축구, 육상: 점프력과 순발력을 위한 플랜."
 }

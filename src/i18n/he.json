@@ -179,7 +179,7 @@
  "p_home_how2jump_l_app_pour_sauter": "How2Jump: האפליקציה לקפוץ גבוה יותר ולהטביע",
  "p_home_augmente_ta_detente_verticale_avec": "לשפר את הניתור עם תוכנית של 60 יום וניתוח הניתור שלך. מחשבונים בחינם: הטבעה, ניתור, גובה הגעה בעמידה ומוטת ידיים.",
  "p_home_n1_pour_ta_detente_verticale": "<span>מס׳ 1</span> לשיפור הניתור שלך",
- "p_home_saute_plus_haut": "לקפוץ <span class=\"grad\">גבוה יותר</span>",
+ "p_home_saute_plus_haut": "לקפוץ גבוה יותר <span class=\"grad\">בספורט שלך</span>",
  "p_home_un_programme_de_60_jours": "תוכנית של 60 יום שנבנתה בשבילך, ניתוח הניתור שלך בווידאו ומאמן AI, 24/7.",
  "p_home_est_ce_que_je_peux": "האם אצליח להטביע?",
  "p_home_sur_l_app_store_notes": "<span class=\"stars\" aria-hidden=\"true\">★★★★★</span> <b>{v}</b> ב-App Store · {n} דירוגים (ארה״ב)",
@@ -283,5 +283,12 @@
  "tool_reach": "מחשבון גובה הגעה בעמידה",
  "tool_reach_d": "הערכת גובה ההגעה לפי הגובה ומוטת הידיים.",
  "tool_span": "מוטת ידיים ומדד ape index",
- "tool_span_d": "השוואת הידיים שלך לאנשים בגובה שלך."
+ "tool_span_d": "השוואת הידיים שלך לאנשים בגובה שלך.",
+ "p_home_sports_h": "מותאם לספורט שלך",
+ "p_home_sport_basket": "כדורסל",
+ "p_home_sport_basket_d": "תוכנית של 60 יום בדרך להטבעה.",
+ "p_home_sport_volley": "כדורעף",
+ "p_home_sport_volley_d": "התקפה, חסימה והגשה בקפיצה, באולם או בחול.",
+ "p_home_sport_other": "ענפי ספורט נוספים",
+ "p_home_sport_other_d": "כדוריד, כדורגל, אתלטיקה: תוכנית לניתור ולכוח מתפרץ."
 }

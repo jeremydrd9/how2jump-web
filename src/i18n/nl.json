@@ -179,7 +179,7 @@
  "p_home_how2jump_l_app_pour_sauter": "How2Jump: de app om hoger te springen en te dunken",
  "p_home_augmente_ta_detente_verticale_avec": "Verbeter je verticale sprong met een plan van 60 dagen en spronganalyse. Gratis calculators: dunk, verticale sprong, reikhoogte en spanwijdte.",
  "p_home_n1_pour_ta_detente_verticale": "<span>Nr. 1</span> voor je verticale sprong",
- "p_home_saute_plus_haut": "Spring <span class=\"grad\">hoger</span>",
+ "p_home_saute_plus_haut": "Spring hoger, <span class=\"grad\">in jouw sport</span>",
  "p_home_un_programme_de_60_jours": "Een programma van 60 dagen dat bij jou past, analyse van je sprong op video en een AI-coach, 24/7.",
  "p_home_est_ce_que_je_peux": "Kan ik dunken?",
  "p_home_sur_l_app_store_notes": "<span class=\"stars\" aria-hidden=\"true\">★★★★★</span> <b>{v}</b> in de App Store · {n} beoordelingen (VS)",
@@ -283,5 +283,12 @@
  "tool_reach": "Reikhoogtecalculator",
  "tool_reach_d": "Schat je reikhoogte op basis van je lengte en spanwijdte.",
  "tool_span": "Spanwijdte en ape index",
- "tool_span_d": "Vergelijk je armen met die van mensen van jouw lengte."
+ "tool_span_d": "Vergelijk je armen met die van mensen van jouw lengte.",
+ "p_home_sports_h": "Gemaakt voor jouw sport",
+ "p_home_sport_basket": "Basketbal",
+ "p_home_sport_basket_d": "Een plan van 60 dagen op weg naar je dunk.",
+ "p_home_sport_volley": "Volleybal",
+ "p_home_sport_volley_d": "Aanval, blok en sprongservice, in de zaal of op het zand.",
+ "p_home_sport_other": "Andere sporten",
+ "p_home_sport_other_d": "Handbal, voetbal, atletiek: een plan voor je verticale sprong en je explosiviteit."
 }

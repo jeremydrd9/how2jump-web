@@ -179,7 +179,7 @@
  "p_home_how2jump_l_app_pour_sauter": "How2Jump: εφαρμογή για ψηλότερο άλμα και κάρφωμα",
  "p_home_augmente_ta_detente_verticale_avec": "Ανέβασε το κάθετο άλμα σου με πλάνο 60 ημερών και ανάλυση άλματος. Δωρεάν υπολογιστές: κάρφωμα, κάθετο άλμα, ύψος με το χέρι ψηλά, άνοιγμα χεριών.",
  "p_home_n1_pour_ta_detente_verticale": "<span>Νο 1</span> για το κάθετο άλμα σου",
- "p_home_saute_plus_haut": "Ανέβα <span class=\"grad\">πιο ψηλά</span>",
+ "p_home_saute_plus_haut": "Ανέβα πιο ψηλά <span class=\"grad\">στο άθλημά σου</span>",
  "p_home_un_programme_de_60_jours": "Πρόγραμμα 60 ημερών φτιαγμένο για σένα, ανάλυση του άλματός σου σε βίντεο και AI προπονητής, 24/7.",
  "p_home_est_ce_que_je_peux": "Μπορώ να καρφώσω;",
  "p_home_sur_l_app_store_notes": "<span class=\"stars\" aria-hidden=\"true\">★★★★★</span> <b>{v}</b> στο App Store · {n} βαθμολογίες (ΗΠΑ)",
@@ -283,5 +283,12 @@
  "tool_reach": "Υπολογιστής ύψους με το χέρι ψηλά",
  "tool_reach_d": "Υπολόγισε πόσο ψηλά φτάνεις από το ύψος και το άνοιγμα χεριών σου.",
  "tool_span": "Άνοιγμα χεριών και ape index",
- "tool_span_d": "Σύγκρινε τα χέρια σου με άτομα στο ύψος σου."
+ "tool_span_d": "Σύγκρινε τα χέρια σου με άτομα στο ύψος σου.",
+ "p_home_sports_h": "Φτιαγμένο για το άθλημά σου",
+ "p_home_sport_basket": "Μπάσκετ",
+ "p_home_sport_basket_d": "Πλάνο 60 ημερών με στόχο το κάρφωμα.",
+ "p_home_sport_volley": "Βόλεϊ",
+ "p_home_sport_volley_d": "Επίθεση, μπλοκ και σερβίς με άλμα, σε γήπεδο ή στην άμμο.",
+ "p_home_sport_other": "Άλλα αθλήματα",
+ "p_home_sport_other_d": "Χάντμπολ, ποδόσφαιρο, στίβος: πλάνο για το άλμα και την εκρηκτικότητά σου."
 }

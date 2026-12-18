@@ -179,7 +179,7 @@
  "p_home_how2jump_l_app_pour_sauter": "How2Jump: l'app per saltare più in alto e schiacciare",
  "p_home_augmente_ta_detente_verticale_avec": "Aumenta la tua elevazione con un piano di 60 giorni e l'analisi del salto. Calcolatori gratuiti: schiacciata, elevazione, reach e apertura alare.",
  "p_home_n1_pour_ta_detente_verticale": "<span>N. 1</span> per la tua elevazione",
- "p_home_saute_plus_haut": "Salta <span class=\"grad\">più in alto</span>",
+ "p_home_saute_plus_haut": "Salta più in alto, <span class=\"grad\">nel tuo sport</span>",
  "p_home_un_programme_de_60_jours": "Un programma di 60 giorni fatto per te, l'analisi del tuo salto in video e un coach IA, 24 ore su 24.",
  "p_home_est_ce_que_je_peux": "Riesco a schiacciare?",
  "p_home_sur_l_app_store_notes": "<span class=\"stars\" aria-hidden=\"true\">★★★★★</span> <b>{v}</b> sull'App Store USA · {n} valutazioni",
@@ -283,5 +283,12 @@
  "tool_reach": "Calcolatore reach da fermo",
  "tool_reach_d": "Stima il tuo reach da altezza e apertura alare.",
  "tool_span": "Apertura alare e ape index",
- "tool_span_d": "Confronta le tue braccia con quelle di chi ha la tua altezza."
+ "tool_span_d": "Confronta le tue braccia con quelle di chi ha la tua altezza.",
+ "p_home_sports_h": "Fatto per il tuo sport",
+ "p_home_sport_basket": "Basket",
+ "p_home_sport_basket_d": "Un piano di 60 giorni verso la tua schiacciata.",
+ "p_home_sport_volley": "Pallavolo",
+ "p_home_sport_volley_d": "Attacco, muro e battuta in salto, in palestra o sulla sabbia.",
+ "p_home_sport_other": "Altri sport",
+ "p_home_sport_other_d": "Pallamano, calcio, atletica: un piano per la tua elevazione e la tua esplosività."
 }
