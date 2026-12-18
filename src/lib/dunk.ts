@@ -84,8 +84,8 @@ export const heightSlug = (h: number) => `${Math.floor(h / 12)}-${h % 12}`;
 export const heightLabel = (h: number) => `${Math.floor(h / 12)}'${h % 12}`;
 export const heightUrl = (h: number) => `/dunk/${heightSlug(h)}/`;
 export const heightUrlF = (h: number) => `/dunk/women/${heightSlug(h)}/`;
-export const reachUrl = (h: number) => `/standing-reach/${heightSlug(h)}/`;
-export const spanUrl = (h: number) => `/wingspan/${heightSlug(h)}/`;
+export const reachUrl = (h: number) => (HEIGHTS_BODY.includes(h) ? `/standing-reach/${heightSlug(h)}/` : '/standing-reach/');
+export const spanUrl = (h: number) => (HEIGHTS_BODY.includes(h) ? `/wingspan/${heightSlug(h)}/` : '/wingspan/');
 /** Hauteurs voisines pour le maillage : 2 en dessous, 2 au-dessus. */
 export function around(list: number[], h: number, k = 2): number[] {
   const i = list.indexOf(h);

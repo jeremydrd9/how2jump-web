@@ -30,7 +30,7 @@ const reachAt = [-2, 0, 2, 4, 6].map((d) => ({ d, s: h + d, r: reachIn(h, 'male'
 ---
 <Article kind="tool" path={spanUrl(h)} title={`Average Wingspan for ${L}: Men and Women (Measured Data)`} h1="Average wingspan for" h1Accent={L}
   description={`At ${L} (${cm(h)} cm) the median wingspan is ${ftIn(big, true)} for men${bf ? ` and ${ftIn(bf.span[1], true)} for women` : ''}.${bm ? ` Measured on ${bm.n} men at ${L}.` : ''} Range, ape index and what it means for reach.`}
-  basis={bm ? `Data: ${bm.n} men${bf ? ` and ${bf.n} women` : ''} measured at ${L} (ANSUR II)` : 'Data: ANSUR II'}
+  basis={bm ? `Based on ${bm.n} men${bf ? ` and ${bf.n} women` : ''} measured at ${L} (ANSUR II)` : 'Based on the ANSUR II survey'}
   published={new Date(UPDATED)} updated={new Date(UPDATED)} crumbs={[{ name: 'Wingspan', url: '/wingspan/' }]} sources={[SRC.ansur, SRC.nba]} faq={faq} side={side}
   related={[{ title: 'How tall do you have to be to dunk?', url: '/guides/how-tall-do-you-have-to-be-to-dunk/' }, { title: 'Dunk calculator', url: '/tools/dunk-calculator/' }]}>
   <Verdict slot="top" kicker={`Median wingspan at ${L}, men`} big={ftIn(big, true)}

@@ -37,3 +37,7 @@
 - Mesure : événement PostHog tool_used (tool, path), une fois par visite de page, projet how2jump 258412.
 - Point de départ, 14 jours au 18 déc, nos visites comprises : 131 pages vues, 3 depuis www.google.com, 6 clics App Store.
 - Hypothèses maison : 6 pouces pour dunker, 2 pour accrocher. Pas de repère adulte : aucune table publiée lisible en entier.
+- Outils habillés aux couleurs de l'app : fond orange de l'icône, silhouette du logo vectorisée, logo How2Jump dans le coin, réponse en grand, une seule colonne. Page /tools/ refaite.
+- Ligne sous le titre : « By How2Jump, the jump training app » + la base de la page. Date et lien méthode déplacés sous les sources.
+- Français : /fr/ (accueil et outils), /fr/calculateur-dunk/, /fr/calculateur-detente/, /fr/allonge-debout/, /fr/envergure/, reliés par hreflang (src/lib/lang.ts). Pas d'autre langue : l'app n'existe qu'en anglais et en français. Les guides restent en anglais.
+- Corrigé : cartes de l'accueil coupées à droite sur mobile, 2 liens morts sur /dunk/women/4-11/.

@@ -1,0 +1,46 @@
+---
+import Article from '../../layouts/Article.astro';
+import JumpCalc from '../../components/JumpCalc.astro';
+import { PCT, TEENS, flightToM, frameErrM } from '../../lib/jump';
+import { SRC } from '../../lib/sources';
+const D = new Date('2026-12-18');
+const n = (x: number) => x.toLocaleString('fr', { maximumFractionDigits: 1 });
+const times = [0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8];
+const NAMES: Record<string, string> = { b13: 'Garçons, 13 à 14 ans', b15: 'Garçons, 15 à 16 ans', g13: 'Filles, 13 à 14 ans', g15: 'Filles, 15 à 16 ans' };
+const sources = [
+  { publisher: 'Bosco C, Luhtanen P, Komi PV, European Journal of Applied Physiology (1983)', title: 'A simple method for measurement of mechanical power in jumping', url: 'https://pubmed.ncbi.nlm.nih.gov/6681758/' },
+  SRC.ferreira,
+  { publisher: 'Calero-Morales S et al., PeerJ (2024)', title: 'Pedagogical control scales of vertical jumping performance in untrained adolescents (13-16 years)', url: 'https://pubmed.ncbi.nlm.nih.gov/38903885/' },
+  { publisher: 'Cui Y et al., Frontiers in Psychology (2019)', title: 'Key Anthropometric and Physical Determinants for Different Playing Positions During NBA Draft Combine Test', url: 'https://pubmed.ncbi.nlm.nih.gov/31708831/' },
+];
+const faq = [
+  { q: 'Comment calculer sa détente verticale ?', a: 'Prends le point le plus haut que tu touches en sautant et retire ton allonge bras levé. Si ton allonge est de 230 cm et que tu touches 285 cm, ta détente est de 55 cm.' },
+  { q: 'Comment calculer sa détente avec une vidéo ?', a: 'Compte les images passées en l\'air sur un ralenti et divise par la vitesse de la vidéo. La hauteur en mètres vaut 1,226 fois ce temps au carré. Un saut de 0,60 seconde fait environ 44 cm.' },
+  { q: 'Pourquoi le test au mur donne-t-il un chiffre plus haut ?', a: 'Il compte aussi la façon dont tu t\'étires en haut du saut. La vidéo mesure seulement la montée du corps. Dans une étude de 2010 sur 15 hommes, le test avec la main donnait toujours plus. Garde la même méthode à chaque fois.' },
+  { q: 'Quelle est une bonne détente à 15 ans ?', a: 'Dans une enquête sur 3 705 ados non entraînés en Équateur, la médiane à 15 et 16 ans était de 39 cm chez les garçons et de 28 cm chez les filles.' },
+];
+---
+<Article kind="tool" path="/fr/calculateur-detente/" title="Calculateur de détente verticale : mur ou vidéo" h1="Calculateur" h1Accent="de détente"
+  description="Calcule ta détente verticale avec un test au mur ou une vidéo au ralenti, puis compare-la aux chiffres d'études publiées. Gratuit."
+  lead="Deux façons d'avoir ton chiffre : tes deux marques sur un mur, ou le temps passé en l'air sur un ralenti."
+  basis="Comparé à des études publiées" published={D} updated={D} sources={sources} faq={faq}
+  related={[{ title: 'Calculateur de dunk', url: '/fr/calculateur-dunk/' }, { title: 'Calculateur d\'allonge debout', url: '/fr/allonge-debout/' }]}>
+  <JumpCalc slot="top" lang="fr" />
+  <h2 id="mur">Le test au mur</h2>
+  <p>Mets-toi à côté d'un mur, lève un bras et marque l'endroit atteint par tes doigts. Saute, touche le mur le plus haut possible et fais une deuxième marque. L'écart entre les deux, c'est ta détente. C'est ce chiffre qui compte pour dunker, parce qu'il dit où arrive ta main.</p>
+  <p>Garde la même main, les mêmes chaussures et les pieds à plat pour la première marque.</p>
+  <h2 id="video">Le temps en l'air, sur une vidéo ralentie</h2>
+  <p>Plus tu restes en l'air, plus tu es monté haut : <strong>hauteur = g × t² / 8</strong>. Filme tes pieds au ralenti et compte les images entre l'envol et la réception.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Temps en l'air</th><th>Images à 240 par seconde</th><th>Détente</th></tr></thead>
+    <tbody>{times.map((t) => <tr><td>{t.toFixed(2).replace('.', ',')} s</td><td>{Math.round(t * 240)}</td><td><strong>{n(flightToM(t) * 100)} cm</strong></td></tr>)}</tbody>
+  </table></div>
+  <p>Atterris les jambes presque tendues. Si tu replies les genoux, tu restes en l'air plus longtemps et le chiffre est faux. Autour de 0,60 seconde, une image d'erreur vaut {n(frameErrM(0.6, 240) * 100)} cm à 240 images par seconde et {n(frameErrM(0.6, 30) * 100)} cm à 30.</p>
+  <h2 id="comparer">À quoi tu es comparé</h2>
+  <p>Les repères ados viennent d'une enquête de 2024 sur 3 705 jeunes non entraînés en Équateur, mesurés au mur. D'autres pays peuvent donner d'autres chiffres.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Groupe</th>{PCT.map((p) => <th>{p}e</th>)}</tr></thead>
+    <tbody>{Object.entries(TEENS).map(([k, g]) => <tr><td>{NAMES[k]}</td>{g.cm.map((x) => <td>{n(x)} cm</td>)}</tr>)}</tbody>
+  </table></div>
+  <p>Les chiffres NBA sont les moyennes sans élan des joueurs draftés, par poste. Nous n'avons pas trouvé de tableau publié, lisible en entier, pour tous les adultes : le calculateur n'en propose donc pas.</p>
+</Article>

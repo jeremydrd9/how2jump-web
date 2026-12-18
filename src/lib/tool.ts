@@ -9,16 +9,18 @@ const round = (x: number, step: number) => Math.round(x / step) * step;
 const str = (x: number) => String(Math.round(x * 10) / 10);
 const parse = (el?: HTMLInputElement) => { const v = parseFloat((el?.value ?? '').replace(',', '.')); return Number.isFinite(v) ? v : null; };
 
-export function fmtLen(inches: number, unit: Unit): string { return unit === 'cm' ? Math.round(inches * 2.54) + ' cm' : str(inches) + ' in'; }
+export const isFr = () => document.documentElement.lang === 'fr';
+export const num = (x: number, d = 1) => x.toLocaleString(isFr() ? 'fr' : 'en', { maximumFractionDigits: d, useGrouping: false });
+export function fmtLen(inches: number, unit: Unit): string { return unit === 'cm' ? Math.round(inches * 2.54) + ' cm' : num(inches) + (isFr() ? ' po' : ' in'); }
 export function fmtFeet(inches: number, unit: Unit): string {
   if (unit === 'cm') return Math.round(inches * 2.54) + ' cm';
   const v = round(inches, 0.5), f = Math.floor(v / 12);
-  return `${f}'${str(v - f * 12)}"`;
+  return `${f}'${num(v - f * 12)}"`;
 }
 
 export function initTool(root: HTMLElement, name: string, render: (v: Values, c: Record<string, string>, unit: Unit) => void) {
   const values: Values = {};
-  let unit: Unit = /^en/i.test(navigator.language || 'en') ? 'in' : 'cm';
+  let unit: Unit = isFr() || !/^en/i.test(navigator.language || 'en') ? 'cm' : 'in';
   let used = false;
 
   const fields: Field[] = [...root.querySelectorAll<HTMLElement>('[data-m]')].map((el) => {
@@ -65,7 +67,7 @@ export function initTool(root: HTMLElement, name: string, render: (v: Values, c:
       if (f.range !== except) f.range.value = String(v ?? f.min);
       const x = v ?? f.min;
       f.range.style.setProperty('--p', ((x - f.min) / (f.max - f.min)) * 100 + '%');
-      f.range.setAttribute('aria-valuetext', v === null ? 'not set' : fmt(f, v));
+      f.range.setAttribute('aria-valuetext', v === null ? isFr() ? 'non renseigné' : 'not set' : fmt(f, v));
     }
   }
   function read(f: Field, src: EventTarget | null) {
@@ -76,7 +78,7 @@ export function initTool(root: HTMLElement, name: string, render: (v: Values, c:
     else v = parse(f.inch);
     const bad = v !== null && !ok(f, v);
     f.el.classList.toggle('bad', bad);
-    f.err.textContent = bad ? `Enter a value from ${fmt(f, f.min)} to ${fmt(f, f.max)}.` : '';
+    f.err.textContent = bad ? (isFr() ? `Entre une valeur de ${fmt(f, f.min)} à ${fmt(f, f.max)}.` : `Enter a value from ${fmt(f, f.min)} to ${fmt(f, f.max)}.`) : '';
     values[f.name] = bad ? null : v;
   }
   const draw = () => render(values, choices(), unit);
@@ -106,7 +108,7 @@ export function initTool(root: HTMLElement, name: string, render: (v: Values, c:
   };
   root.querySelector<HTMLButtonElement>('[data-copy]')?.addEventListener('click', async (e) => {
     const b = e.currentTarget as HTMLButtonElement, t = b.textContent;
-    try { await navigator.clipboard.writeText(location.origin + link()); b.textContent = 'Link copied'; } catch { b.textContent = 'Copy failed'; }
+    try { await navigator.clipboard.writeText(location.origin + link()); b.textContent = isFr() ? 'Lien copié' : 'Link copied'; } catch { b.textContent = isFr() ? 'Copie impossible' : 'Copy failed'; }
     setTimeout(() => (b.textContent = t), 1800);
   });
 

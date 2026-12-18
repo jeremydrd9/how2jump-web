@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppCard from '../../components/AppCard.astro';
+import ToolsHub from '../../components/ToolsHub.astro';
+import { IOS_FR, ORG, RATING_FR } from '../../consts';
+const FAQ = [
+  { q: 'How2Jump, c\'est quoi ?', a: 'Une app iPhone pour augmenter ta détente verticale. Elle construit un plan de 60 jours à partir de ton profil, analyse ton saut en vidéo et te donne accès à un coach IA.' },
+  { q: 'L\'app est-elle gratuite ?', a: 'Le téléchargement est gratuit. Le programme personnalisé et l\'analyse de saut demandent un abonnement. Les calculateurs de ce site sont gratuits.' },
+  { q: 'C\'est seulement pour le basket ?', a: 'Non. Le plan s\'adapte à ton sport : basket, volley et les autres sports où l\'on saute.' },
+  { q: 'L\'app existe sur Android ?', a: 'Pas encore. How2Jump est disponible sur iPhone, sur l\'App Store.' },
+];
+const jsonLd = [{ '@context': 'https://schema.org', ...ORG }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title="How2Jump : l'app pour sauter plus haut et dunker" description="Augmente ta détente verticale avec un plan de 60 jours et l'analyse de ton saut. Calculateurs gratuits : dunk, détente, allonge debout et envergure." path="/fr/" jsonLd={jsonLd}>
+  <section class="hero"><div class="hero-in">
+    <div class="hero-txt">
+      <p class="badge"><span>n°1</span> pour ta détente verticale</p>
+      <h1>Saute <span class="grad">plus haut</span></h1>
+      <p class="hero-p">Un programme de 60 jours fait pour toi, l'analyse de ton saut en vidéo et un coach IA, 24 h/24.</p>
+      <div class="hero-btns">
+        <a class="btn" href={IOS_FR} target="_blank" rel="noopener" data-store="ios">Télécharger sur l'App Store</a>
+        <a class="btn ghost" href="/fr/calculateur-dunk/">Est-ce que je peux dunker ?</a>
+      </div>
+      <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <b>{String(RATING_FR.value).replace('.', ',')}</b> sur l'App Store · {RATING_FR.count} notes</p>
+    </div>
+    <img class="hero-img" src="/assets/hero.webp" width="900" height="880" alt="L'app How2Jump : séance du jour, suivi du corps et analyse de saut" fetchpriority="high">
+  </div></section>
+  <section class="wide">
+    <h2 class="center">Mesure-toi</h2>
+    <p class="center sub">Quatre outils gratuits, calculés sur les mesures réelles de 6 068 adultes.</p>
+    <ToolsHub lang="fr" />
+  </section>
+  <section class="wrap faq"><h2 class="center">Questions sur l'app</h2>{FAQ.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>
+  <div class="wide" id="app"><AppCard id="download" /></div>
+</Base>

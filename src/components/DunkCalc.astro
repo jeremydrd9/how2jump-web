@@ -1,112 +1,105 @@
 ---
-/* Outil « Can I dunk? ». Calculs : src/lib/dunk.ts (mêmes formules que les pages par taille). Champs : src/lib/tool.ts.
+/* Outil « Can I dunk? », en anglais et en français. Calculs : src/lib/dunk.ts (mêmes formules que les pages par taille). Champs : src/lib/tool.ts.
    `height` (pouces) préremplit la taille ; un lien partagé ou ?h=70 la remplace. */
+import Answer from './Answer.astro';
 import MeasureField from './MeasureField.astro';
+import Scene from './Scene.astro';
 import Seg from './Seg.astro';
-import ToolBar from './ToolBar.astro';
-import { IOS } from '../consts';
-interface Props { height?: number; sex?: 'male' | 'female' }
-const { height = 70, sex = 'male' } = Astro.props;
+import { IOS, IOS_FR } from '../consts';
+import type { Lang } from '../lib/lang';
+interface Props { height?: number; sex?: 'male' | 'female'; lang?: Lang }
+const { height = 70, sex = 'male', lang = 'en' } = Astro.props;
+const t = (en: string, fr: string) => (lang === 'fr' ? fr : en);
+const rims: [string, string, string][] = [['120', '10 ft (3.05 m)', '3,05 m (10 pieds)'], ['114', '9 ft 6 (2.90 m)', '2,90 m'], ['108', '9 ft (2.74 m)', '2,74 m'], ['102', '8 ft 6 (2.59 m)', '2,59 m'], ['96', '8 ft (2.44 m)', '2,44 m']];
+const clears: [string, string, string][] = [['4', '4 in (10 cm)', '10 cm'], ['6', '6 in (15 cm)', '15 cm'], ['8', '8 in (20 cm)', '20 cm'], ['10', '10 in (25 cm)', '25 cm']];
 ---
-<section class="tool" id="calc" aria-label="Dunk calculator">
-  <ToolBar />
-  <div class="ans" aria-live="polite"><p class="verdict" id="c-verdict"></p><p class="res-sub" id="c-sub"></p></div>
+<section class="tool" id="calc" aria-label={t('Dunk calculator', 'Calculateur de dunk')}>
   <div class="tool-g">
+    <Scene vb="0 0 320 352">
+      <path class="ground" d="M-600 336H920V426H-600z" />
+      <g id="c-hoop" class="hoop"></g>
+      <g id="c-goal" class="goal"><line x1="84" x2="260" y1="0" y2="0" /></g>
+      <g transform="translate(150 336)"><g id="c-fig" class="fig"></g></g>
+      <g id="c-gap" class="gap"><path id="c-gap-l" /><text id="c-gap-t" x="62" text-anchor="end"></text></g>
+    </Scene>
     <div class="tool-in">
-      <Seg name="goal" label="Your goal" value="dunk" options={[['touch', 'Touch rim'], ['grab', 'Grab rim'], ['dunk', 'Dunk']]} />
-      <MeasureField name="h" label="Height" min={54} max={90} def={height} slider />
-      <MeasureField name="v" label="Vertical jump" kind="in" min={0} max={50} slider optional hint="Highest point you touch when you jump, minus your standing reach." />
-      <details class="more"><summary>Make it more precise</summary>
+      <Answer id="c" lang={lang} />
+      <Seg name="goal" label={t('Your goal', 'Ton objectif')} value="dunk" options={[['touch', t('Touch rim', 'Toucher')], ['grab', t('Grab rim', 'Accrocher')], ['dunk', t('Dunk', 'Dunker')]]} />
+      <MeasureField lang={lang} name="h" label={t('Height', 'Taille')} min={54} max={90} def={height} slider />
+      <MeasureField lang={lang} name="v" label={t('Vertical jump', 'Détente')} kind="in" min={0} max={50} slider optional hint={t('Highest point you touch when you jump, minus your standing reach.', 'Le point le plus haut que tu touches en sautant, moins ton allonge bras levé.')} />
+      <details class="more"><summary>{t('Make it more precise', 'Affiner le résultat')}</summary>
         <div class="more-in">
-          <MeasureField name="r" label="Standing reach" min={66} max={120} optional hint="Flat feet, one arm up, fingertips on a wall. Replaces our estimate." />
-          <MeasureField name="s" label="Wingspan" min={50} max={100} optional hint="Fingertip to fingertip. Sharpens the estimate if you don't know your reach." />
-          <Seg name="sex" label="Estimate my reach from" value={sex} options={[['male', 'Men'], ['female', 'Women']]} />
+          <MeasureField lang={lang} name="r" label={t('Standing reach', 'Allonge debout')} min={66} max={120} optional hint={t('Flat feet, one arm up, fingertips on a wall. Replaces our estimate.', 'Pieds à plat, un bras levé, bout des doigts contre un mur. Remplace notre estimation.')} />
+          <MeasureField lang={lang} name="s" label={t('Wingspan', 'Envergure')} min={50} max={100} optional hint={t("Fingertip to fingertip. Sharpens the estimate if you don't know your reach.", 'D\'un bout de doigts à l\'autre, bras écartés. Utile si tu ne connais pas ton allonge.')} />
+          <Seg name="sex" label={t('Estimate my reach from', 'Estimer mon allonge à partir des')} value={sex} options={[['male', t('Men', 'Hommes')], ['female', t('Women', 'Femmes')]]} />
           <div class="two">
-            <label class="sl">Rim height<select data-c="rim"><option value="120">10 ft (3.05 m)</option><option value="114">9 ft 6 (2.90 m)</option><option value="108">9 ft (2.74 m)</option><option value="102">8 ft 6 (2.59 m)</option><option value="96">8 ft (2.44 m)</option></select></label>
-            <label class="sl">Hand above rim to dunk<select data-c="clear"><option value="4">4 in (10 cm)</option><option value="6" selected>6 in (15 cm)</option><option value="8">8 in (20 cm)</option><option value="10">10 in (25 cm)</option></select></label>
+            <label class="sl">{t('Rim height', 'Hauteur du cercle')}<select data-c="rim">{rims.map(([v, a, b]) => <option value={v}>{t(a, b)}</option>)}</select></label>
+            <label class="sl">{t('Hand above rim to dunk', 'Main au-dessus du cercle')}<select data-c="clear">{clears.map(([v, a, b]) => <option value={v} selected={v === '6'}>{t(a, b)}</option>)}</select></label>
           </div>
         </div>
       </details>
     </div>
-    <div class="scene" aria-hidden="true">
-      <svg viewBox="0 0 260 352">
-        <g id="c-ticks" class="ticks"></g>
-        <g id="c-hoop" class="hoop"></g>
-        <line x1="8" x2="252" y1="336" y2="336" class="floor" />
-        <g id="c-goal" class="goal"><line x1="30" x2="200" y1="0" y2="0" /></g>
-        <g transform="translate(118 336)"><g id="c-fig" class="fig"></g></g>
-        <g id="c-gap" class="gap"><line id="c-gap-l" x1="60" x2="60" /><text id="c-gap-t" x="52" text-anchor="end"></text></g>
-      </svg>
-    </div>
   </div>
   <div class="res">
-    <div class="stats">
-      <div class="stat"><b id="c-o-reach"></b><span id="c-o-reach-l"></span></div>
-      <div class="stat"><b id="c-o-need"></b><span id="c-o-need-l"></span></div>
-      <div class="stat"><b id="c-o-rim"></b><span id="c-o-rim-l"></span></div>
-    </div>
-    <a class="btn" href={IOS} target="_blank" rel="noopener" data-store="ios" id="c-cta">Train for it with How2Jump</a>
+    <dl class="stats">
+      <div><dt id="c-o-reach-l"></dt><dd id="c-o-reach"></dd></div>
+      <div><dt id="c-o-need-l"></dt><dd id="c-o-need"></dd></div>
+      <div><dt id="c-o-rim-l"></dt><dd id="c-o-rim"></dd></div>
+    </dl>
+    <a class="btn" href={t(IOS, IOS_FR)} target="_blank" rel="noopener" data-store="ios" id="c-cta">{t('Train for it with How2Jump', 'M\'entraîner avec How2Jump')}</a>
+    <button type="button" class="copy" data-copy>{t('Copy a link to my result', 'Copier le lien de mon résultat')}</button>
   </div>
 </section>
 <script>
   import { GRAB_IN, needIn, reachErrIn, reachIn, type Sex } from '../lib/dunk';
-  import { reachFigure } from '../lib/figure';
-  import { fmtFeet, fmtLen, initTool } from '../lib/tool';
+  import { hoop, jumper } from '../lib/figure';
+  import { fmtFeet, fmtLen, initTool, isFr } from '../lib/tool';
   const root = document.getElementById('calc')!;
   const $ = (id: string) => document.getElementById(id)!;
+  const t = (en: string, fr: string) => (isFr() ? fr : en);
   const S = 2.02, FLOOR = 336; // pixels par pouce, hauteur du sol
   const y = (inches: number) => FLOOR - inches * S;
-  const doing = { touch: 'touch the rim', grab: 'grab the rim', dunk: 'dunk' } as const;
+  const doing = { touch: t('touch the rim', 'toucher le cercle'), grab: t('grab the rim', 'accrocher le cercle'), dunk: t('dunk', 'dunker') } as const;
 
   initTool(root, 'dunk_calculator', (val, c, unit) => {
     const { h, v, s } = val, sex = c.sex as Sex, rim = +c.rim, goal = c.goal as keyof typeof doing;
     const clear = goal === 'dunk' ? +c.clear : goal === 'grab' ? GRAB_IN : 0;
-    const verdict = $('c-verdict'), sub = $('c-sub');
+    const say = (big: string, text: string, sub: string, yes = false) => { $('c-big').textContent = big; $('c-verdict').textContent = text; $('c-sub').textContent = sub; $('c-big').parentElement!.classList.toggle('yes', yes); };
     root.classList.toggle('empty', h === null && val.r === null);
-    if (h === null && val.r === null) { verdict.textContent = 'Enter your height to start.'; verdict.className = 'verdict'; sub.textContent = ''; return; }
+    if (h === null && val.r === null) return say('', t('Enter your height to start.', 'Entre ta taille pour commencer.'), '');
     const len = (x: number) => fmtLen(x, unit), feet = (x: number) => fmtFeet(x, unit);
     const odd = h !== null && val.r !== null && (val.r < h * 1.1 || val.r > h * 1.5);
     const r = val.r ?? reachIn(h!, sex, s ?? undefined);
-    const need = needIn(r, rim, clear), able = v !== null && v >= need;
+    const need = needIn(r, rim, clear), able = v !== null && v >= need, d = doing[goal];
 
     $('c-o-reach').textContent = feet(r);
-    $('c-o-reach-l').textContent = val.r !== null ? 'Standing reach, measured' : `Standing reach, estimated (± ${len(reachErrIn(sex, s !== null))})`;
+    $('c-o-reach-l').textContent = val.r !== null ? t('Standing reach, measured', 'Allonge mesurée') : t(`Standing reach, estimated ± ${len(reachErrIn(sex, s !== null))}`, `Allonge estimée, ± ${len(reachErrIn(sex, s !== null))}`);
     $('c-o-need').textContent = len(need);
-    $('c-o-need-l').textContent = `Vertical to ${doing[goal]}`;
+    $('c-o-need-l').textContent = t(`Vertical to ${d}`, `Détente pour ${d}`);
     $('c-o-rim').textContent = v === null ? feet(rim + clear) : feet(r + v);
-    $('c-o-rim-l').textContent = v === null ? 'Height your hand must get to' : 'Highest point you touch';
+    $('c-o-rim-l').textContent = v === null ? t('Height your hand must reach', 'Hauteur à atteindre avec la main') : t('Highest point you touch', 'Point le plus haut que tu touches');
 
-    verdict.className = 'verdict' + (able ? ' yes' : '');
-    if (need === 0) { verdict.textContent = `You can ${doing[goal]} without jumping.`; sub.textContent = `Your reach is already ${len(r - rim - clear)} past that height.`; }
-    else if (v === null) { verdict.textContent = `You need a ${len(need)} vertical to ${doing[goal]}.`; sub.textContent = 'Add your vertical jump to see your gap.'; }
-    else if (able) {
-      verdict.textContent = `On paper, yes: you can ${doing[goal]}.`;
-      sub.textContent = (v - need < 0.1 ? 'You are right on the line.' : `You clear the line by ${len(v - need)}.`) + (goal === 'dunk' ? ' What is left is technique: your approach, and holding on to the ball.' : '');
-    } else {
-      verdict.textContent = `${len(need - v)} to go before you ${doing[goal]}.`;
+    const note = odd ? t(' Check your standing reach: it does not fit your height.', ' Vérifie ton allonge : elle ne colle pas avec ta taille.') : val.r === null ? t(' Based on an average reach for your height.', ' Calculé avec l\'allonge moyenne à ta taille.') : '';
+    if (need === 0) say(t('Yes', 'Oui'), t(`you can ${d} without jumping`, `tu peux ${d} sans sauter`), note.trim(), true);
+    else if (v === null) say(len(need), t(`of vertical to ${d}`, `de détente pour ${d}`), t('Add your vertical jump to see your gap.', 'Ajoute ta détente pour voir ce qu\'il te manque.') + note);
+    else if (able) say(t('Yes', 'Oui'), t(`on paper, you can ${d}`, `sur le papier, tu peux ${d}`),
+      (v - need < 0.1 ? t('You are right on the line.', 'Tu es pile à la limite.') : t(`With ${len(v - need)} to spare.`, `Avec ${len(v - need)} de marge.`)) + (goal === 'dunk' ? t(' What is left is technique: your approach and your grip.', ' Reste la technique : la course d\'élan et la prise de balle.') : '') + note, true);
+    else {
       const best = r + v - clear;
-      sub.textContent = best >= 84 ? `With your jump today, you could ${doing[goal]} on a rim set at ${feet(best)}.` : '';
+      say(len(need - v), t(`to go before you ${d}`, `à gagner pour ${d}`), (best >= 84 ? t(`Today you could ${d} on a rim at ${feet(best)}.`, `Aujourd'hui, tu pourrais ${d} avec un cercle à ${feet(best)}.`) : '') + note);
     }
-    if (odd) sub.textContent += ' Check your standing reach: it does not fit your height.';
-    else if (val.r === null) sub.textContent += ' Your reach is an estimate. Measure it for an exact answer.';
-    $('c-cta').textContent = able || need === 0 ? 'Keep adding inches with How2Jump' : 'Train for the missing inches';
+    $('c-cta').textContent = able || need === 0 ? t('Keep adding inches with How2Jump', 'Continuer à progresser avec How2Jump') : t('Train for the missing inches', 'Gagner ce qu\'il me manque');
 
-    // Dessin : la silhouette monte de la détente saisie, sinon de celle qu'il faudrait.
-    const body = h ?? r / 1.29, lift = v ?? need;
-    const fig = $('c-fig');
-    fig.innerHTML = reachFigure(body, r, S, lift > 3);
+    // Dessin : l'athlète du logo monte de la détente saisie, sinon de celle qu'il faudrait.
+    const lift = v ?? need, fig = $('c-fig');
+    fig.innerHTML = jumper(r, S, goal === 'dunk');
     fig.style.transform = `translateY(${-lift * S}px)`;
     fig.classList.toggle('ghost', v === null);
-    fig.classList.toggle('yes', able);
-    const top = y(r + lift), target = y(rim + clear), gap = v === null ? need : need - v;
-    const from = v === null ? y(r) : top;
-    const marks = unit === 'cm' ? [100, 200, 300].map((m) => [m / 2.54, m / 100 + ' m'] as const) : [4, 6, 8].map((f) => [f * 12, f + ' ft'] as const);
-    $('c-ticks').innerHTML = marks.filter(([a]) => gap <= 0.2 || Math.abs(y(a) - (from + target) / 2) > 24).map(([a, t]) => `<line x1="30" x2="36" y1="${y(a)}" y2="${y(a)}"/><text x="26" y="${y(a) + 3.5}" text-anchor="end">${t}</text>`).join('');
-    const ry = y(rim);
-    $('c-hoop').innerHTML = `<path class="post" d="M232 336V${ry - 30}H206"/><path class="board" d="M204 ${ry + 12}V${ry - 72}"/><path class="net" d="M150 ${ry}l6 30M186 ${ry}l-6 30M159 ${ry}l12 30M177 ${ry}l-12 30M154 ${ry + 16}h28"/><path class="rim" d="M148 ${ry}H202"/>`;
-    $('c-goal').style.transform = `translateY(${y(rim + clear)}px)`;
+    $('c-hoop').innerHTML = hoop(y(rim), FLOOR);
+    const from = v === null ? y(r) : y(r + lift), target = y(rim + clear), gap = v === null ? need : need - v;
+    $('c-goal').style.transform = `translateY(${target}px)`;
     $('c-gap').style.display = gap > 0.2 ? '' : 'none';
-    $('c-gap-l').setAttribute('y1', String(from)); $('c-gap-l').setAttribute('y2', String(target));
-    $('c-gap-t').setAttribute('y', String((from + target) / 2 + 5)); $('c-gap-t').textContent = len(gap);
+    $('c-gap-l').setAttribute('d', `M70 ${from}V${target}M65 ${from}h10M65 ${target}h10`);
+    $('c-gap-t').setAttribute('y', String(Math.max(62, (from + target) / 2 + 6))); $('c-gap-t').textContent = len(gap);
   });
 </script>

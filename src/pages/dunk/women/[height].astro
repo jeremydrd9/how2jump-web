@@ -33,7 +33,7 @@ const side = [
 ---
 <Article kind="tool" path={heightUrlF(h)} title={`Can a ${L} Girl Dunk? Vertical Needed for Women at ${L}`} h1={`Can a ${L} girl`} h1Accent="dunk?"
   description={`A ${L} woman (${cm(h)} cm) needs about a ${r1(dunk)} inch vertical to dunk on a 10 ft rim and ${r1(touch)} to touch it.${b ? ` Based on ${b.n} women measured at ${L}.` : ''} Lower rims included.`}
-  basis={b ? `Data: ${b.n} women measured at ${L} (ANSUR II)` : `Data: ANSUR II, ${COEF.female.n.toLocaleString('en')} women`}
+  basis={b ? `Based on ${b.n} women measured at ${L} (ANSUR II)` : `Measured on ${COEF.female.n.toLocaleString('en')} women`}
   published={new Date(UPDATED)} updated={new Date(UPDATED)} crumbs={[{ name: 'Can I dunk?', url: '/dunk/' }, { name: 'Women', url: '/dunk/#women' }]} sources={[SRC.nba, SRC.ansur]} faq={faq} side={side}
   promoTitle="Build your jump" promoText="How2Jump turns your height, reach and current jump into a 60-day plan, with jump analysis on your iPhone."
   related={[{ title: 'What is a good vertical jump?', url: '/guides/what-is-a-good-vertical-jump/' }, { title: 'How to measure your vertical jump at home', url: '/guides/how-to-measure-vertical-jump-at-home/' }]}>

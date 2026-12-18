@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { PAIRS } from '../lib/lang';
 import { SITE } from '../consts';
 import { FIRST_BATCH, HEIGHTS, HEIGHTS_BODY, HEIGHTS_F, PUBLISHED, UPDATED, heightUrl, heightUrlF, reachUrl, spanUrl } from '../lib/dunk';
 
@@ -12,6 +13,7 @@ export const GET: APIRoute = async () => {
   const last = guides.map((g) => iso(g.data.updated)).sort().pop() ?? PUBLISHED;
   const urls: [string, string, number][] = [
     ['/', UPDATED, 1.0], ['/tools/dunk-calculator/', TOOLS_DATE, 0.9], ['/tools/vertical-jump-calculator/', TOOLS_DATE, 0.9], ['/dunk/', UPDATED, 0.9], ['/standing-reach/', TOOLS_DATE, 0.8], ['/wingspan/', TOOLS_DATE, 0.8],
+    ...PAIRS.map(([, f]) => [f, TOOLS_DATE, 0.7] as [string, string, number]),
     ['/guides/', last, 0.8], ['/tools/', last, 0.8], ['/methodology/', UPDATED, 0.4], ['/about/', UPDATED, 0.3], ['/privacy/', PUBLISHED, 0.2], ['/terms/', PUBLISHED, 0.2],
     ...HEIGHTS.map((h) => [heightUrl(h), UPDATED, FIRST_BATCH.includes(h) ? 0.7 : 0.6] as [string, string, number]),
     ...HEIGHTS_F.map((h) => [heightUrlF(h), UPDATED, 0.6] as [string, string, number]),

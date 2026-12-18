@@ -40,7 +40,7 @@ const side = [
 ---
 <Article kind="tool" path={heightUrl(h)} title={`Can You Dunk at ${L}? Vertical Needed to Dunk and Touch Rim`} h1={`Can you dunk at`} h1Accent={`${L}?`}
   description={`At ${L} (${cm(h)} cm) you need about a ${r1(dunk)} inch vertical to dunk and ${r1(touch)} to touch a 10 ft rim.${b ? ` Based on ${b.n} men measured at ${L}.` : ''} Arm length and lower rims included.`}
-  basis={b ? `Data: ${b.n} men measured at ${L} (ANSUR II)` : `Data: ANSUR II, ${COEF.male.n.toLocaleString('en')} men`}
+  basis={b ? `Based on ${b.n} men measured at ${L} (ANSUR II)` : `Measured on ${COEF.male.n.toLocaleString('en')} men`}
   published={new Date(published)} updated={new Date(UPDATED)} crumbs={[{ name: 'Can I dunk?', url: '/dunk/' }]} sources={[SRC.nba, SRC.ansur, SRC.markovic]} faq={faq} side={side}
   promoTitle={`Train for a ${r1(dunk)} inch vertical`} promoText={`How2Jump builds a 60-day plan from your height, reach and current jump, and tracks every session.`}
   related={[{ title: 'How long does it take to dunk?', url: '/guides/how-long-does-it-take-to-dunk/' }, { title: 'How tall do you have to be to dunk?', url: '/guides/how-tall-do-you-have-to-be-to-dunk/' }, { title: 'What is a good vertical jump?', url: '/guides/what-is-a-good-vertical-jump/' }]}>

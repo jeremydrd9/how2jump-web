@@ -1,0 +1,8 @@
+---
+/* Cadre des dessins d'outils : fond orange de l'icône et logo dans le coin. */
+interface Props { vb: string }
+---
+<div class="scene" aria-hidden="true">
+  <p class="scene-b"><img src="/assets/favicon-64.png" width="22" height="22" alt="">How2Jump</p>
+  <svg viewBox={Astro.props.vb}><slot /></svg>
+</div>

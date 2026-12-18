@@ -1,30 +1,35 @@
 ---
-import { APP_ID, CONTACT, IOS, NAME, RATING, SITE } from '../consts';
+import { APP_ID, CONTACT, IOS, IOS_FR, NAME, RATING, RATING_FR, SITE } from '../consts';
+import { alternates, langOf, otherLang } from '../lib/lang';
 import { getCollection } from 'astro:content';
 import { heightLabel, heightUrl } from '../lib/dunk';
-import { TOPICS, TOPIC_ORDER, TOOLS } from '../lib/topics';
+import { TOPICS, TOPIC_ORDER, TOOLS, TOOLS_FR } from '../lib/topics';
 interface Props { title: string; description: string; path: string; ogType?: string; noindex?: boolean; jsonLd?: object[] }
 const { title, description, path, ogType = 'website', noindex = false, jsonLd = [] } = Astro.props;
 const url = SITE + path;
+const lang = langOf(path), fr = lang === 'fr', t = (a: string, b: string) => (fr ? b : a);
+const alt = alternates(path), store = t(IOS, IOS_FR), home = t('/', '/fr/'), note = fr ? String(RATING_FR.value).replace('.', ',') : String(RATING.value);
 const sec = path.startsWith('/dunk/') ? 'dunk' : path.startsWith('/standing-reach/') || path.startsWith('/wingspan/') ? 'body' : path.startsWith('/tools/') ? 'calc' : path.startsWith('/guides/') ? 'guides' : '';
 const cur = (k: string) => (sec === k ? 'page' : undefined);
 const allGuides = (await getCollection('guides')).filter((g) => !g.data.draft);
 const byTopic = (t: string) => allGuides.filter((g) => g.data.topic === t).sort((a, b) => +b.data.updated - +a.data.updated);
 /* Menu : deux rubriques claires. Outils = ce qu'on utilise sur soi ; Guides = ce qu'on lit, en trois pôles. */
-const MENU = [
+const MENU = fr ? [{ key: 'tools', label: 'Outils', items: TOOLS_FR.map((x) => ({ t: x.t, d: x.d, u: x.u })) }] : [
   { key: 'tools', label: 'Tools', items: [...TOOLS.map((x) => ({ t: x.t, d: x.d, u: x.u })), { t: 'All tools', d: 'Calculators and measured data', u: '/tools/' }] },
   { key: 'guides', label: 'Guides', items: [...TOPIC_ORDER.filter((t) => byTopic(t).length).map((t) => ({ t: TOPICS[t].name, d: `${byTopic(t).length} guide${byTopic(t).length > 1 ? 's' : ''} · ${TOPICS[t].blurb}`, u: `/guides/#${t}` })), { t: 'All guides', d: 'Every guide, with its sources', u: '/guides/' }] },
 ];
-const menuOn = (key: string) => (key === 'tools' && ['dunk', 'body', 'calc'].includes(sec)) || (key === 'guides' && sec === 'guides');
+const menuOn = (key: string) => (fr && path !== '/fr/') || (key === 'tools' && ['dunk', 'body', 'calc'].includes(sec)) || (key === 'guides' && sec === 'guides');
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang={lang}>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>{title}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={url}>
+  {alt && <><link rel="alternate" hreflang="en" href={SITE + alt[0]}><link rel="alternate" hreflang="fr" href={SITE + alt[1]}><link rel="alternate" hreflang="x-default" href={SITE + alt[0]}></>}
+  <meta property="og:locale" content={t('en_US', 'fr_FR')}>
   <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}>
   <meta name="author" content="Bsr Labs">
   <meta name="theme-color" content="#0C0C0C">
@@ -46,22 +51,23 @@ const menuOn = (key: string) => (key === 'tools' && ['dunk', 'body', 'calc'].inc
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Montserrat:wght@500;600&display=swap">
   <script is:inline>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__ui)document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')})},2500)</script>
-  <link rel="stylesheet" href="/site.css?v=11">
+  <link rel="stylesheet" href="/site.css?v=12">
 </head>
 <body>
 <header class="nav">
   <div class="wide nav-in">
-    <a class="brand" href="/"><img src="/assets/favicon-64.png" width="32" height="32" alt="">{NAME}</a>
+    <a class="brand" href={home}><img src="/assets/favicon-64.png" width="32" height="32" alt="">{NAME}</a>
     <nav class="nav-links" id="nav-links" aria-label="Main">
       {MENU.map((g) => <div class={'nav-g' + (menuOn(g.key) ? ' on' : '')}>
         <button class="nav-top" type="button" aria-expanded="false">{g.label}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
         <div class="nav-panel">{g.items.map((i) => <a href={i.u} aria-current={i.u === path ? 'page' : undefined}><b>{i.t}</b><small>{i.d}</small></a>)}</div>
       </div>)}
-      <a class="nav-plain" href="/#app">The app</a>
-      <a class="nav-app" href={IOS} target="_blank" rel="noopener" data-store="ios"><img src="/assets/favicon-64.png" width="40" height="40" alt=""><span><b>How2Jump app</b><small>Jump training on iPhone · {RATING.value}★</small></span></a>
+      <a class="nav-plain" href={t('/#app', '/fr/#app')}>{t('The app', 'L\'app')}</a>
+      <a class="nav-plain nav-lang" href={otherLang(path)} hreflang={t('fr', 'en')} lang={t('fr', 'en')}>{t('Français', 'English')}</a>
+      <a class="nav-app" href={store} target="_blank" rel="noopener" data-store="ios"><img src="/assets/favicon-64.png" width="40" height="40" alt=""><span><b>{t('How2Jump app', 'L\'app How2Jump')}</b><small>{t('Jump training on iPhone', 'Sauter plus haut, sur iPhone')} · {note}★</small></span></a>
     </nav>
     <div class="nav-end">
-      <a class="nav-cta" href={IOS} target="_blank" rel="noopener" data-store="ios">Get the app</a>
+      <a class="nav-cta" href={store} target="_blank" rel="noopener" data-store="ios">{t('Get the app', 'Télécharger')}</a>
       <button class="nav-burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
     </div>
   </div>
@@ -73,15 +79,15 @@ const menuOn = (key: string) => (key === 'tools' && ['dunk', 'body', 'calc'].inc
   <div class="wide">
     <div class="foot-cols">
       <div class="foot-brand">
-        <a class="brand" href="/"><img src="/assets/favicon-64.png" width="28" height="28" alt="">{NAME}</a>
-        <p>The iPhone app that builds your vertical jump plan. Rated {RATING.value} on the App Store.</p>
-        <a class="btn small" href={IOS} target="_blank" rel="noopener" data-store="ios">Download on the App Store</a>
+        <a class="brand" href={home}><img src="/assets/favicon-64.png" width="28" height="28" alt="">{NAME}</a>
+        <p>{t(`The iPhone app that builds your vertical jump plan. Rated ${note} on the App Store.`, `L'app iPhone qui construit ton plan de détente. Notée ${note} sur l'App Store.`)}</p>
+        <a class="btn small" href={store} target="_blank" rel="noopener" data-store="ios">{t('Download on the App Store', 'Télécharger sur l\'App Store')}</a>
       </div>
-      <nav aria-label="Can you dunk"><p>Can you dunk at</p>{[66, 67, 68, 69, 70, 71, 72].map((h) => <a href={heightUrl(h)}>{heightLabel(h)}</a>)}<a href="/dunk/">All heights</a></nav>
-      <nav aria-label="Body measurements"><p>Measurements</p><a href="/standing-reach/">Standing reach by height</a><a href="/wingspan/">Wingspan by height</a><a href="/dunk/women/5-6/">Can a girl dunk?</a><a href="/tools/dunk-calculator/">Dunk calculator</a></nav>
-      <nav aria-label="Site"><p>How2Jump</p><a href="/guides/">Guides</a><a href="/methodology/">How we calculate</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href={'mailto:' + CONTACT}>Contact</a></nav>
+      {fr ? <nav aria-label="Outils"><p>Outils</p>{TOOLS_FR.map((x) => <a href={x.u}>{x.t}</a>)}</nav> : <><nav aria-label="Can you dunk"><p>Can you dunk at</p>{[66, 67, 68, 69, 70, 71, 72].map((h) => <a href={heightUrl(h)}>{heightLabel(h)}</a>)}<a href="/dunk/">All heights</a></nav>
+      <nav aria-label="Body measurements"><p>Measurements</p><a href="/standing-reach/">Standing reach by height</a><a href="/wingspan/">Wingspan by height</a><a href="/dunk/women/5-6/">Can a girl dunk?</a><a href="/tools/dunk-calculator/">Dunk calculator</a></nav></>}
+      <nav aria-label="Site"><p>How2Jump</p>{!fr && <><a href="/guides/">Guides</a><a href="/methodology/">How we calculate</a><a href="/about/">About</a></>}<a href="/privacy/">{t('Privacy', 'Confidentialité')}</a><a href="/terms/">{t('Terms', 'Conditions')}</a><a href={otherLang(path)} hreflang={t('fr', 'en')}>{t('Français', 'English')}</a><a href={'mailto:' + CONTACT}>Contact</a></nav>
     </div>
-    <p class="foot-c">© {new Date().getFullYear()} Bsr Labs. General information, not medical advice.</p>
+    <p class="foot-c">© {new Date().getFullYear()} Bsr Labs. {t('General information, not medical advice.', 'Informations générales, pas un avis médical.')}</p>
   </div>
 </footer>
 <script is:inline src="/analytics.js?v=1" defer></script>

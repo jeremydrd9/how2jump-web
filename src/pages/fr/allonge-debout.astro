@@ -1,0 +1,29 @@
+---
+import Article from '../../layouts/Article.astro';
+import BodyCalc from '../../components/BodyCalc.astro';
+import { needIn, reachIn } from '../../lib/dunk';
+import { SRC } from '../../lib/sources';
+const D = new Date('2026-12-18');
+const c = (x: number) => Math.round(x * 2.54);
+const rows = [155, 160, 165, 170, 175, 180, 185, 190, 195, 200].map((h) => ({ h, m: reachIn(h / 2.54), f: reachIn(h / 2.54, 'female') }));
+const faq = [
+  { q: 'Comment mesurer son allonge debout ?', a: 'Pieds à plat contre un mur, lève un bras le plus haut possible. Marque le point atteint par tes doigts et mesure la distance jusqu\'au sol.' },
+  { q: 'Quelle est l\'allonge moyenne selon la taille ?', a: `Environ 1,29 fois la taille chez les hommes. À 1,80 m, cela donne à peu près ${c(reachIn(180 / 2.54))} cm.` },
+  { q: 'Pourquoi l\'envergure change le résultat ?', a: 'Deux personnes de même taille n\'ont pas les mêmes bras. Dans nos données, ajouter l\'envergure fait passer l\'erreur habituelle d\'environ 4,5 cm à 3,3 cm.' },
+];
+---
+<Article kind="tool" path="/fr/allonge-debout/" title="Allonge debout : calculateur et tableau selon la taille" h1="Allonge" h1Accent="debout"
+  description="Estime ton allonge debout, bras levé, à partir de ta taille et de ton envergure. Tableau pour hommes et femmes de 1,55 m à 2 m."
+  lead="La hauteur que tu atteins bras levé, pieds au sol. C'est elle qui décide de la détente qu'il te faut."
+  published={D} updated={D} sources={[SRC.ansur, SRC.ferreira]} faq={faq}
+  related={[{ title: 'Calculateur de dunk', url: '/fr/calculateur-dunk/' }, { title: 'Envergure et ape index', url: '/fr/envergure/' }]}>
+  <BodyCalc slot="top" mode="reach" lang="fr" />
+  <h2 id="tableau">Allonge moyenne selon la taille</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Taille</th><th>Hommes</th><th>Femmes</th><th>Détente pour toucher le cercle</th></tr></thead>
+    <tbody>{rows.map((x) => <tr><td>{(x.h / 100).toFixed(2).replace('.', ',')} m</td><td><strong>{c(x.m)} cm</strong></td><td>{c(x.f)} cm</td><td>{c(needIn(x.m))} cm</td></tr>)}</tbody>
+  </table></div>
+  <p>La dernière colonne utilise l'allonge moyenne des hommes et un cercle à 3,05 m.</p>
+  <h2 id="methode">D'où viennent ces chiffres</h2>
+  <p>Nous utilisons ANSUR II, une enquête publique sur 4 082 hommes et 1 986 femmes de l'armée américaine. Elle ne mesure pas directement l'allonge debout : nous la reconstruisons avec la taille et la portée du bras levé, mesurée assis. Aux tailles extrêmes, peu de personnes ont été mesurées et l'estimation est moins sûre.</p>
+</Article>

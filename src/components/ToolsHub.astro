@@ -1,0 +1,23 @@
+---
+/* Cartes des outils : le calculateur de dunk en grand avec l'athlète du logo, les autres en dessous. */
+import { hoop, jumper, reachFigure, spanFigure } from '../lib/figure';
+import type { Lang } from '../lib/lang';
+import { TOOLS, TOOLS_FR } from '../lib/topics';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const [main, ...rest] = lang === 'fr' ? TOOLS_FR : TOOLS;
+const art: Record<string, string> = {
+  jump: `<path class="dash" d="M6 22H74"/><g class="fig" transform="translate(42 62)">${jumper(58, 0.69, false)}</g>`,
+  reach: `<g class="fig" transform="translate(38 74)">${reachFigure(70, 90, 0.7)}</g>`,
+  span: `<g class="fig" transform="translate(40 70)">${spanFigure(70, 74, 0.82)}</g>`,
+  chart: '<path class="bars" d="M18 64V44M33 64V34M48 64V24M63 64V14"/>',
+};
+const key = (u: string) => (/vertical|detente/.test(u) ? 'jump' : /reach|allonge/.test(u) ? 'reach' : /wingspan|envergure/.test(u) ? 'span' : 'chart');
+---
+<div class="th">
+  <a class="th-main" href={main.u}>
+    <span class="th-t"><b>{main.t}</b><span>{main.d}</span><em>{lang === 'fr' ? 'Tester ma détente' : 'Check my jump'}</em></span>
+    <svg viewBox="0 0 250 190" aria-hidden="true"><g class="hoop" transform="translate(-30 0)" set:html={hoop(66, 190)} /><g class="fig" transform="translate(112 178)" set:html={jumper(90, 1.42)} /></svg>
+  </a>
+  <div class="th-g">{rest.map((x) => <a class="th-c" href={x.u}><svg viewBox="0 0 80 80" aria-hidden="true" set:html={art[key(x.u)]} /><span><b>{x.t}</b><small>{x.d}</small></span></a>)}</div>
+</div>

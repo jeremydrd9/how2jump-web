@@ -1,69 +1,99 @@
 ---
-/* Calculateur de détente : test au mur, ou images d'une vidéo au ralenti. Calculs : src/lib/jump.ts. */
+/* Calculateur de détente : test au mur, ou images d'une vidéo au ralenti. Anglais et français. Calculs : src/lib/jump.ts. */
+import Answer from './Answer.astro';
 import MeasureField from './MeasureField.astro';
+import Scene from './Scene.astro';
 import Seg from './Seg.astro';
-import ToolBar from './ToolBar.astro';
+import type { Lang } from '../lib/lang';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const t = (en: string, fr: string) => (lang === 'fr' ? fr : en);
+const next = t('/tools/dunk-calculator/', '/fr/calculateur-dunk/');
+const who: [string, string, string][] = [['b15', 'Boys 15 to 16', 'Garçons, 15 à 16 ans'], ['b13', 'Boys 13 to 14', 'Garçons, 13 à 14 ans'], ['g15', 'Girls 15 to 16', 'Filles, 15 à 16 ans'], ['g13', 'Girls 13 to 14', 'Filles, 13 à 14 ans'], ['nba', 'Drafted NBA players', 'Joueurs draftés en NBA']];
 ---
-<section class="tool" id="jump" aria-label="Vertical jump calculator">
-  <ToolBar />
-  <Seg name="m" label="How did you measure?" value="wall" options={[['wall', 'Wall test'], ['video', 'Slow-mo video']]} />
-  <div class="tool-in stack">
-    <div class="two" data-mode="wall">
-      <MeasureField name="r" label="Standing reach" min={60} max={120} hint="Flat feet, one arm up: the mark your fingertips leave." />
-      <MeasureField name="j" label="Highest touch" min={60} max={170} hint="The highest mark when you jump, same hand." />
+<section class="tool" id="jump" data-next={next} aria-label={t('Vertical jump calculator', 'Calculateur de détente')}>
+  <div class="tool-g">
+    <Scene vb="0 0 320 320">
+      <path class="ground" d="M-600 300H920V390H-600z" />
+      <g transform="translate(180 300)"><g id="j-fig" class="fig"></g></g>
+      <g id="j-dim" class="gap"></g>
+    </Scene>
+    <div class="tool-in">
+      <Answer id="j" lang={lang} />
+      <div class="scale" id="j-scale" hidden><div class="scale-b"><i id="j-dot"></i></div><div class="scale-t" id="j-marks"></div></div>
+      <Seg name="m" label={t('How did you measure?', 'Comment as-tu mesuré ?')} value="wall" options={[['wall', t('Wall test', 'Test au mur')], ['video', t('Slow-mo video', 'Vidéo ralentie')]]} />
+      <div class="stack" data-mode="wall">
+        <MeasureField lang={lang} name="r" label={t('Standing reach', 'Allonge debout')} min={60} max={120} hint={t('Flat feet, one arm up: the mark your fingertips leave.', 'Pieds à plat, un bras levé : la marque laissée par tes doigts.')} />
+        <MeasureField lang={lang} name="j" label={t('Highest touch', 'Point touché en sautant')} min={60} max={170} hint={t('The highest mark when you jump, same hand.', 'La marque la plus haute quand tu sautes, avec la même main.')} />
+        <label class="sl">{t('Compare with', 'Comparer avec')}<select data-c="who">{who.map(([v, a, b]) => <option value={v}>{t(a, b)}</option>)}</select></label>
+      </div>
+      <div class="stack" data-mode="video" hidden>
+        <label class="sl">{t('Frames in the air', 'Images en l\'air')}<input id="j-fr" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="144"><small>{t('From the first frame with both feet off the floor to the first frame of landing.', 'De la première image où les deux pieds ont quitté le sol à la première image de la réception.')}</small></label>
+        <label class="sl">{t('Video speed', 'Vitesse de la vidéo')}<select data-c="fps" id="j-fps">{['240', '120', '60', '30'].map((v) => <option value={v}>{v} {t('frames per second', 'images par seconde')}</option>)}</select><small>{t('iPhone: Settings, Camera, Record Slo-mo.', 'iPhone : Réglages, Appareil photo, Enregistrer un ralenti.')}</small></label>
+      </div>
     </div>
-    <div class="two" data-mode="video" hidden>
-      <label class="sl">Frames in the air<input id="j-fr" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="144"><small>From the first frame with both feet off the floor to the first frame of landing.</small></label>
-      <label class="sl">Video speed<select data-c="fps" id="j-fps"><option value="240" selected>240 frames per second</option><option value="120">120 frames per second</option><option value="60">60 frames per second</option><option value="30">30 frames per second</option></select><small>iPhone: Settings, Camera, Record Slo-mo.</small></label>
-    </div>
-    <label class="sl" data-mode="wall">Compare with<select data-c="who"><option value="b15">Boys 15 to 16</option><option value="b13">Boys 13 to 14</option><option value="g15">Girls 15 to 16</option><option value="g13">Girls 13 to 14</option><option value="nba">Drafted NBA players</option></select></label>
   </div>
   <div class="res">
-    <div aria-live="polite"><p class="verdict" id="j-verdict"></p><p class="res-sub" id="j-sub"></p></div>
-    <div class="scale" id="j-scale" hidden><div class="scale-b"><i id="j-dot"></i></div><div class="scale-t" id="j-marks"></div></div>
-    <a class="btn" id="j-next" href="/tools/dunk-calculator/">See my gap to the rim</a>
+    <a class="btn" id="j-next" href={next}>{t('See my gap to the rim', 'Voir ce qu\'il me manque pour dunker')}</a>
+    <button type="button" class="copy" data-copy>{t('Copy a link to my result', 'Copier le lien de mon résultat')}</button>
   </div>
 </section>
 <script>
+  import { reachIn } from '../lib/dunk';
+  import { jumper } from '../lib/figure';
   import { NBA_CM, PCT, TEENS, flightToM, frameErrM } from '../lib/jump';
-  import { fmtLen, initTool } from '../lib/tool';
+  import { fmtLen, initTool, isFr, num } from '../lib/tool';
   const root = document.getElementById('jump')!;
   const $ = (id: string) => document.getElementById(id)!;
+  const t = (en: string, fr: string) => (isFr() ? fr : en);
   const fr = $('j-fr') as HTMLInputElement;
+  const say = (big: string, text: string, sub: string) => { $('j-big').textContent = big; $('j-verdict').textContent = text; $('j-sub').textContent = sub; };
+  const th = (p: number) => (isFr() ? p + 'e' : p + 'th');
   initTool(root, 'vertical_jump', (val, c, unit) => {
-    const len = (x: number) => fmtLen(x, unit), wall = c.m === 'wall';
-    const verdict = $('j-verdict'), sub = $('j-sub'), scale = $('j-scale');
+    const len = (x: number) => fmtLen(x, unit), wall = c.m === 'wall', scale = $('j-scale');
     root.querySelectorAll<HTMLElement>('[data-mode]').forEach((el) => (el.hidden = el.dataset.mode !== c.m));
     root.querySelector<HTMLElement>('[data-copy]')!.hidden = !wall; // le lien ne porte que les mesures du test au mur
-    verdict.className = 'verdict'; scale.hidden = true; $('j-next').hidden = true;
+    scale.hidden = true;
+    $('j-next').setAttribute('href', root.dataset.next!);
+
+    /** Athlète du logo, levé de v ; pointillés au niveau de l'allonge et du point touché. */
+    const draw = (v: number | null) => {
+      const lift = v ?? 24, r = (wall && val.r) || reachIn(70), k = Math.min(2.1, 236 / (r + lift)), a = 300 - r * k, b = 300 - (r + lift) * k;
+      $('j-fig').innerHTML = jumper(r, k, false); $('j-fig').style.transform = `translateY(${-lift * k}px)`;
+      $('j-fig').classList.toggle('ghost', v === null);
+      $('j-dim').innerHTML = `<path class="dash" d="M80 ${a}H270M80 ${b}H270"/>` + (v === null ? '' : `<path d="M92 ${a}V${b}M87 ${a}h10M87 ${b}h10"/><text x="82" y="${(a + b) / 2 + 6}" text-anchor="end">${len(v)}</text>`);
+    };
+
     if (!wall) {
       const n = parseInt(fr.value, 10), fps = +c.fps;
-      if (!n) { verdict.textContent = 'Count the frames you spend in the air.'; sub.textContent = 'Film your feet in slow motion, from the floor, a few steps away.'; return; }
+      if (!n) { draw(null); return say('', t('Count the frames you spend in the air', 'Compte les images passées en l\'air'), t('Film your feet in slow motion, from the floor, a few steps away.', 'Filme tes pieds au ralenti, téléphone au sol, à quelques pas.')); }
       const s = n / fps, m = flightToM(s);
-      if (s < 0.1 || s > 1.2) { verdict.textContent = `${s.toFixed(2)} seconds in the air does not look right.`; sub.textContent = 'Check the frame count and the video speed. Most jumps last between 0.3 and 0.9 seconds.'; return; }
-      verdict.textContent = `Your vertical jump is about ${len(m / 0.0254)}.`;
-      sub.textContent = `${s.toFixed(2)} seconds in the air. One frame of error changes the result by ${unit === 'cm' ? (frameErrM(s, fps) * 100).toFixed(1) + ' cm' : len(frameErrM(s, fps) / 0.0254)}. A wall test usually reads higher, so do not mix the two.`;
-      return;
+      if (s < 0.1 || s > 1.2) { draw(null); return say('', t(`${num(s, 2)} seconds in the air does not look right`, `${num(s, 2)} seconde en l'air, ça ne colle pas`), t('Check the frame count and the video speed. Most jumps last between 0.3 and 0.9 seconds.', 'Vérifie le nombre d\'images et la vitesse. La plupart des sauts durent entre 0,3 et 0,9 seconde.')); }
+      draw(m / 0.0254);
+      const e = frameErrM(s, fps), err = unit === 'cm' ? num(e * 100) + ' cm' : len(e / 0.0254);
+      return say(len(m / 0.0254), t('is your vertical jump', 'de détente'), t(`${num(s, 2)} seconds in the air. One frame of error moves it by ${err}. A wall test usually reads higher.`, `${num(s, 2)} seconde en l'air. Une image d'erreur change le résultat de ${err}. Un test au mur donne en général un chiffre plus haut.`));
     }
-    if (val.r === null || val.j === null) { verdict.textContent = 'Enter your two marks.'; sub.textContent = 'Your vertical is the distance between them.'; return; }
+    if (val.r === null || val.j === null) { draw(null); return say('', t('Enter your two marks', 'Entre tes deux marques'), t('Your vertical is the distance between them.', 'Ta détente, c\'est l\'écart entre les deux.')); }
     const v = val.j - val.r;
-    if (v <= 0) { verdict.textContent = 'Your highest touch should be above your standing reach.'; sub.textContent = 'Check the two values.'; return; }
-    if (v > 50) { verdict.textContent = `${len(v)} would beat almost everyone we have data on.`; sub.textContent = 'Check the two values.'; return; }
-    verdict.textContent = `Your vertical jump is ${len(v)}.`;
-    $('j-next').hidden = false;
-    $('j-next').setAttribute('href', `/tools/dunk-calculator/#r=${val.r}&v=${Math.round(v * 100) / 100}&u=${unit}`);
-    const cm = v * 2.54, span = (a: number, max: number) => Math.min(100, (a / max) * 100);
+    if (v <= 0) { draw(null); return say('', t('Check your two marks', 'Vérifie tes deux marques'), t('Your highest touch should be above your standing reach.', 'Le point touché en sautant doit être plus haut que ton allonge.')); }
+    if (v > 50) { draw(null); return say(len(v), t('looks too high', 'ça paraît trop haut'), t('Check the two values.', 'Vérifie les deux valeurs.')); }
+    draw(v);
+    $('j-next').setAttribute('href', `${root.dataset.next}#r=${Math.round(val.r * 100) / 100}&v=${Math.round(v * 100) / 100}&u=${unit}`);
+    const x = v * 2.54, pos = (a: number, max: number) => Math.min(100, (a / max) * 100);
+    const big = len(v), text = t('is your vertical jump', 'de détente');
     scale.hidden = false;
     if (c.who === 'nba') {
-      sub.textContent = cm < NBA_CM.low ? `Drafted NBA players average ${len(NBA_CM.low / 2.54)} to ${len(NBA_CM.high / 2.54)} standing, depending on position.` : 'That is in the range of drafted NBA players for a standing jump.';
-      $('j-dot').style.left = span(cm, 100) + '%';
-      $('j-marks').innerHTML = `<span style="left:${NBA_CM.low}%">${len(NBA_CM.low / 2.54)}<small>centers</small></span><span style="left:${NBA_CM.high + 9}%">${len(NBA_CM.high / 2.54)}<small>guards</small></span>`;
+      const lo = len(NBA_CM.low / 2.54), hi = len(NBA_CM.high / 2.54);
+      say(big, text, x < NBA_CM.low ? t(`Drafted NBA players average ${lo} to ${hi} standing, depending on position.`, `Les joueurs draftés en NBA font ${lo} à ${hi} sans élan en moyenne, selon le poste.`) : t('In the range of drafted NBA players for a standing jump.', 'Au niveau des joueurs draftés en NBA, sans élan.'));
+      $('j-dot').style.left = pos(x, 100) + '%';
+      $('j-marks').innerHTML = `<span style="left:${NBA_CM.low - 8}%">${lo}<small>${t('centers', 'pivots')}</small></span><span style="left:${NBA_CM.high + 9}%">${hi}<small>${t('guards', 'meneurs')}</small></span>`;
       return;
     }
-    const g = TEENS[c.who], i = g.cm.filter((x) => cm >= x).length, max = g.cm[4] * 1.15;
-    sub.textContent = `${g.label}: ` + (i === 0 ? `below the 5th percentile in the survey.` : i === 5 ? 'in the top 5% of the survey.' : `between the ${PCT[i - 1]}th and ${PCT[i]}th percentile of the survey.`);
-    $('j-dot').style.left = span(cm, max) + '%';
-    $('j-marks').innerHTML = g.cm.map((x, k) => `<span class="${k % 2 ? 'q' : ''}" style="left:${span(x, max)}%">${len(x / 2.54)}<small>${PCT[k]}th</small></span>`).join('');
+    const g = TEENS[c.who], i = g.cm.filter((a) => x >= a).length, max = g.cm[4] * 1.15;
+    const name = (root.querySelector<HTMLSelectElement>('[data-c=who]')!).selectedOptions[0].textContent;
+    say(big, text, t(`${name}: `, `${name} : `) + (i === 0 ? t('below the 5th percentile of the survey.', 'sous le 5e percentile de l\'enquête.') : i === 5 ? t('in the top 5% of the survey.', 'dans les 5 % les plus hauts de l\'enquête.') : t(`between the ${th(PCT[i - 1])} and ${th(PCT[i])} percentile of the survey.`, `entre le ${th(PCT[i - 1])} et le ${th(PCT[i])} percentile de l'enquête.`)));
+    $('j-dot').style.left = pos(x, max) + '%';
+    $('j-marks').innerHTML = g.cm.map((a, n) => `<span class="${n % 2 ? 'q' : ''}" style="left:${pos(a, max)}%">${len(a / 2.54)}<small>${th(PCT[n])}</small></span>`).join('');
   });
   // Le nombre d'images n'est pas une longueur : il relance simplement le calcul.
   fr.addEventListener('input', () => $('j-fps').dispatchEvent(new Event('change', { bubbles: true })));

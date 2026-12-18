@@ -31,7 +31,7 @@ const side = [
 ---
 <Article kind="tool" path={reachUrl(h)} title={`Standing Reach for ${L}: Average for Men and Women (Measured)`} h1="Standing reach for" h1Accent={L}
   description={`The average standing reach at ${L} (${cm(h)} cm) is about ${ftIn(big, true)} for men${bf ? ` and ${ftIn(bf.reach[1], true)} for women` : ''}.${bm ? ` From ${bm.n} men measured at ${L}.` : ''} Range, wingspan effect and dunk numbers.`}
-  basis={bm ? `Data: ${bm.n} men${bf ? ` and ${bf.n} women` : ''} measured at ${L} (ANSUR II)` : 'Data: ANSUR II'}
+  basis={bm ? `Based on ${bm.n} men${bf ? ` and ${bf.n} women` : ''} measured at ${L} (ANSUR II)` : 'Based on the ANSUR II survey'}
   published={new Date(UPDATED)} updated={new Date(UPDATED)} crumbs={[{ name: 'Standing reach', url: '/standing-reach/' }]} sources={[SRC.ansur, SRC.ferreira, SRC.nba]} faq={faq} side={side}
   related={[{ title: 'How to measure your vertical jump at home', url: '/guides/how-to-measure-vertical-jump-at-home/' }, { title: 'How tall do you have to be to dunk?', url: '/guides/how-tall-do-you-have-to-be-to-dunk/' }]}>
   <Verdict slot="top" kicker={`Average standing reach at ${L}, men`} big={ftIn(big, true)}

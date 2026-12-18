@@ -14,7 +14,7 @@ const faq = [
 ---
 <Article kind="tool" path="/dunk/" title="Vertical Needed to Dunk by Height: Chart for Men and Women" h1="Can you dunk at" h1Accent="your height?"
   description={`How much vertical you need to dunk at every height from 5'0 to 6'6, for men and women, on a 10 ft rim. Based on ANSUR II body measurements of ${(COEF.male.n + COEF.female.n).toLocaleString('en')} people.`}
-  basis={`Data: ANSUR II, ${(COEF.male.n + COEF.female.n).toLocaleString('en')} people`}
+  basis={`Measured on ${(COEF.male.n + COEF.female.n).toLocaleString('en')} people`}
   published={new Date(PUBLISHED)} updated={new Date(UPDATED)} sources={[SRC.nba, SRC.ansur]} faq={faq}
   side={[{ h: 'Popular heights', links: [67, 68, 69, 70, 71, 72].map((h) => ({ title: `Can you dunk at ${heightLabel(h)}?`, url: heightUrl(h), meta: `${r1(at(h).dunk)} in vertical` })) }]}
   related={[{ title: 'How tall do you have to be to dunk?', url: '/guides/how-tall-do-you-have-to-be-to-dunk/' }, { title: 'How long does it take to dunk?', url: '/guides/how-long-does-it-take-to-dunk/' }]}>

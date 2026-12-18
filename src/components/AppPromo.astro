@@ -1,21 +1,24 @@
 ---
 /* Encart de l'app dans la colonne de droite : promesse, QR code vers l'App Store (ordinateur), bouton (mobile), note réelle. */
 import QRCode from 'qrcode';
-import { IOS, RATING } from '../consts';
+import { IOS, IOS_FR, RATING, RATING_FR } from '../consts';
+import { langOf } from '../lib/lang';
 interface Props { title?: string; text?: string }
-const { title = 'Train for your dunk', text = 'Your height, your reach, your jump: How2Jump turns them into a 60-day plan.' } = Astro.props;
-const qr = await QRCode.toString(IOS, { type: 'svg', margin: 0, color: { dark: '#0C0C0C', light: '#FFFFFF' } });
+const t = (en: string, fr: string) => (langOf(Astro.url.pathname) === 'fr' ? fr : en);
+const store = t(IOS, IOS_FR), rate = t(`${RATING.value} · ${RATING.count} ratings`, `${String(RATING_FR.value).replace('.', ',')} · ${RATING_FR.count} notes`);
+const { title = t('Train for your dunk', 'Entraîne-toi pour ton dunk'), text = t('Your height, your reach, your jump: How2Jump turns them into a 60-day plan.', 'Ta taille, ton allonge, ta détente : How2Jump en fait un plan de 60 jours.') } = Astro.props;
+const qr = await QRCode.toString(store, { type: 'svg', margin: 0, color: { dark: '#0C0C0C', light: '#FFFFFF' } });
 ---
 <div class="promo">
   <div class="promo-top">
     <img src="/assets/favicon-192.png" width="48" height="48" alt="" loading="lazy" decoding="async">
-    <div><p class="promo-name">How2Jump</p><p class="promo-rate"><span class="stars" aria-hidden="true">★</span> {RATING.value} · {RATING.count} ratings</p></div>
+    <div><p class="promo-name">How2Jump</p><p class="promo-rate"><span class="stars" aria-hidden="true">★</span> {rate}</p></div>
   </div>
   <p class="promo-h">{title}</p>
   <p class="promo-p">{text}</p>
   <div class="promo-get">
-    <div class="qr" set:html={qr} aria-label="QR code to download How2Jump on the App Store" role="img"></div>
-    <p class="qr-txt">Scan with your iPhone camera to get the app</p>
+    <div class="qr" set:html={qr} aria-label={t('QR code to download How2Jump on the App Store', 'QR code pour télécharger How2Jump sur l\'App Store')} role="img"></div>
+    <p class="qr-txt">{t('Scan with your iPhone camera to get the app', 'Scanne avec ton iPhone pour télécharger l\'app')}</p>
   </div>
-  <a class="btn promo-btn" href={IOS} target="_blank" rel="noopener" data-store="ios">Download on the App Store</a>
+  <a class="btn promo-btn" href={store} target="_blank" rel="noopener" data-store="ios">{t('Download on the App Store', 'Télécharger sur l\'App Store')}</a>
 </div>

@@ -15,3 +15,9 @@ export const TOOLS = [
   { t: 'Wingspan and ape index', d: 'Compare your arms with people your height.', u: '/wingspan/' },
   { t: 'Can I dunk at my height?', d: 'Vertical needed to dunk, from 4\'11 to 6\'6, men and women.', u: '/dunk/' },
 ];
+export const TOOLS_FR = [
+  { t: 'Calculateur de dunk', d: 'Règle ta taille et ta détente, vois ce qu\'il te manque.', u: '/fr/calculateur-dunk/' },
+  { t: 'Calculateur de détente', d: 'Test au mur ou vidéo ralentie : ton chiffre, et où tu te situes.', u: '/fr/calculateur-detente/' },
+  { t: 'Allonge debout', d: 'Estime ton allonge avec ta taille et ton envergure.', u: '/fr/allonge-debout/' },
+  { t: 'Envergure et ape index', d: 'Compare tes bras à ceux des gens de ta taille.', u: '/fr/envergure/' },
+];

@@ -1,6 +1,8 @@
 ---
 /* Colonne de droite, collante sur ordinateur : l'app d'abord, puis du maillage interne vers les familles de pages et les outils. */
 import AppPromo from './AppPromo.astro';
+import { TOOLS_FR } from '../lib/topics';
+import { langOf } from '../lib/lang';
 interface Link { title: string; url: string; meta?: string }
 interface Group { h: string; links: Link[] }
 interface Props { groups?: Group[]; promoTitle?: string; promoText?: string }
@@ -12,7 +14,8 @@ const TOOLS: Group = { h: 'Free tools', links: [
   { title: 'Standing reach calculator', url: '/standing-reach/', meta: 'From height and wingspan' },
   { title: 'Wingspan and ape index', url: '/wingspan/', meta: 'Compare your arms' },
 ] };
-const all = [...groups, TOOLS];
+const fr = langOf(Astro.url.pathname) === 'fr';
+const all = [...groups, fr ? { h: 'Outils gratuits', links: TOOLS_FR.map((x) => ({ title: x.t, url: x.u, meta: x.d })) } : TOOLS];
 ---
 <aside class="side">
   <div class="side-in">

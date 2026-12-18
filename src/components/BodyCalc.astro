@@ -1,70 +1,76 @@
 ---
-/* Calculateurs d'allonge et d'envergure, en tête de /standing-reach/ et /wingspan/. Mêmes formules que les tableaux. */
+/* Calculateurs d'allonge et d'envergure, en tête de leurs pages, en anglais et en français. Mêmes formules que les tableaux. */
+import Answer from './Answer.astro';
 import MeasureField from './MeasureField.astro';
+import Scene from './Scene.astro';
 import Seg from './Seg.astro';
-import ToolBar from './ToolBar.astro';
-interface Props { mode: 'reach' | 'span' }
-const { mode } = Astro.props;
+import type { Lang } from '../lib/lang';
+interface Props { mode: 'reach' | 'span'; lang?: Lang }
+const { mode, lang = 'en' } = Astro.props;
+const t = (en: string, fr: string) => (lang === 'fr' ? fr : en);
+const next = t('/tools/dunk-calculator/', '/fr/calculateur-dunk/');
 ---
-<section class="tool" id="body" data-mode={mode} aria-label={mode === 'reach' ? 'Standing reach calculator' : 'Wingspan calculator'}>
-  <ToolBar />
-  <div class="ans" aria-live="polite"><p class="verdict" id="b-verdict"></p><p class="res-sub" id="b-sub"></p></div>
+<section class="tool" id="body" data-mode={mode} data-next={next} aria-label={mode === 'reach' ? t('Standing reach calculator', 'Calculateur d\'allonge') : t('Wingspan calculator', 'Calculateur d\'envergure')}>
   <div class="tool-g">
+    <Scene vb="0 0 320 300">
+      <path class="ground" d="M-600 280H920V370H-600z" />
+      <g transform="translate(160 280)"><g id="b-fig" class="fig"></g></g>
+      <g id="b-dim" class="gap"></g>
+    </Scene>
     <div class="tool-in">
-      <Seg name="sex" label="Compare with" value="male" options={[['male', 'Men'], ['female', 'Women']]} />
-      <MeasureField name="h" label="Height" min={54} max={90} def={70} slider />
-      <MeasureField name="s" label="Wingspan" min={50} max={100} slider optional hint={mode === 'reach' ? 'Fingertip to fingertip, arms out. It makes the estimate more precise.' : 'Back to a wall, arms straight out, middle fingertip to middle fingertip.'} />
+      <Answer id="b" lang={lang} />
+      <MeasureField lang={lang} name="h" label={t('Height', 'Taille')} min={54} max={90} def={70} slider />
+      <MeasureField lang={lang} name="s" label={t('Wingspan', 'Envergure')} min={50} max={100} slider optional hint={mode === 'reach' ? t('Fingertip to fingertip, arms out. It makes the estimate more precise.', 'D\'un bout de doigts à l\'autre, bras écartés. L\'estimation devient plus précise.') : t('Back to a wall, arms straight out, middle fingertip to middle fingertip.', 'Dos au mur, bras tendus à l\'horizontale, d\'un majeur à l\'autre.')} />
+      <Seg name="sex" label={t('Compare with', 'Comparer avec les')} value="male" options={[['male', t('Men', 'Hommes')], ['female', t('Women', 'Femmes')]]} />
     </div>
-    <div class="scene" aria-hidden="true"><svg viewBox="0 0 260 270"><line x1="8" x2="252" y1="250" y2="250" class="floor" /><g id="b-dim" class="dim"></g><g transform="translate(130 250)"><g id="b-fig" class="fig"></g></g></svg></div>
   </div>
   <div class="res">
-    <div class="stats">{[1, 2, 3].map((i) => <div class="stat"><b id={'b-v' + i}></b><span id={'b-l' + i}></span></div>)}</div>
-    <a class="btn" id="b-next" href="/tools/dunk-calculator/">See what I need to dunk</a>
+    <dl class="stats">{[1, 2, 3].map((i) => <div><dt id={'b-l' + i}></dt><dd id={'b-v' + i}></dd></div>)}</dl>
+    <a class="btn" id="b-next" href={next}>{t('See what I need to dunk', 'Voir ce qu\'il me faut pour dunker')}</a>
+    <button type="button" class="copy" data-copy>{t('Copy a link to my result', 'Copier le lien de mon résultat')}</button>
   </div>
 </section>
 <script>
   import { CLEAR_IN, RIM_IN, needIn, reachErrIn, reachIn, spanErrIn, spanIn, spanPct, type Sex } from '../lib/dunk';
   import { reachFigure, spanFigure } from '../lib/figure';
-  import { fmtFeet, fmtLen, initTool } from '../lib/tool';
+  import { fmtFeet, fmtLen, initTool, isFr, num } from '../lib/tool';
   const root = document.getElementById('body')!, reachMode = root.dataset.mode === 'reach';
   const $ = (id: string) => document.getElementById(id)!;
-  const stat = (i: number, v: string, l: string) => { $('b-v' + i).textContent = v; $('b-l' + i).textContent = l; };
-  const t = initTool(root, reachMode ? 'standing_reach' : 'wingspan', (val, c, unit) => {
+  const t = (en: string, fr: string) => (isFr() ? fr : en);
+  const stat = (i: number, l: string, v: string) => { $('b-v' + i).textContent = v; $('b-l' + i).textContent = l; };
+  const say = (big: string, text: string, sub: string) => { $('b-big').textContent = big; $('b-verdict').textContent = text; $('b-sub').textContent = sub; };
+  const tool = initTool(root, reachMode ? 'standing_reach' : 'wingspan', (val, c, unit) => {
     const { h, s } = val, sex = c.sex as Sex;
     root.classList.toggle('empty', h === null);
-    if (h === null) { $('b-verdict').textContent = 'Enter your height to start.'; $('b-sub').textContent = ''; return; }
+    if (h === null) return say('', t('Enter your height to start.', 'Entre ta taille pour commencer.'), '');
     const len = (x: number) => fmtLen(x, unit), feet = (x: number) => fmtFeet(x, unit);
-    const who = sex === 'male' ? 'men' : 'women', avg = spanIn(h, sex), r = reachIn(h, sex, s ?? undefined);
-    const odd = s !== null && Math.abs(s - avg) > 4 * spanErrIn(sex);
-    const diff = s === null ? 0 : s - h;
-    const ape = (diff > 0.05 ? '+' : diff < -0.05 ? '-' : '') + len(Math.abs(diff));
+    const who = sex === 'male' ? t('men', 'hommes') : t('women', 'femmes'), avg = spanIn(h, sex), r = reachIn(h, sex, s ?? undefined), sd = spanErrIn(sex);
+    const odd = s !== null && Math.abs(s - avg) > 4 * sd ? t(' Check your wingspan: it is far from what we expect at this height.', ' Vérifie ton envergure : elle est loin de ce qu\'on attend à cette taille.') : '';
     if (reachMode) {
-      $('b-verdict').textContent = `Your standing reach is about ${feet(r)}.`;
-      $('b-sub').textContent = s === null ? `Typical error: ${len(reachErrIn(sex))} either way. Add your wingspan to bring it down to ${len(reachErrIn(sex, true))}.` : `Typical error: ${len(reachErrIn(sex, true))} either way, with your wingspan included.`;
-      stat(1, len(r - h), 'Reach above your head');
-      stat(2, len(needIn(r)), 'Vertical to touch a 10 ft rim');
-      stat(3, len(needIn(r, RIM_IN, CLEAR_IN)), 'Vertical to dunk');
+      const e = len(reachErrIn(sex, s !== null));
+      say(feet(r), t('is your estimated standing reach', 'd\'allonge estimée, bras levé'), (s === null ? t(`Give or take ${e}. Your wingspan brings that down to ${len(reachErrIn(sex, true))}.`, `À ${e} près. Avec ton envergure, on descend à ${len(reachErrIn(sex, true))}.`) : t(`Give or take ${e}, with your wingspan included.`, `À ${e} près, envergure comprise.`)) + odd);
+      stat(1, t('Reach above your head', 'Portée au-dessus de la tête'), len(r - h));
+      stat(2, t('Vertical to touch a 10 ft rim', 'Détente pour toucher le cercle (3,05 m)'), len(needIn(r)));
+      stat(3, t('Vertical to dunk', 'Détente pour dunker'), len(needIn(r, RIM_IN, CLEAR_IN)));
     } else if (s === null) {
-      $('b-verdict').textContent = `At your height, ${who} average a ${feet(avg)} wingspan.`;
-      $('b-sub').textContent = `About two in three are within ${len(spanErrIn(sex))} of that. Add yours to see your ape index.`;
-      stat(1, feet(avg), `Average wingspan, ${who}`); stat(2, len(avg - h), 'Average wingspan minus height'); stat(3, feet(r), 'Estimated standing reach');
+      say(feet(avg), t(`is the average for ${who} your height`, `en moyenne chez les ${who} de ta taille`), t(`About two in three are within ${len(sd)}. Add your wingspan to get your ape index.`, `Environ deux sur trois sont à moins de ${len(sd)}. Ajoute la tienne pour ton ape index.`));
+      stat(1, t('Average wingspan minus height', 'Envergure moyenne moins taille'), len(avg - h)); stat(2, t('Average ratio', 'Rapport moyen'), num(avg / h, 2)); stat(3, t('Estimated standing reach', 'Allonge debout estimée'), feet(r));
     } else {
-      const p = Math.min(99, Math.max(1, Math.round(spanPct(s, h, sex))));
-      $('b-verdict').textContent = `Your ape index is ${ape}.`;
-      $('b-sub').textContent = Math.abs(s - avg) < 0.5 ? `That is average for ${who} your height.` : `Your arms are ${len(Math.abs(s - avg))} ${s > avg ? 'longer' : 'shorter'} than average for ${who} your height.`;
-      $('b-sub').textContent += ` Longer than about ${p}% of them.`;
-      stat(1, (s / h).toFixed(2), 'Wingspan to height ratio'); stat(2, feet(avg), `Average wingspan, ${who}`); stat(3, feet(r), 'Estimated standing reach');
+      const diff = s - h, sign = diff > 0.05 ? '+' : diff < -0.05 ? '-' : '';
+      const pct = Math.min(99, Math.max(1, Math.round(spanPct(s, h, sex)))), off = len(Math.abs(s - avg));
+      say(sign + len(Math.abs(diff)), t('is your ape index', 'd\'ape index'), (Math.abs(s - avg) < 0.5 ? t(`Average for ${who} your height.`, `Dans la moyenne des ${who} de ta taille.`)
+        : s > avg ? t(`Your arms are ${off} longer than average for ${who} your height.`, `Tes bras font ${off} de plus que la moyenne des ${who} de ta taille.`) : t(`Your arms are ${off} shorter than average for ${who} your height.`, `Tes bras font ${off} de moins que la moyenne des ${who} de ta taille.`))
+        + t(` Longer than about ${pct}% of them.`, ` Plus longs que chez environ ${pct} % d'entre eux.`.replace('eux', sex === 'male' ? 'eux' : 'elles')) + odd);
+      stat(1, t('Wingspan to height ratio', 'Rapport envergure sur taille'), num(s / h, 2)); stat(2, t(`Average wingspan, ${who}`, `Envergure moyenne, ${who}`), feet(avg)); stat(3, t('Estimated standing reach', 'Allonge debout estimée'), feet(r));
     }
-    if (odd) $('b-sub').textContent += ' Check your wingspan: it is far from what we expect at this height.';
-
-    const S = 2.0, w = s ?? avg, fig = $('b-fig');
-    const sc = reachMode ? Math.min(S, 225 / r) : Math.min(S, 225 / w, 205 / h);
-    fig.innerHTML = reachMode ? reachFigure(h, r, sc) : spanFigure(h, w, sc);
+    const w = s ?? avg, fig = $('b-fig');
+    const k = reachMode ? Math.min(2.5, 226 / r) : Math.min(2.6, 270 / w, 196 / h), Y = (a: number) => 280 - a * k;
+    fig.innerHTML = reachMode ? reachFigure(h, r, k) : spanFigure(h, w, k);
     fig.classList.toggle('ghost', !reachMode && s === null);
-    const Y = (a: number) => 250 - a * sc;
+    const x1 = 160 - (w / 2) * k, x2 = 160 + (w / 2) * k, yy = Y(h) - 22;
     $('b-dim').innerHTML = reachMode
-      ? `<path d="M196 250V${Y(r)}M190 ${Y(r)}h12M60 250V${Y(h)}M54 ${Y(h)}h12"/><text x="206" y="${Y(r / 2)}">${feet(r)}</text><text x="52" y="${Y(h / 2)}" text-anchor="end">${feet(h)}</text>`
-      : `<path d="M${130 - (w / 2) * sc} 24v12M${130 + (w / 2) * sc} 24v12M${130 - (w / 2) * sc} 30H${130 + (w / 2) * sc}"/><text x="130" y="18" text-anchor="middle">${feet(w)}</text>`;
-    queueMicrotask(() => $('b-next').setAttribute('href', t.link('/tools/dunk-calculator/')));
+      ? `<path d="M222 280V${Y(r)}M217 ${Y(r)}h10M98 280V${Y(h)}M93 ${Y(h)}h10"/><text x="232" y="${Y(r / 2)}">${feet(r)}</text><text x="88" y="${Y(h / 2)}" text-anchor="end">${feet(h)}</text>`
+      : `<path d="M${x1} ${yy}H${x2}M${x1} ${yy - 5}v10M${x2} ${yy - 5}v10"/><text x="160" y="${yy - 9}" text-anchor="middle">${feet(w)}</text>`;
+    queueMicrotask(() => $('b-next').setAttribute('href', tool.link(root.dataset.next)));
   });
 </script>
