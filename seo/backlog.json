@@ -206,17 +206,39 @@
    "queries": "does jumping rope make you jump higher; does skipping increase vertical jump",
    "cluster": "exercises",
    "status": "todo"
+  },
+  {
+   "key": "can-a-girl-dunk",
+   "topic": "Can a girl dunk? Height and vertical needed",
+   "queries": "can a girl dunk a basketball; can girls dunk in the wnba; how tall does a girl have to be to dunk; shortest woman to dunk; can a 5 7 girl dunk",
+   "cluster": "dunk",
+   "status": "todo",
+   "why": "Voisin des 14 pages /dunk/women/. Suggestions Google du 20 dec, aucune donnee d'impressions"
+  },
+  {
+   "key": "stretching-jump-higher",
+   "topic": "Does stretching make you jump higher?",
+   "queries": "does stretching make you jump higher; does stretching increase vertical jump; what stretches make you jump higher",
+   "cluster": "exercises",
+   "status": "todo",
+   "why": "Suggestions Google du 20 dec, aucune donnee d'impressions"
+  },
+  {
+   "key": "good-wingspan-basketball",
+   "topic": "What is a good wingspan for basketball?",
+   "queries": "what is a good wingspan for basketball; wingspan vs height ratio; wingspan vs height nba; does wingspan matter for dunking",
+   "cluster": "measure",
+   "status": "todo",
+   "why": "Voisin des pages /wingspan/. Suggestions Google du 20 dec, aucune donnee d'impressions"
   }
  ],
  "programmatic": {
-  "dunk_heights": {
-   "live": "5'5 à 6'2 (10 pages)",
-   "next_batch": "4'11 à 5'4 et 6'3 à 6'4 (8 pages), après feu vert de la revue"
-  },
+  "live": "dunk hommes 5'0 à 6'6 (19), dunk femmes 4'11 à 6'0 (14), allonge debout 5'0 à 6'8 (21), envergure 5'0 à 6'8 (21), depuis le 14 déc 2026 ; mêmes 75 pages en français (cm) depuis le 18 déc",
+  "next_batch": "aucun avant le 11 janvier 2027, puis règle des 70 % : is a X inch vertical good (20 à 40 pouces), au plus 8 par lot",
   "later": [
-   "standing reach by height (15 pages)",
-   "average vertical by age and sex (si normes publiées lues)",
-   "rim height by age and league"
+   "average vertical by age (si normes publiées lues pour chaque âge)",
+   "rim height by age and league",
+   "tailles en centimètres en anglais"
   ]
  }
 }

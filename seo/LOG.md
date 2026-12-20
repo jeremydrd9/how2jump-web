@@ -54,3 +54,6 @@
 - Page Guides (anglais et français) : une grande illustration par partie (public/assets/guides), même style que les sports de l'accueil. Les petites silhouettes (Art.astro) sont supprimées.
 - Guides signés par Alexandre Zambonetti, basketteur universitaire (src/data/author.ts) : nom, photo et une ligne sous le titre, auteur dans les données structurées. Outils et pages par taille toujours signés How2Jump.
 - Alexandre Zambonetti passe tout en bas des guides (bloc « L'auteur », comme acne-track.com). En haut, la ligne How2Jump est revenue.
+
+## 2026-12-20
+- Revue hebdo. Site et sitemap en 200 (266 adresses, toutes en 200). Search Console illisible (Pushrank sans projet how2jump.com, Ahrefs plan insuffisant). Indexation non mesurable (aucune adresse de plus de 14 jours). PostHog, 14 au 20 déc, nos visites comprises : 177 pages vues, 3 depuis www.google.com, 8 clics App Store. Rythme : 2 guides par semaine, pas de lot avant le 11 janv. File : 3 sujets ajoutés (filles et dunk, étirements, envergure), 16 todo. Guide du 18 déc non publié (exécution interrompue au démarrage). Rapport : seo/reports/2026-12-20.md.
