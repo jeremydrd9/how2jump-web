@@ -88,8 +88,13 @@
    "topic": "How to dunk if you're short",
    "queries": "how to dunk if you're short; can a short person dunk; how to dunk at 5'8; how to dunk at 5'7",
    "cluster": "dunk",
-   "status": "todo",
-   "why": "Voisin des recherches can a 5'7 person dunk / can you dunk at 5 11 (Search Console au 14 dec, seules donnees connues)"
+   "status": "done",
+   "why": "Voisin des recherches can a 5'7 person dunk / can you dunk at 5 11 (Search Console au 14 dec, seules donnees connues)",
+   "date": "2026-12-22",
+   "urls": [
+    "/guides/how-to-dunk-if-youre-short/",
+    "/fr/guides/dunker-quand-on-est-petit/"
+   ]
   },
   {
    "key": "measure-standing-reach",

@@ -8,6 +8,7 @@ export const GUIDES_FR: Record<string, string> = {
   'can-grab-rim-but-cant-dunk': 'accrocher-le-cercle-mais-pas-dunker',
   'how-long-does-it-take-to-dunk': 'combien-de-temps-pour-dunker',
   'how-tall-do-you-have-to-be-to-dunk': 'quelle-taille-pour-dunker',
+  'how-to-dunk-if-youre-short': 'dunker-quand-on-est-petit',
   'how-to-jump-higher-at-home': 'sauter-plus-haut-a-la-maison',
   'how-to-jump-higher-for-basketball': 'sauter-plus-haut-au-basket',
   'how-to-jump-higher-for-volleyball': 'sauter-plus-haut-au-volley',
