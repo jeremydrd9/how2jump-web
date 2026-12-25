@@ -101,7 +101,12 @@
    "topic": "How to measure your standing reach (standing reach test)",
    "queries": "standing reach test; what is standing reach; how to improve standing reach; standing reach calculator",
    "cluster": "measure",
-   "status": "todo",
+   "status": "done",
+   "date": "2026-12-25",
+   "urls": [
+    "/guides/how-to-measure-standing-reach/",
+    "/fr/guides/mesurer-son-allonge-debout/"
+   ],
    "why": "Voisin de la recherche standing reach (Search Console au 14 dec) et des pages /standing-reach/"
   },
   {
