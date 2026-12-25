@@ -12,6 +12,7 @@ export const GUIDES_FR: Record<string, string> = {
   'how-to-jump-higher-at-home': 'sauter-plus-haut-a-la-maison',
   'how-to-jump-higher-for-basketball': 'sauter-plus-haut-au-basket',
   'how-to-jump-higher-for-volleyball': 'sauter-plus-haut-au-volley',
+  'how-to-measure-standing-reach': 'mesurer-son-allonge-debout',
   'how-to-measure-vertical-jump-at-home': 'mesurer-sa-detente-verticale',
   'running-vertical-vs-standing-vertical': 'detente-avec-elan-ou-sans-elan',
   'vertical-jump-cues': 'detente-verticale-a-quoi-penser',
